@@ -8,7 +8,8 @@ module StrategiesHelper
   def new_strategy_props(strategy, viewers)
     new_form_props(
       strategy_form_inputs(strategy, viewers),
-      strategies_path
+      strategies_path,
+      defer_autosave_clear: true
     )
   end
 
@@ -22,7 +23,8 @@ module StrategiesHelper
   def edit_strategy_props(strategy, viewers)
     edit_form_props(
       strategy_form_inputs(strategy, viewers, edit: true),
-      strategy_path(strategy)
+      strategy_path(strategy),
+      defer_autosave_clear: true
     )
   end
 

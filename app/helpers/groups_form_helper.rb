@@ -4,11 +4,11 @@ module GroupsFormHelper
   include FormHelper
 
   def new_group_props
-    new_form_props(group_form_inputs, groups_path)
+    new_form_props(group_form_inputs, groups_path, defer_autosave_clear: true)
   end
 
   def edit_group_props
-    edit_form_props(group_form_inputs, group_path(@group))
+    edit_form_props(group_form_inputs, group_path(@group), defer_autosave_clear: true)
   end
 
   private

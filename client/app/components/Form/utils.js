@@ -9,6 +9,8 @@ export type MyInputProps = InputProps & KeyProps;
 export type FormProps = {
   action?: string,
   inputs: MyInputProps[],
+  deferAutosaveClear?: boolean,
+  userId?: number | string,
 };
 
 export type Errors = { [string]: boolean };

@@ -34,7 +34,8 @@ describe ReportsHelper, type: :controller do
       it 'returns correct props' do
         expect(subject).to eq(
           inputs: inputs,
-          action: '/reports?uid=uid'
+          action: '/reports?uid=uid',
+          deferAutosaveClear: true
         )
       end
     end
@@ -46,7 +47,8 @@ describe ReportsHelper, type: :controller do
       it 'returns correct props' do
         expect(subject).to eq(
           inputs: inputs,
-          action: '/reports?comment_id=comment_id&uid=uid'
+          action: '/reports?comment_id=comment_id&uid=uid',
+          deferAutosaveClear: true
         )
       end
     end

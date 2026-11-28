@@ -3,11 +3,11 @@ module MedicationsFormHelper
   include FormHelper
 
   def new_medication_props
-    new_form_props(medication_form_inputs, medications_path)
+    new_form_props(medication_form_inputs, medications_path, defer_autosave_clear: true)
   end
 
   def edit_medication_props
-    edit_form_props(medication_form_inputs, medication_path(@medication))
+    edit_form_props(medication_form_inputs, medication_path(@medication), defer_autosave_clear: true)
   end
 
   def medications_props(medications)

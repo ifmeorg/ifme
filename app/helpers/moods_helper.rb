@@ -4,7 +4,7 @@ module MoodsHelper
   include CategoriesHelper
 
   def new_mood_props
-    new_form_props(mood_form_inputs, moods_path)
+    new_form_props(mood_form_inputs, moods_path, defer_autosave_clear: true)
   end
 
   def quick_create_mood_props
@@ -12,7 +12,7 @@ module MoodsHelper
   end
 
   def edit_mood_props
-    edit_form_props(mood_form_inputs, mood_path(@mood))
+    edit_form_props(mood_form_inputs, mood_path(@mood), defer_autosave_clear: true)
   end
 
   private

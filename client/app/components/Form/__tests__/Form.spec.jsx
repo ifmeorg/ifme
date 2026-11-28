@@ -218,6 +218,56 @@ describe('Form', () => {
       });
     });
 
+    describe('deferAutosaveClear', () => {
+      const renderDeferredForm = () => render(
+        <Form
+          action="/fake-action"
+          deferAutosaveClear
+          inputs={[
+            InputMocks.inputTextProps,
+            InputMocks.inputSwitchProps,
+            InputMocks.inputSubmitProps,
+          ]}
+        />,
+      );
+
+      it('keeps the draft in localStorage when the form is submitted without errors', () => {
+        // When the controller defers clearing to a server-confirmed signal
+        // (see Shared#format_success / Toast's autosaveClearKey), the draft
+        // must not be wiped just because the client passed validation: a
+        // plain form post gives no signal here that the server will accept
+        // it (e.g. a timed-out session bounces the request to sign-in
+        // instead of saving), so clearing eagerly would lose the draft when
+        // it was never actually saved.
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({ timestamp: Date.now(), values: { 'some-text-name': 'Old draft' } }),
+        );
+        const { container } = renderDeferredForm();
+        fireEvent.submit(container.querySelector('form'));
+        expect(localStorage.getItem(STORAGE_KEY)).not.toBeNull();
+      });
+
+      it('still stops autosaving further changes after submit', () => {
+        jest.useFakeTimers();
+        const { container } = renderDeferredForm();
+        fireEvent.change(
+          container.querySelector('input[name="some-text-name"]'),
+          { target: { value: 'Hello world' } },
+        );
+        act(() => { jest.advanceTimersByTime(2000); });
+        fireEvent.submit(container.querySelector('form'));
+        fireEvent.change(
+          container.querySelector('input[name="some-text-name"]'),
+          { target: { value: 'Changed after submit' } },
+        );
+        act(() => { jest.advanceTimersByTime(2000); });
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        expect(saved?.values?.['some-text-name']).toBe('Hello world');
+        jest.useRealTimers();
+      });
+    });
+
     describe('restore: all input types', () => {
       it('restores a select to its saved option', async () => {
         localStorage.setItem(

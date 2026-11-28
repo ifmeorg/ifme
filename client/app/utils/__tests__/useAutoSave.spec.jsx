@@ -6,15 +6,17 @@ import { useAutoSave } from 'utils/useAutoSave';
 const MOMENTS_KEY = 'ifme_autosave_moments';
 const CATEGORIES_KEY = 'ifme_autosave_categories';
 
-const HookWrapper = ({ hookRef, formAction }: { hookRef: Object, formAction: string }) => {
+const HookWrapper = ({ hookRef, formAction, userId }: {
+  hookRef: Object, formAction: string, userId?: number | string,
+}) => {
   // eslint-disable-next-line no-param-reassign
-  hookRef.current = useAutoSave(formAction);
+  hookRef.current = useAutoSave(formAction, userId);
   return null;
 };
 
-const renderHook = (formAction = '/moments') => {
+const renderHook = (formAction = '/moments', userId?: number | string) => {
   const hookRef = { current: null };
-  render(<HookWrapper hookRef={hookRef} formAction={formAction} />);
+  render(<HookWrapper hookRef={hookRef} formAction={formAction} userId={userId} />);
   return hookRef;
 };
 
@@ -125,6 +127,41 @@ describe('useAutoSave', () => {
       act(() => { hookRef.current.clearSavedData(); });
       expect(localStorage.getItem(MOMENTS_KEY)).not.toBeNull();
       expect(localStorage.getItem(CATEGORIES_KEY)).toBeNull();
+    });
+  });
+
+  describe('per-user storage keys', () => {
+    it('scopes the key by user id, not shared across users', () => {
+      const user1 = renderHook('/moments', 1);
+      act(() => { user1.current.saveData({ moment_name: 'User 1 draft' }); });
+
+      const user2 = renderHook('/moments', 2);
+      expect(user2.current.getSavedData()).toBeNull();
+
+      expect(JSON.parse(localStorage.getItem('ifme_autosave_moments_1') || '{}').values.moment_name)
+        .toBe('User 1 draft');
+    });
+
+    it('falls back to the unscoped key when no userId is given', () => {
+      const hookRef = renderHook('/moments');
+      act(() => { hookRef.current.saveData({ moment_name: 'Anonymous draft' }); });
+      expect(localStorage.getItem(MOMENTS_KEY)).not.toBeNull();
+      expect(localStorage.getItem('ifme_autosave_moments_undefined')).toBeNull();
+    });
+
+    it("clearing one user's draft does not affect another user's draft for the same form", () => {
+      localStorage.setItem(
+        'ifme_autosave_moments_1',
+        JSON.stringify({ timestamp: Date.now(), values: { moment_name: 'User 1' } }),
+      );
+      localStorage.setItem(
+        'ifme_autosave_moments_2',
+        JSON.stringify({ timestamp: Date.now(), values: { moment_name: 'User 2' } }),
+      );
+      const user1 = renderHook('/moments', 1);
+      act(() => { user1.current.clearSavedData(); });
+      expect(localStorage.getItem('ifme_autosave_moments_1')).toBeNull();
+      expect(localStorage.getItem('ifme_autosave_moments_2')).not.toBeNull();
     });
   });
 

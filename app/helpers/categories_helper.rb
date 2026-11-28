@@ -4,7 +4,7 @@ module CategoriesHelper
   include VisibleHelper
 
   def new_category_props
-    new_form_props(category_form_inputs, categories_path)
+    new_form_props(category_form_inputs, categories_path, defer_autosave_clear: true)
   end
 
   def quick_create_category_props
@@ -14,7 +14,7 @@ module CategoriesHelper
   end
 
   def edit_category_props
-    edit_form_props(category_form_inputs, category_path(@category))
+    edit_form_props(category_form_inputs, category_path(@category), defer_autosave_clear: true)
   end
 
   def categories_or_moods_props(elements)

@@ -10,12 +10,15 @@ type Props = {
   alert?: string,
   notice?: string,
   appendDashboardClass?: boolean,
+  autosaveClearKey?: string,
 };
 export type State = {
   showToast: boolean,
 };
 
-export const Toast = ({ alert, notice, appendDashboardClass }: Props): Node => {
+export const Toast = ({
+  alert, notice, appendDashboardClass, autosaveClearKey,
+}: Props): Node => {
   const [showAlert, setShowAlert] = useState<boolean>(
     alert != null
       && alert !== ''
@@ -45,6 +48,19 @@ export const Toast = ({ alert, notice, appendDashboardClass }: Props): Node => {
       clearTimeout(timer);
     };
   }, [showAlert, showNotice]);
+
+  // The server sets this (via flash) only once a create/update actually
+  // succeeds, confirming it's safe to drop the matching autosave draft
+  // (see components/Form's useAutoSave): a plain form post gives no
+  // earlier client-side signal that the save went through.
+  useEffect(() => {
+    if (!autosaveClearKey) return;
+    try {
+      localStorage.removeItem(autosaveClearKey);
+    } catch {
+      // Ignore storage access errors silently
+    }
+  }, [autosaveClearKey]);
 
   return (
     <>
@@ -108,10 +124,13 @@ export const Toast = ({ alert, notice, appendDashboardClass }: Props): Node => {
   );
 };
 
-export default ({ alert, notice, appendDashboardClass }: Props): Node => (
+export default ({
+  alert, notice, appendDashboardClass, autosaveClearKey,
+}: Props): Node => (
   <Toast
     alert={alert}
     notice={notice}
     appendDashboardClass={appendDashboardClass}
+    autosaveClearKey={autosaveClearKey}
   />
 );

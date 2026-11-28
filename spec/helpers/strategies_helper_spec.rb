@@ -239,7 +239,9 @@ describe StrategiesHelper do
     subject { new_strategy_props(strategy, viewers) }
 
     it 'returns correct props' do
-      expect(subject).to eq(new_form_props(strategy_form_inputs_res, '/strategies'))
+      expect(subject).to eq(
+        new_form_props(strategy_form_inputs_res, '/strategies', defer_autosave_clear: true)
+      )
     end
   end
 
@@ -268,7 +270,8 @@ describe StrategiesHelper do
       expect(subject).to eq(
         edit_form_props(
           strategy_form_inputs_edit_res,
-          "/strategies/#{strategy.slug}"
+          "/strategies/#{strategy.slug}",
+          defer_autosave_clear: true
         )
       )
     end

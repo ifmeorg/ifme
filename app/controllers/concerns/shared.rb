@@ -90,7 +90,10 @@ module Shared
 
   def format_success(format, model_object, is_update)
     path = show_path(model_object)
-    format.html { redirect_to path }
+    format.html do
+      flash[:autosave_clear_key] = autosave_key_for_path(index_path(model_object))
+      redirect_to path
+    end
     status = is_update ? :ok : :created
     format.json { render :show, status:, location: model_object }
   end

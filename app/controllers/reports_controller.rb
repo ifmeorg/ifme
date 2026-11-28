@@ -5,6 +5,11 @@ class ReportsController < ApplicationController
 
   def create
     @report = create_report
+    if @report
+      flash[:autosave_clear_key] = autosave_key_for_path(
+        reports_path(uid: params[:uid], comment_id: params[:comment_id])
+      )
+    end
     redirect_to(
       new_report_path(uid: params[:uid]),
       notice_or_alert(@report)

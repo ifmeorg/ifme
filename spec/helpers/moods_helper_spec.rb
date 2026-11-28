@@ -57,6 +57,7 @@ describe MoodsHelper do
   describe '#new_mood_props' do
     before(:example) do
       mood_props[:action] = '/moods'
+      mood_props[:deferAutosaveClear] = true
       mood_props[:inputs].push(submit_field)
     end
 
@@ -79,6 +80,7 @@ describe MoodsHelper do
   describe '#edit_mood_props' do
     before(:example) do
       mood_props[:action] = '/moods/test-mood'
+      mood_props[:deferAutosaveClear] = true
       mood_props[:inputs].push(update_input).push(submit_field)
     end
 

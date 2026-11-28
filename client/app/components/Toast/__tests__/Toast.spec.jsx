@@ -86,4 +86,27 @@ describe('Toast', () => {
       expect(screen).not.toBeNull();
     });
   });
+
+  describe('autosaveClearKey', () => {
+    beforeEach(() => { localStorage.clear(); });
+    afterEach(() => { localStorage.clear(); });
+
+    it('removes the matching autosave draft from localStorage', () => {
+      localStorage.setItem('ifme_autosave_moments', JSON.stringify({ timestamp: Date.now(), values: {} }));
+      render(<Toast autosaveClearKey="ifme_autosave_moments" />);
+      expect(localStorage.getItem('ifme_autosave_moments')).toBeNull();
+    });
+
+    it('leaves other drafts untouched', () => {
+      localStorage.setItem('ifme_autosave_categories', JSON.stringify({ timestamp: Date.now(), values: {} }));
+      render(<Toast autosaveClearKey="ifme_autosave_moments" />);
+      expect(localStorage.getItem('ifme_autosave_categories')).not.toBeNull();
+    });
+
+    it('does nothing when not provided', () => {
+      localStorage.setItem('ifme_autosave_moments', JSON.stringify({ timestamp: Date.now(), values: {} }));
+      render(<Toast />);
+      expect(localStorage.getItem('ifme_autosave_moments')).not.toBeNull();
+    });
+  });
 });

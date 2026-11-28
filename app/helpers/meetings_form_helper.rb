@@ -3,11 +3,11 @@ module MeetingsFormHelper
   include FormHelper
 
   def new_meeting_props(group)
-    new_form_props(meeting_form_inputs(nil, group), meetings_path)
+    new_form_props(meeting_form_inputs(nil, group), meetings_path, defer_autosave_clear: true)
   end
 
   def edit_meeting_props(meeting)
-    edit_form_props(meeting_form_inputs(meeting, nil), meeting_path(meeting))
+    edit_form_props(meeting_form_inputs(meeting, nil), meeting_path(meeting), defer_autosave_clear: true)
   end
 
   private

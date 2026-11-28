@@ -71,13 +71,15 @@ describe CommentsFormHelper, type: :controller do
                                                                                     dark: true
                                                                                   ]).concat([submit_input]),
         action: comments_path,
+        userId: user1.id,
       }
     end
 
     def owner_has_no_viewers_inputs(commentable_type)
       {
         inputs: default_inputs(user1.id, commentable.id, commentable_type).concat([submit_input]),
-        action: comments_path
+        action: comments_path,
+        userId: user1.id
       }
     end
 
@@ -102,7 +104,8 @@ describe CommentsFormHelper, type: :controller do
                                                                                     value: '',
                                                                                     dark: true
                                                                                   ]).concat([submit_input]),
-        action: comments_path
+        action: comments_path,
+        userId: user1.id
       }
     end
 

@@ -69,4 +69,14 @@ class ApplicationController < ActionController::Base
 
     super
   end
+
+  # Matches the storage key the frontend's useAutoSave hook derives from a
+  # form's own action path plus the signed-in user's id (see Form/utils.js
+  # and useAutoSave.js), so a confirmed save only ever clears that same
+  # user's draft for that form, never another account's on a shared browser.
+  def autosave_key_for_path(path)
+    segment = path.to_s.split('/').compact_blank.first || 'form'
+    key = "ifme_autosave_#{segment}"
+    user_signed_in? ? "#{key}_#{current_user.id}" : key
+  end
 end

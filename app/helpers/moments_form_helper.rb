@@ -6,11 +6,11 @@ module MomentsFormHelper
   include FormHelper
 
   def new_moment_props
-    new_form_props(moment_form_inputs, moments_path)
+    new_form_props(moment_form_inputs, moments_path, defer_autosave_clear: true)
   end
 
   def edit_moment_props
-    edit_form_props(moment_form_inputs(edit: true), moment_path(@moment))
+    edit_form_props(moment_form_inputs(edit: true), moment_path(@moment), defer_autosave_clear: true)
   end
 
   private
