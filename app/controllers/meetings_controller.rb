@@ -43,6 +43,7 @@ class MeetingsController < ApplicationController
 
     if @meeting.update(meeting_params)
       send_notification(@meeting, @meeting.members, 'update_meeting')
+      flash[:autosave_clear_key] = autosave_key_for_path(meetings_path)
       redirect_to meeting_path(@meeting.slug)
     else
       render :edit
@@ -120,6 +121,7 @@ class MeetingsController < ApplicationController
 
     # Notify group members that you created a new meeting
     send_notification(@meeting, @meeting.group.members, 'new_meeting')
+    flash[:autosave_clear_key] = autosave_key_for_path(meetings_path)
     redirect_to group_path(@group.id)
   end
 end

@@ -78,7 +78,8 @@ describe MeetingsFormHelper do
             name: 'commit'
           }
         ],
-        action: '/meetings'
+        action: '/meetings',
+        deferAutosaveClear: true
       )
     end
   end
@@ -164,7 +165,8 @@ describe MeetingsFormHelper do
             name: 'commit'
           }
         ],
-        action: "/meetings/#{meeting.slug}"
+        action: "/meetings/#{meeting.slug}",
+        deferAutosaveClear: true
       )
     end
   end

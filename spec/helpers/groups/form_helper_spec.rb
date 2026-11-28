@@ -35,7 +35,8 @@ describe GroupsFormHelper do
           },
           { id: 'submit', type: 'submit', value: 'Submit', dark: true, name: 'commit' }
         ],
-        action: '/groups'
+        action: '/groups',
+        deferAutosaveClear: true
       )
     end
   end
@@ -81,7 +82,8 @@ describe GroupsFormHelper do
           { id: '_method', name: '_method', type: 'hidden', value: 'patch' },
           { id: 'submit', type: 'submit', value: 'Submit', dark: true, name: 'commit' }
         ],
-        action: '/groups/test-group'
+        action: '/groups/test-group',
+        deferAutosaveClear: true
       )
     end
   end

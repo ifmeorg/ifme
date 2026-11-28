@@ -60,6 +60,7 @@ class GroupsController < ApplicationController
 
     if @group.update(group_params)
       update_leaders
+      flash[:autosave_clear_key] = autosave_key_for_path(groups_path)
       redirect_to_path(groups_path)
     else
       respond_to do |format|
@@ -105,7 +106,10 @@ class GroupsController < ApplicationController
 
   def redirect_to_group
     respond_to do |format|
-      format.html { redirect_to group_path(@group) }
+      format.html do
+        flash[:autosave_clear_key] = autosave_key_for_path(groups_path)
+        redirect_to group_path(@group)
+      end
       format.json { render :show, status: :created, location: @group }
     end
   end

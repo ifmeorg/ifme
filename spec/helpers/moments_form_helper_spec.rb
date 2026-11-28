@@ -35,6 +35,7 @@ describe MomentsFormHelper do
       it 'returns correct props' do
         expect(subject).to eq(
           action: '/moments',
+          deferAutosaveClear: true,
           inputs: [
             {
               dark: true,
@@ -303,6 +304,7 @@ describe MomentsFormHelper do
       it 'returns correct props' do
         expect(subject).to eq(
           action: '/moments',
+          deferAutosaveClear: true,
           inputs: [
             {
               dark: true,
@@ -885,7 +887,8 @@ describe MomentsFormHelper do
               name: 'commit'
             }
           ],
-          action: '/moments/test-moment'
+          action: '/moments/test-moment',
+          deferAutosaveClear: true
         )
       end
     end
@@ -1192,7 +1195,8 @@ describe MomentsFormHelper do
               name: 'commit'
             }
           ],
-          action: '/moments/test-moment'
+          action: '/moments/test-moment',
+          deferAutosaveClear: true
         )
       end
     end

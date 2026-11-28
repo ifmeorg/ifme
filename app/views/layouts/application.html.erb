@@ -62,7 +62,8 @@
       <%= react_component('Toast', props: {
         notice: notice.present? ? notice : '',
         alert: alert.present? ? alert : '' ,
-        appendDashboardClass: (user_signed_in? && !static_page?) || secret_share_path? }) %>
+        appendDashboardClass: (user_signed_in? && !static_page?) || secret_share_path?,
+        autosaveClearKey: flash[:autosave_clear_key].presence }) %>
       <% if user_signed_in? && !static_page? %>
         <div class="dashboardContent">
           <div class="dashboardNav" role="navigation" aria-label="<%= t('navigation.user_menu') %>">

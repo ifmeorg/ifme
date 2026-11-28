@@ -169,7 +169,9 @@ const getInputsInitialState = (inputs: MyInputProps[]) => inputs
   .filter((input: MyInputProps) => typeof input.id === 'string' && input.id.length > 0)
   .map((input: MyInputProps) => ({ ...input, myKey: input.id }));
 
-export const Form = ({ action, inputs: inputsProps }: Props): Node => {
+export const Form = ({
+  action, inputs: inputsProps, deferAutosaveClear, userId,
+}: Props): Node => {
   const [inputs, setInputs] = useState<MyInputProps[]>(
     getInputsInitialState(inputsProps),
   );
@@ -185,7 +187,7 @@ export const Form = ({ action, inputs: inputsProps }: Props): Node => {
 
   const {
     getSavedData, saveData, clearSavedData, registerSaveCallback,
-  } = useAutoSave(action || '');
+  } = useAutoSave(action || '', userId);
 
   // On mount: snapshot the blank/pre-filled form state so the interval can
   // detect real user changes, then show the restore banner if a draft exists.
@@ -256,7 +258,13 @@ export const Form = ({ action, inputs: inputsProps }: Props): Node => {
       }
     } else {
       isSubmittedRef.current = true;
-      clearSavedData();
+      // Forms whose controller sets `flash[:autosave_clear_key]` on success
+      // (see Shared#format_success) defer clearing to Toast, since this is
+      // a plain (non-AJAX) form post: we can't tell from here whether the
+      // server will actually accept it (e.g. the session may have timed out,
+      // bouncing the request to sign-in instead of saving). Other forms keep
+      // the original eager clear.
+      if (!deferAutosaveClear) clearSavedData();
     }
   };
 
@@ -381,6 +389,13 @@ export const Form = ({ action, inputs: inputsProps }: Props): Node => {
   );
 };
 
-export default ({ action, inputs }: Props): Node => (
-  <Form action={action} inputs={inputs} />
+export default ({
+  action, inputs, deferAutosaveClear, userId,
+}: Props): Node => (
+  <Form
+    action={action}
+    inputs={inputs}
+    deferAutosaveClear={deferAutosaveClear}
+    userId={userId}
+  />
 );

@@ -5,7 +5,7 @@ describe CategoriesHelper do
   let(:category) { create(:category, user: user) }
   let(:quick_create) { false }
   let(:category_props) do
-    {
+    props = {
       inputs: [
         {
           id: 'category_name',
@@ -44,6 +44,8 @@ describe CategoriesHelper do
       ],
       action: quick_create ? '/categories/quick_create' : '/categories'
     }
+    props[:deferAutosaveClear] = true unless quick_create
+    props
   end
 
   before do
