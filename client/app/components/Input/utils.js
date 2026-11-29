@@ -38,6 +38,7 @@ export const REQUIRED_POSSIBLE: string[] = DEFAULT_WITH_LABEL.concat([
   'password',
   'location',
   'textareaTemplate',
+  'select',
 ]);
 
 export type Option = {

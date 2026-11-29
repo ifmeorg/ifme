@@ -9,6 +9,16 @@ describe Who5CheckInsHelper, type: :controller do
     sign_in user
   end
 
+  describe '#new_who5_check_in_props' do
+    it 'marks each score field as required' do
+      props = controller.new_who5_check_in_props(Who5CheckIn.new)
+      score_inputs = props[:inputs].select { |input| input[:type] == 'select' }
+
+      expect(score_inputs.size).to eq Who5CheckIn::ITEM_ATTRIBUTES.size
+      expect(score_inputs).to all(include(required: true))
+    end
+  end
+
   describe '#who5_reminder_due?' do
     it 'is true when the user has no check-ins' do
       expect(controller.who5_reminder_due?).to be true

@@ -45,7 +45,8 @@ module Who5CheckInsHelper
       label: t("who5_check_ins.questions.#{attr}"),
       value: who5_check_in.public_send(attr)&.to_s || '',
       dark: true,
-      options: who5_scale_options(attr)
+      options: who5_scale_options(attr),
+      required: true
     }
   end
 

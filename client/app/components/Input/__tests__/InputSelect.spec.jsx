@@ -64,4 +64,37 @@ describe('InputSelect', () => {
     expect(window.alert).toHaveBeenCalled();
     expect(select.value).toEqual(`${options[1].value}`);
   });
+
+  it('reports errors when a required selection is cleared and clears them when selected', async () => {
+    const hasError = jest.fn();
+    const requiredOptions = [
+      { id: 'prompt', value: '', label: 'Choose an option' },
+      ...options,
+    ];
+    render(
+      <InputSelect
+        name={name}
+        id={id}
+        ariaLabel={ariaLabel}
+        value={options[0].value}
+        options={requiredOptions}
+        required
+        hasError={hasError}
+      />,
+    );
+
+    const select = screen.getByRole('combobox', { name: ariaLabel });
+    expect(select).toBeRequired();
+    await userEvent.selectOptions(
+      select,
+      screen.getByRole('option', { name: 'Choose an option' }),
+    );
+    await userEvent.selectOptions(
+      select,
+      screen.getByRole('option', { name: options[0].label }),
+    );
+
+    expect(hasError).toHaveBeenNthCalledWith(1, true);
+    expect(hasError).toHaveBeenNthCalledWith(2, false);
+  });
 });

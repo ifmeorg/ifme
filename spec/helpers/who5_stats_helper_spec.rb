@@ -22,27 +22,53 @@ describe Who5StatsHelper, type: :controller do
   end
 
   describe '#who5_delta' do
-    it 'is nil with fewer than 2 check-ins' do
-      check_ins = [create(:who5_check_in, user_id: user.id)]
-      expect(controller.who5_delta(check_ins)).to be_nil
+    def create_check_in_with_score(score)
+      create(
+        :who5_check_in,
+        user_id: user.id,
+        cheerful_score: score,
+        calm_score: score,
+        active_score: score,
+        rested_score: score,
+        interested_score: score
+      )
+    end
+
+    it 'is nil with no check-ins' do
+      expect(controller.who5_delta([])).to be_nil
+    end
+
+    it 'is nil with one check-in' do
+      expect(controller.who5_delta([create_check_in_with_score(3)])).to be_nil
     end
 
     it 'is the percentage-point difference between the two most recent check-ins' do
-      previous = create(:who5_check_in, user_id: user.id, cheerful_score: 2, calm_score: 2,
-                                         active_score: 2, rested_score: 2, interested_score: 2, created_at: 1.month.ago)
-      latest = create(:who5_check_in, user_id: user.id, cheerful_score: 4, calm_score: 4,
-                                       active_score: 4, rested_score: 4, interested_score: 4, created_at: 1.day.ago)
-      check_ins = [latest, previous]
+      check_ins = [create_check_in_with_score(4), create_check_in_with_score(2)]
       expect(controller.who5_delta(check_ins)).to eq 40
     end
 
     it 'is negative when the score dropped' do
-      previous = create(:who5_check_in, user_id: user.id, cheerful_score: 4, calm_score: 4,
-                                         active_score: 4, rested_score: 4, interested_score: 4, created_at: 1.month.ago)
-      latest = create(:who5_check_in, user_id: user.id, cheerful_score: 2, calm_score: 2,
-                                       active_score: 2, rested_score: 2, interested_score: 2, created_at: 1.day.ago)
-      check_ins = [latest, previous]
+      check_ins = [create_check_in_with_score(2), create_check_in_with_score(4)]
       expect(controller.who5_delta(check_ins)).to eq(-40)
+    end
+
+    it 'is zero when the scores are unchanged' do
+      check_ins = [create_check_in_with_score(3), create_check_in_with_score(3)]
+      expect(controller.who5_delta(check_ins)).to eq 0
+    end
+  end
+
+  describe '#who5_delta_css_class' do
+    it 'uses the upward class for a positive delta' do
+      expect(controller.who5_delta_css_class(1)).to eq 'who5DeltaUp'
+    end
+
+    it 'uses the downward class for a negative delta' do
+      expect(controller.who5_delta_css_class(-1)).to eq 'who5DeltaDown'
+    end
+
+    it 'uses the neutral class for an unchanged score' do
+      expect(controller.who5_delta_css_class(0)).to eq 'who5DeltaNeutral'
     end
   end
 end
