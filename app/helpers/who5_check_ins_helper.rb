@@ -37,6 +37,7 @@ module Who5CheckInsHelper
       type: 'select',
       label: t("who5_check_ins.questions.#{attr}"),
       value: '',
+      dark: true,
       options: who5_scale_options(attr)
     }
   end

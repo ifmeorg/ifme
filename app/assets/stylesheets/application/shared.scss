@@ -86,7 +86,6 @@
     @include setPadding($size-0, $size-0, $size-0, $size-0);
 
     list-style: none;
-    text-align: left;
 
     li {
       @include setPadding($size-4, $size-0, $size-4, $size-0);
