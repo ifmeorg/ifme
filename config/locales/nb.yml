@@ -975,7 +975,32 @@ nb:
     reminder_mailer:
       subject: 'if-me.org | Ikke glem å utføre %{name}!'
       body: 'Her en en vennlig påminnelse om å utføre %{name}!'
+  who5_check_ins:
+    new:
+      title: 'WHO-5 trivselssjekk'
+      instructions: 'Hvor ofte har du følt deg slik de siste to ukene? Dette er WHO-5, et mye brukt spørreskjema for trivsel og velvære.'
+    questions:
+      cheerful_score: 'Jeg har følt meg glad og i godt humør'
+      calm_score: 'Jeg har følt meg rolig og avslappet'
+      active_score: 'Jeg har følt meg aktiv og sterk'
+      rested_score: 'Jeg har følt meg opplagt og uthvilt når jeg våkner'
+      interested_score: 'Mitt daglige liv har vært fylt av ting som interesserer meg'
+    scale:
+      prompt: 'Velg et svar'
+      '0': 'Aldri'
+      '1': 'Av og til'
+      '2': 'Mindre enn halve tiden'
+      '3': 'Mer enn halve tiden'
+      '4': 'Det meste av tiden'
+      '5': 'Hele tiden'
+    create:
+      success: 'Takk for at du sjekket inn!'
+    reminder:
+      cta: 'Ta din WHO-5-sjekk'
+      banner_html: 'Det er noen uker siden din siste trivselssjekk. %{link}'
   stats:
+    who5_latest_score_html: 'Din siste trivselsskåre er <strong>%{score}</strong>%.'
+    who5_delta: '%{delta} siden forrige sjekk'
     total_moments: >-
       Du har skrevet ett <strong>totalt</strong> av <strong>%{count}</strong>
       øyeblikk.

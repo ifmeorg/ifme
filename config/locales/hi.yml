@@ -988,7 +988,32 @@ hi:
     reminder_mailer:
       subject: 'if-me.org | %{name} प्रदर्शन करना न भूलें!'
       body: 'यहाँ %{name} करने के लिए एक अनुकूल अनुस्मारक है!'
+  who5_check_ins:
+    new:
+      title: 'WHO-5 भलाई जांच'
+      instructions: 'पिछले दो हफ्तों में, आपने कितनी बार ऐसा महसूस किया? यह WHO-5 भलाई सूचकांक है, जो भलाई की जांच के लिए व्यापक रूप से उपयोग किया जाने वाला उपकरण है।'
+    questions:
+      cheerful_score: 'मुझे प्रसन्न और अच्छे मूड में महसूस हुआ'
+      calm_score: 'मुझे शांत और तनावमुक्त महसूस हुआ'
+      active_score: 'मुझे सक्रिय और ऊर्जावान महसूस हुआ'
+      rested_score: 'नींद से जागने पर मुझे तरोताज़ा और आराम महसूस हुआ'
+      interested_score: 'मेरा रोज़मर्रा का जीवन ऐसी चीज़ों से भरा रहा जिनमें मेरी रुचि है'
+    scale:
+      prompt: 'एक उत्तर चुनें'
+      '0': 'कभी नहीं'
+      '1': 'कभी-कभी'
+      '2': 'आधे से कम समय'
+      '3': 'आधे से अधिक समय'
+      '4': 'अधिकांश समय'
+      '5': 'हर समय'
+    create:
+      success: 'जांच पूरी करने के लिए धन्यवाद!'
+    reminder:
+      cta: 'अपनी WHO-5 जांच करें'
+      banner_html: 'आपकी पिछली भलाई जांच को कुछ सप्ताह हो गए हैं। %{link}'
   stats:
+    who5_latest_score_html: 'आपका नवीनतम भलाई स्कोर <strong>%{score}</strong>% है।'
+    who5_delta: 'पिछली जांच के बाद से %{delta}'
     total_moments: 'आपने <strong> कुल %{count}</strong> क्षण लिखा है।'
     total_moment: 'आपने <strong> कुल %{count}</strong> क्षण लिखा है।'
     monthly_moments: 'यह <strong>महीना</strong> आपने <strong>%{count}</strong> क्षण लिखा।'

@@ -982,7 +982,32 @@ sv:
     reminder_mailer:
       subject: 'if-me.org | Glöm inte att utföra %{name}!'
       body: 'Här är en vänlig påminnelse att utföra %{name}!'
+  who5_check_ins:
+    new:
+      title: 'WHO-5 välbefinnandecheck'
+      instructions: 'Hur ofta har du känt så här under de senaste två veckorna? Detta är WHO-5 välbefinnandeindex, ett vanligt använt screeninginstrument för välbefinnande.'
+    questions:
+      cheerful_score: 'Jag har känt mig glad och på gott humör'
+      calm_score: 'Jag har känt mig lugn och avslappnad'
+      active_score: 'Jag har känt mig aktiv och kraftfull'
+      rested_score: 'Jag har känt mig pigg och utvilad när jag vaknat'
+      interested_score: 'Mitt vardagsliv har varit fyllt av sådant som intresserar mig'
+    scale:
+      prompt: 'Välj ett svar'
+      '0': 'Aldrig'
+      '1': 'Ibland'
+      '2': 'Mindre än halva tiden'
+      '3': 'Mer än halva tiden'
+      '4': 'Mestadels'
+      '5': 'Hela tiden'
+    create:
+      success: 'Tack för din check-in!'
+    reminder:
+      cta: 'Gör din WHO-5-check-in'
+      banner_html: 'Det har gått några veckor sedan din senaste välbefinnandecheck-in. %{link}'
   stats:
+    who5_latest_score_html: 'Ditt senaste välbefinnandevärde är <strong>%{score}</strong>%.'
+    who5_delta: '%{delta} sedan din senaste check-in'
     total_moments: >-
       Du har <strong>totalt</strong> skrivit <strong>%{count}</strong>
       ögonblick.

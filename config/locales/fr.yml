@@ -1013,7 +1013,32 @@ fr:
     reminder_mailer:
       subject: 'if-me.org | N''oubliez pas de pratiquer %{name} !'
       body: 'Voici un  petit rappel afin de pratiquer %{name} !'
+  who5_check_ins:
+    new:
+      title: 'Bilan de bien-être WHO-5'
+      instructions: 'Au cours des deux dernières semaines, à quelle fréquence vous êtes-vous senti(e) ainsi ? Il s''agit de l''indice de bien-être OMS-5 (WHO-5), un outil de dépistage du bien-être largement utilisé.'
+    questions:
+      cheerful_score: 'Je me suis senti(e) bien et de bonne humeur'
+      calm_score: 'Je me suis senti(e) calme et tranquille'
+      active_score: 'Je me suis senti(e) plein(e) d''énergie et vigoureux(se)'
+      rested_score: 'Je me suis réveillé(e) en me sentant frais(che) et dispos(e)'
+      interested_score: 'Ma vie quotidienne a été remplie de choses intéressantes'
+    scale:
+      prompt: 'Choisissez une réponse'
+      '0': 'Jamais'
+      '1': 'De temps en temps'
+      '2': 'Moins de la moitié du temps'
+      '3': 'Plus de la moitié du temps'
+      '4': 'La plupart du temps'
+      '5': 'Tout le temps'
+    create:
+      success: 'Merci pour votre bilan !'
+    reminder:
+      cta: 'Faites votre bilan WHO-5'
+      banner_html: 'Cela fait quelques semaines depuis votre dernier bilan de bien-être. %{link}'
   stats:
+    who5_latest_score_html: 'Votre dernier score de bien-être est de <strong>%{score}</strong>%.'
+    who5_delta: '%{delta} depuis votre dernier bilan'
     total_moments: >-
       Vous avez rédigé un <strong>total</strong> de <strong>%{count}</strong>
       moments.

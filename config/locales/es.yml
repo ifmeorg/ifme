@@ -1019,7 +1019,32 @@ es:
     reminder_mailer:
       subject: 'if-me.org | ¡No olvides llevar a cabo %{name}!'
       body: '¡Recibe un amable recordatorio para llevar a cabo %{name}!'
+  who5_check_ins:
+    new:
+      title: 'Cuestionario de bienestar WHO-5'
+      instructions: 'Durante las últimas dos semanas, ¿con qué frecuencia te has sentido así? Este es el Índice de Bienestar WHO-5, una herramienta de evaluación del bienestar ampliamente utilizada.'
+    questions:
+      cheerful_score: 'Me he sentido alegre y de buen humor'
+      calm_score: 'Me he sentido tranquilo y relajado'
+      active_score: 'Me he sentido activo y enérgico'
+      rested_score: 'Me he despertado fresco y descansado'
+      interested_score: 'Mi vida cotidiana ha estado llena de cosas que me interesan'
+    scale:
+      prompt: 'Selecciona una respuesta'
+      '0': 'Nunca'
+      '1': 'De vez en cuando'
+      '2': 'Menos de la mitad del tiempo'
+      '3': 'Más de la mitad del tiempo'
+      '4': 'La mayor parte del tiempo'
+      '5': 'Todo el tiempo'
+    create:
+      success: '¡Gracias por completar tu chequeo!'
+    reminder:
+      cta: 'Completa tu chequeo WHO-5'
+      banner_html: 'Ha pasado un par de semanas desde tu último chequeo de bienestar. %{link}'
   stats:
+    who5_latest_score_html: 'Tu puntuación de bienestar más reciente es <strong>%{score}</strong>%.'
+    who5_delta: '%{delta} desde tu último chequeo'
     total_moments: >-
       Has escrito un <strong>total</strong> de <strong>%{count} </strong>
       momentos.

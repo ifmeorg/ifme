@@ -959,7 +959,32 @@ az:
     reminder_mailer:
       subject: 'if-me.org | %{name} üsulunu tətbiq etməyi unutma!'
       body: '%{name} üsulunu tətbiq etmək üçün səmimi bir xatırlatma!'
+  who5_check_ins:
+    new:
+      title: 'WHO-5 rifah yoxlaması'
+      instructions: 'Son iki həftə ərzində bunu nə qədər tez-tez hiss etdiniz? Bu, geniş istifadə olunan rifah qiymətləndirmə vasitəsi olan WHO-5 Rifah İndeksidir.'
+    questions:
+      cheerful_score: 'Özümü şən və əhvalı yaxşı hiss etdim'
+      calm_score: 'Özümü sakit və rahat hiss etdim'
+      active_score: 'Özümü fəal və enerjili hiss etdim'
+      rested_score: 'Oyananda özümü təzə və dincəlmiş hiss etdim'
+      interested_score: 'Gündəlik həyatım məni maraqlandıran şeylərlə dolu idi'
+    scale:
+      prompt: 'Cavab seçin'
+      '0': 'Heç vaxt'
+      '1': 'Bəzən'
+      '2': 'Vaxtın yarısından azında'
+      '3': 'Vaxtın yarısından çoxunda'
+      '4': 'Vaxtın çoxunda'
+      '5': 'Həmişə'
+    create:
+      success: 'Yoxlamanı tamamladığınız üçün təşəkkürlər!'
+    reminder:
+      cta: 'WHO-5 yoxlamanızı edin'
+      banner_html: 'Son rifah yoxlamanızdan bir neçə həftə keçib. %{link}'
   stats:
+    who5_latest_score_html: 'Son rifah balınız <strong>%{score}</strong>%-dir.'
+    who5_delta: 'Son yoxlamadan bəri %{delta}'
     total_moments: >-
       <strong>Ümumilikdə</strong> <strong>%{count}</strong>
       an haqqında yazmısan.

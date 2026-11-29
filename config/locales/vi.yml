@@ -991,7 +991,32 @@ vi:
     reminder_mailer:
       subject: 'if-me.org | Đừng quên thể hiện %{name}!'
       body: 'Đậy là nhắc nhở để thể hiện %{name}!'
+  who5_check_ins:
+    new:
+      title: 'Kiểm tra sức khỏe tinh thần WHO-5'
+      instructions: 'Trong hai tuần qua, bạn đã cảm thấy như vậy bao nhiêu lần? Đây là Chỉ số Hạnh phúc WHO-5, một công cụ sàng lọc sức khỏe tinh thần được sử dụng rộng rãi.'
+    questions:
+      cheerful_score: 'Tôi cảm thấy vui vẻ và phấn chấn'
+      calm_score: 'Tôi cảm thấy bình tĩnh và thư thái'
+      active_score: 'Tôi cảm thấy năng động và tràn đầy sức sống'
+      rested_score: 'Tôi thức dậy cảm thấy sảng khoái và được nghỉ ngơi đầy đủ'
+      interested_score: 'Cuộc sống hàng ngày của tôi tràn đầy những điều tôi thấy thú vị'
+    scale:
+      prompt: 'Chọn một câu trả lời'
+      '0': 'Không lúc nào'
+      '1': 'Thỉnh thoảng'
+      '2': 'Ít hơn một nửa thời gian'
+      '3': 'Hơn một nửa thời gian'
+      '4': 'Phần lớn thời gian'
+      '5': 'Toàn bộ thời gian'
+    create:
+      success: 'Cảm ơn bạn đã hoàn thành kiểm tra!'
+    reminder:
+      cta: 'Thực hiện kiểm tra WHO-5 của bạn'
+      banner_html: 'Đã vài tuần kể từ lần kiểm tra sức khỏe tinh thần gần nhất của bạn. %{link}'
   stats:
+    who5_latest_score_html: 'Điểm sức khỏe tinh thần gần nhất của bạn là <strong>%{score}</strong>%.'
+    who5_delta: '%{delta} kể từ lần kiểm tra trước'
     total_moments: >-
       Bạn đã viết <strong>tổng số</strong> <strong>%{count}</strong> khoảnh
       khắc.

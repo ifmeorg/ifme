@@ -1001,7 +1001,32 @@ id:
     reminder_mailer:
       subject: 'if-me.org | Jangan lupa untuk melakukan %{name}!'
       body: 'Ini adalah pengingat untuk melakukan %{name}!'
+  who5_check_ins:
+    new:
+      title: 'Check-in kesejahteraan WHO-5'
+      instructions: 'Selama dua minggu terakhir, seberapa sering Anda merasakan hal ini? Ini adalah Indeks Kesejahteraan WHO-5, alat skrining kesejahteraan yang banyak digunakan.'
+    questions:
+      cheerful_score: 'Saya merasa ceria dan bersemangat'
+      calm_score: 'Saya merasa tenang dan rileks'
+      active_score: 'Saya merasa aktif dan bertenaga'
+      rested_score: 'Saya bangun tidur dengan perasaan segar dan cukup istirahat'
+      interested_score: 'Kehidupan sehari-hari saya dipenuhi dengan hal-hal yang menarik minat saya'
+    scale:
+      prompt: 'Pilih satu jawaban'
+      '0': 'Tidak pernah'
+      '1': 'Beberapa kali'
+      '2': 'Kurang dari separuh waktu'
+      '3': 'Lebih dari separuh waktu'
+      '4': 'Sebagian besar waktu'
+      '5': 'Sepanjang waktu'
+    create:
+      success: 'Terima kasih telah melakukan check-in!'
+    reminder:
+      cta: 'Lakukan check-in WHO-5 Anda'
+      banner_html: 'Sudah beberapa minggu sejak check-in kesejahteraan terakhir Anda. %{link}'
   stats:
+    who5_latest_score_html: 'Skor kesejahteraan terbaru Anda adalah <strong>%{score}</strong>%.'
+    who5_delta: '%{delta} sejak check-in terakhir'
     total_moments: 'Anda telah menulis <strong>total</strong> <strong>%{count}</strong> momen.'
     total_moment: 'Anda telah menulis <strong>total</strong> <strong>%{count}</strong> momen.'
     monthly_moments: '<strong>Bulan</strong> ini Anda menulis <strong>%{count}</strong> momen.'

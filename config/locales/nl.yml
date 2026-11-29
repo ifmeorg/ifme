@@ -1013,7 +1013,32 @@ nl:
     reminder_mailer:
       subject: 'if-me.org | Vergeet de uitvoering van %{name} niet!'
       body: 'Hier is een vriendelijke herinnering om %{name} uit te voeren!'
+  who5_check_ins:
+    new:
+      title: 'WHO-5 welzijnscheck-in'
+      instructions: 'Hoe vaak heb je je de afgelopen twee weken zo gevoeld? Dit is de WHO-5 welzijnsindex, een veelgebruikt screeningsinstrument voor welzijn.'
+    questions:
+      cheerful_score: 'Ik voelde me vrolijk en in een opperbeste stemming'
+      calm_score: 'Ik voelde me rustig en ontspannen'
+      active_score: 'Ik voelde me actief en doelbewust'
+      rested_score: 'Ik voelde me fris en uitgerust wanneer ik wakker werd'
+      interested_score: 'Mijn dagelijkse leven was gevuld met dingen die me interesseren'
+    scale:
+      prompt: 'Kies een antwoord'
+      '0': 'Helemaal niet'
+      '1': 'Soms'
+      '2': 'Minder dan de helft van de tijd'
+      '3': 'Meer dan de helft van de tijd'
+      '4': 'Meestal'
+      '5': 'Constant'
+    create:
+      success: 'Bedankt voor je check-in!'
+    reminder:
+      cta: 'Doe je WHO-5 check-in'
+      banner_html: 'Het is alweer een paar weken geleden sinds je laatste welzijnscheck-in. %{link}'
   stats:
+    who5_latest_score_html: 'Je laatste welzijnsscore is <strong>%{score}</strong>%.'
+    who5_delta: '%{delta} sinds je laatste check-in'
     total_moments: >-
       Je hebt in <strong>totaal</strong> <strong>%{count}</strong> momenten
       geschreven.
