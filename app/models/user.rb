@@ -237,13 +237,18 @@ class User < ApplicationRecord
   end
 
   private_class_method def self.update_access_token_fields(user:, access_token:)
-    user.update!(
+    attrs = {
       provider: access_token.provider,
       token: access_token.credentials.token,
-      refresh_token: access_token.credentials.refresh_token,
       uid: access_token.uid,
       access_expires_at: Time.zone.at(access_token.credentials.expires_at)
-    )
+    }
+    # Google only returns a refresh_token on first consent; preserve the
+    # existing one on later logins instead of overwriting it with nil.
+    if access_token.credentials.refresh_token.present?
+      attrs[:refresh_token] = access_token.credentials.refresh_token
+    end
+    user.update!(attrs)
   end
 
   private
