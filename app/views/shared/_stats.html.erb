@@ -46,5 +46,5 @@
 <% elsif local_assigns[:data_type] == 'moment' %>
   <%= sanitize(moments_stats) %>
 <% elsif local_assigns[:data_type] == 'who5' %>
-  <%= render partial: '/shared/who5_stats', locals: { user: local_assigns[:user] } %>
+  <%= render partial: '/shared/who5_stats', locals: { check_ins: local_assigns[:who5_check_ins] } %>
 <% end %>

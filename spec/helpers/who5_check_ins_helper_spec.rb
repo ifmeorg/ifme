@@ -37,25 +37,25 @@ describe Who5CheckInsHelper, type: :controller do
 
   describe '#who5_chart_data' do
     it 'returns an empty hash when there are no check-ins' do
-      expect(controller.who5_chart_data(user)).to eq({})
+      expect(controller.who5_chart_data(controller.who5_history(user))).to eq({})
     end
 
     it 'maps each check-in date to its percentage score' do
-      check_in = create(:who5_check_in, user_id: user.id, cheerful_score: 5, calm_score: 5,
-                                         active_score: 5, rested_score: 5, interested_score: 5)
-      expect(controller.who5_chart_data(user)).to eq(check_in.created_at.to_date => 100)
+      check_in = create(:who5_check_in, user_id: user.id, score: 5)
+      expect(controller.who5_chart_data(controller.who5_history(user))).to eq(check_in.created_at.to_date => 100)
     end
 
     it 'excludes check-ins older than 6 months' do
       create(:who5_check_in, user_id: user.id, created_at: 7.months.ago)
-      expect(controller.who5_chart_data(user)).to eq({})
+      expect(controller.who5_chart_data(controller.who5_history(user))).to eq({})
     end
 
     it 'includes a check-in made earlier today, regardless of the viewer\'s time zone' do
       check_in = create(:who5_check_in, user_id: user.id, created_at: Time.current.beginning_of_day + 1.hour)
 
       Time.use_zone('American Samoa') do
-        expect(controller.who5_chart_data(user)).to eq(check_in.created_at.to_date => check_in.percentage_score)
+        expect(controller.who5_chart_data(controller.who5_history(user)))
+          .to eq(check_in.created_at.to_date => check_in.percentage_score)
       end
     end
   end
@@ -66,22 +66,19 @@ describe Who5CheckInsHelper, type: :controller do
     end
 
     it 'is true for a recent unacknowledged low-scoring check-in' do
-      create(:who5_check_in, user_id: user.id, cheerful_score: 0, calm_score: 0,
-                             active_score: 0, rested_score: 0, interested_score: 0,
+      create(:who5_check_in, user_id: user.id, score: 0,
                              crisis_prevention_acknowledged: false, created_at: 1.week.ago)
       expect(controller.recent_unacknowledged_crisis_who5_check_ins?(user)).to be true
     end
 
     it 'is false when the low-scoring check-in is already acknowledged' do
-      create(:who5_check_in, user_id: user.id, cheerful_score: 0, calm_score: 0,
-                             active_score: 0, rested_score: 0, interested_score: 0,
+      create(:who5_check_in, user_id: user.id, score: 0,
                              crisis_prevention_acknowledged: true, created_at: 1.week.ago)
       expect(controller.recent_unacknowledged_crisis_who5_check_ins?(user)).to be false
     end
 
     it 'is false when the low-scoring check-in is older than one month' do
-      create(:who5_check_in, user_id: user.id, cheerful_score: 0, calm_score: 0,
-                             active_score: 0, rested_score: 0, interested_score: 0,
+      create(:who5_check_in, user_id: user.id, score: 0,
                              crisis_prevention_acknowledged: false, created_at: 6.weeks.ago)
       expect(controller.recent_unacknowledged_crisis_who5_check_ins?(user)).to be false
     end

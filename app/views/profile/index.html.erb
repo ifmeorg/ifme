@@ -57,7 +57,7 @@
 
 <% if @profile == current_user %>
   <div class="marginTop">
-    <%= render partial: '/shared/stats', locals: { data_type: 'who5', user: @profile } %>
+    <%= render partial: '/shared/stats', locals: { data_type: 'who5', who5_check_ins: @who5_history } %>
     <% if @react_who5_scores.present? %>
       <div class="hideOnMobile marginTop marginBottom">
         <%= react_component("ChartControl", props: {

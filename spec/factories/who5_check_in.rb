@@ -1,11 +1,15 @@
 # frozen_string_literal: true
 FactoryBot.define do
   factory :who5_check_in do
-    cheerful_score { 3 }
-    calm_score { 3 }
-    active_score { 3 }
-    rested_score { 3 }
-    interested_score { 3 }
+    transient do
+      score { 3 }
+    end
+
+    cheerful_score { score }
+    calm_score { score }
+    active_score { score }
+    rested_score { score }
+    interested_score { score }
 
     trait :with_user do
       user { create(:user1) }

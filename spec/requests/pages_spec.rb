@@ -71,8 +71,7 @@ describe "Pages", type: :request do
 
       context "with a recent unacknowledged low WHO-5 score" do
         before do
-          create(:who5_check_in, user_id: user.id, cheerful_score: 0, calm_score: 0,
-                                  active_score: 0, rested_score: 0, interested_score: 0,
+          create(:who5_check_in, user_id: user.id, score: 0,
                                   crisis_prevention_acknowledged: false, created_at: 1.week.ago)
         end
 
@@ -97,8 +96,7 @@ describe "Pages", type: :request do
 
       context "with a recent WHO-5 check-in that is not low" do
         before do
-          create(:who5_check_in, user_id: user.id, cheerful_score: 5, calm_score: 5,
-                                  active_score: 5, rested_score: 5, interested_score: 5,
+          create(:who5_check_in, user_id: user.id, score: 5,
                                   crisis_prevention_acknowledged: false, created_at: 1.week.ago)
         end
 
@@ -110,8 +108,7 @@ describe "Pages", type: :request do
 
       context "when the low WHO-5 check-in is already acknowledged" do
         before do
-          create(:who5_check_in, user_id: user.id, cheerful_score: 0, calm_score: 0,
-                                  active_score: 0, rested_score: 0, interested_score: 0,
+          create(:who5_check_in, user_id: user.id, score: 0,
                                   crisis_prevention_acknowledged: true, created_at: 1.week.ago)
         end
 
@@ -123,8 +120,7 @@ describe "Pages", type: :request do
 
       context "when the low WHO-5 check-in is older than one month" do
         before do
-          create(:who5_check_in, user_id: user.id, cheerful_score: 0, calm_score: 0,
-                                  active_score: 0, rested_score: 0, interested_score: 0,
+          create(:who5_check_in, user_id: user.id, score: 0,
                                   crisis_prevention_acknowledged: false, created_at: 6.weeks.ago)
         end
 

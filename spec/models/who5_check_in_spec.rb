@@ -64,32 +64,19 @@ describe Who5CheckIn, type: :model do
     end
 
     it 'returns 100 when all items are maxed' do
-      check_in = described_class.new(
-        valid_attributes.merge(
-          cheerful_score: 5, calm_score: 5, active_score: 5,
-          rested_score: 5, interested_score: 5
-        )
-      )
+      check_in = described_class.new(valid_attributes.merge(uniform_scores(5)))
       expect(check_in.percentage_score).to eq 100
     end
 
     it 'returns 0 when all items are at the minimum' do
-      check_in = described_class.new(
-        valid_attributes.merge(
-          cheerful_score: 0, calm_score: 0, active_score: 0,
-          rested_score: 0, interested_score: 0
-        )
-      )
+      check_in = described_class.new(valid_attributes.merge(uniform_scores(0)))
       expect(check_in.percentage_score).to eq 0
     end
   end
 
   describe '#low_score?' do
     it 'is true when the total raw score is below 13' do
-      check_in = described_class.new(
-        valid_attributes.merge(cheerful_score: 2, calm_score: 2, active_score: 2,
-                                rested_score: 2, interested_score: 2)
-      )
+      check_in = described_class.new(valid_attributes.merge(uniform_scores(2)))
       expect(check_in).to be_low_score
     end
 
@@ -114,5 +101,9 @@ describe Who5CheckIn, type: :model do
            interested_score created_at updated_at]
       )
     end
+  end
+
+  def uniform_scores(value)
+    Who5CheckIn::ITEM_ATTRIBUTES.index_with(value).transform_keys(&:to_sym)
   end
 end

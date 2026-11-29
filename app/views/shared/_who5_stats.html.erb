@@ -1,4 +1,3 @@
-<% check_ins = who5_history(user) %>
 <% if check_ins.any? %>
   <div class="center stats who5Stats">
     <div>
@@ -7,8 +6,8 @@
     <% delta = who5_delta(check_ins) %>
     <% if delta %>
       <div class="who5Delta <%= who5_delta_css_class(delta) %>">
-        <% unless delta.zero? %>
-          <i class="fa <%= delta.positive? ? 'fa-caret-up' : 'fa-caret-down' %>" aria-hidden="true"></i>
+        <% if (icon = who5_delta_icon(delta)) %>
+          <i class="fa <%= icon %>" aria-hidden="true"></i>
         <% end %>
         <%= t('stats.who5_delta', delta: who5_delta_text(delta)) %>
       </div>

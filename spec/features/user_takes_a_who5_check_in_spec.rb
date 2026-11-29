@@ -72,8 +72,7 @@ feature 'UserTakesAWho5CheckIn', type: :feature, js: true do
     end
 
     it 'shows a point-difference delta and history after a second check-in' do
-      create(:who5_check_in, user_id: user.id, cheerful_score: 2, calm_score: 2,
-                             active_score: 2, rested_score: 2, interested_score: 2, created_at: 1.week.ago)
+      create(:who5_check_in, user_id: user.id, score: 2, created_at: 1.week.ago)
       login_as user
       visit new_who5_check_in_path
 

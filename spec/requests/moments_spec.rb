@@ -339,13 +339,11 @@ describe 'Moments', type: :request do
                       created_at: 2.months.ago)
     end
     let!(:low_who5_check_in) do
-      create(:who5_check_in, user_id: user.id, cheerful_score: 0, calm_score: 0,
-                             active_score: 0, rested_score: 0, interested_score: 0,
+      create(:who5_check_in, user_id: user.id, score: 0,
                              crisis_prevention_acknowledged: false, created_at: 1.week.ago)
     end
     let!(:old_low_who5_check_in) do
-      create(:who5_check_in, user_id: user.id, cheerful_score: 0, calm_score: 0,
-                             active_score: 0, rested_score: 0, interested_score: 0,
+      create(:who5_check_in, user_id: user.id, score: 0,
                              crisis_prevention_acknowledged: false, created_at: 6.weeks.ago)
     end
 

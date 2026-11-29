@@ -17,6 +17,12 @@ module Who5StatsHelper
     'who5DeltaNeutral'
   end
 
+  def who5_delta_icon(delta)
+    return nil if delta.zero?
+
+    delta.positive? ? 'fa-caret-up' : 'fa-caret-down'
+  end
+
   def who5_delta_text(delta)
     delta.zero? ? delta.to_s : format('%+d', delta)
   end

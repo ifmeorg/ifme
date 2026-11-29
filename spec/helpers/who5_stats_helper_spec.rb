@@ -26,11 +26,7 @@ describe Who5StatsHelper, type: :controller do
       create(
         :who5_check_in,
         user_id: user.id,
-        cheerful_score: score,
-        calm_score: score,
-        active_score: score,
-        rested_score: score,
-        interested_score: score
+        score: score
       )
     end
 
@@ -69,6 +65,34 @@ describe Who5StatsHelper, type: :controller do
 
     it 'uses the neutral class for an unchanged score' do
       expect(controller.who5_delta_css_class(0)).to eq 'who5DeltaNeutral'
+    end
+  end
+
+  describe '#who5_delta_icon' do
+    it 'is an upward caret for a positive delta' do
+      expect(controller.who5_delta_icon(1)).to eq 'fa-caret-up'
+    end
+
+    it 'is a downward caret for a negative delta' do
+      expect(controller.who5_delta_icon(-1)).to eq 'fa-caret-down'
+    end
+
+    it 'is nil for an unchanged score' do
+      expect(controller.who5_delta_icon(0)).to be_nil
+    end
+  end
+
+  describe '#who5_delta_text' do
+    it 'shows a plus sign for a positive delta' do
+      expect(controller.who5_delta_text(40)).to eq '+40'
+    end
+
+    it 'shows a minus sign for a negative delta' do
+      expect(controller.who5_delta_text(-40)).to eq '-40'
+    end
+
+    it 'shows an unsigned zero for an unchanged score' do
+      expect(controller.who5_delta_text(0)).to eq '0'
     end
   end
 end

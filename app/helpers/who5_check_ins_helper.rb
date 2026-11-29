@@ -18,14 +18,13 @@ module Who5CheckInsHelper
     user.who5_check_ins.recent_unacknowledged.any?(&:low_score?)
   end
 
-  def who5_chart_data(user)
-    range = 6.months.ago..Time.current
-    user.who5_check_ins
-        .where(created_at: range)
-        .order(:created_at)
-        .each_with_object({}) do |check_in, hash|
-          hash[check_in.created_at.to_date] = check_in.percentage_score
-        end
+  def who5_chart_data(check_ins)
+    cutoff = 6.months.ago
+    check_ins.select { |check_in| check_in.created_at >= cutoff }
+             .sort_by(&:created_at)
+             .each_with_object({}) do |check_in, hash|
+               hash[check_in.created_at.to_date] = check_in.percentage_score
+             end
   end
 
   private

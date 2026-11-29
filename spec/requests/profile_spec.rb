@@ -49,10 +49,8 @@ describe "Profile", type: :request do
 
           it "shows the WHO-5 stats, delta, history, and chart for the profile owner" do
             create(:moment, user: user)
-            create(:who5_check_in, user_id: user.id, cheerful_score: 2, calm_score: 2,
-                                    active_score: 2, rested_score: 2, interested_score: 2, created_at: 2.weeks.ago)
-            create(:who5_check_in, user_id: user.id, cheerful_score: 4, calm_score: 4,
-                                    active_score: 4, rested_score: 4, interested_score: 4)
+            create(:who5_check_in, user_id: user.id, score: 2, created_at: 2.weeks.ago)
+            create(:who5_check_in, user_id: user.id, score: 4)
 
             get profile_index_path, params: {uid: user.uid}
             expect(response.body).to include("Your latest well-being score is <strong>80%</strong>.")
