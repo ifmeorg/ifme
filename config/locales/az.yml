@@ -1114,6 +1114,7 @@ az:
         Özündə dəyər verdiyin bir cəhət nədir?<br />Bu gün nəyi
         səbirsizliklə gözləyirsən?
   paused_accounts:
+    comment_blocked: "Bu hesab dayandırılıb, ona görə yeni şərhlər əlavə etmək mümkün deyil."
     settings_text: "if-me.org-dan fasiləyə ehtiyacınız var?"
     pause_button: "Hesabımı dayandır"
     pause_confirm: "Hesabınız dayandırılsın? Gözləyən müttəfiq sorğuları ləğv ediləcək. Yenidən daxil olaraq davam edə bilərsiniz."

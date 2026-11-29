@@ -1239,6 +1239,7 @@ de:
         Nenne eine Sache, die Du an Dir selbst schätzst.<br />Worauf freust Du
         Dich heute?
   paused_accounts:
+    comment_blocked: "Dieses Konto ist pausiert. Neue Kommentare können nicht hinzugefügt werden."
     settings_text: "Brauchst du eine Pause von if-me.org?"
     pause_button: "Mein Konto pausieren"
     pause_confirm: "Konto pausieren? Offene Verbündeten-Anfragen werden storniert. Du kannst es fortsetzen, indem du dich wieder anmeldest."

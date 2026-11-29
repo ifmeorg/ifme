@@ -1117,6 +1117,7 @@ en:
         What is one thing you appreciate about yourself?<br />What are you
         looking forward to today?
   paused_accounts:
+    comment_blocked: "This account is paused, so new comments cannot be added."
     settings_text: "Need a break from if-me.org?"
     pause_button: "Pause my account"
     pause_confirm: "Pause your account? Pending ally requests will be cancelled. You can resume by signing in again."

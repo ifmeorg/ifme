@@ -1170,6 +1170,7 @@ nl:
       premade2_name: Dankbaarheid
       premade2_description: Wat waardeer je aan jezelf?<br />Waar kijk je vandaag naar uit?
   paused_accounts:
+    comment_blocked: "Dit account is gepauzeerd, dus er kunnen geen nieuwe reacties worden toegevoegd."
     settings_text: "Even pauze nodig van if-me.org?"
     pause_button: "Mijn account pauzeren"
     pause_confirm: "Je account pauzeren? Openstaande bondgenootverzoeken worden geannuleerd. Je kunt het hervatten door opnieuw in te loggen."

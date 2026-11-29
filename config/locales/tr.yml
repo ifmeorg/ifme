@@ -1101,6 +1101,7 @@ tr:
         Kendinizde değer verdiğiniz bir özellik nedir?<br />Bugün neyi heyecanla
         bekliyorsunuz?
   paused_accounts:
+    comment_blocked: "Bu hesap duraklatıldığı için yeni yorum eklenemiyor."
     settings_text: "if-me.org'a ara vermek ister misiniz?"
     pause_button: "Hesabımı duraklat"
     pause_confirm: "Hesabınız duraklatılsın mı? Bekleyen müttefik istekleri iptal edilecek. Tekrar giriş yaparak devam edebilirsiniz."

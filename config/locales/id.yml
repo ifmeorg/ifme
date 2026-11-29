@@ -1155,6 +1155,7 @@ id:
         Apa yang Anda syukuri tentang diri Anda?<br />Apa yang sedang Anda
         nantikan hari ini?
   paused_accounts:
+    comment_blocked: "Akun ini sedang dijeda, sehingga komentar baru tidak dapat ditambahkan."
     settings_text: "Butuh jeda dari if-me.org?"
     pause_button: "Jeda akun saya"
     pause_confirm: "Jeda akun Anda? Permintaan sekutu yang tertunda akan dibatalkan. Anda dapat melanjutkannya dengan masuk kembali."

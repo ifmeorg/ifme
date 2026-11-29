@@ -941,6 +941,7 @@ zh-CN:
       premade2_name: 感激
       premade2_description: 您欣賞自己的一件事是什麼？<br />您今天期待什麼？
   paused_accounts:
+    comment_blocked: "该账户已暂停，无法添加新评论。"
     settings_text: "想暂时离开 if-me.org 休息一下吗？"
     pause_button: "暂停我的账户"
     pause_confirm: "要暂停您的账户吗？待处理的盟友请求将被取消。重新登录即可恢复。"

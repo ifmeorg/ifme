@@ -60,8 +60,9 @@ class MomentsController < ApplicationController
     if (publishing? && !@moment.published?) || saving_as_draft?
       @moment.published_at = !saving_as_draft? && Time.zone.now
     end
-    empty_array_for :viewers, :mood, :strategy, :category
-    shared_update(@moment, moment_params)
+    viewers = @moment.viewers_keeping_paused(moment_params[:viewers])
+    empty_array_for :mood, :strategy, :category
+    shared_update(@moment, moment_params.merge(viewers:))
   end
 
   # DELETE /moments/1

@@ -980,6 +980,7 @@ zh-TW:
       premade2_description: >-
         您最欣賞自己的一件事是什麼？<br />今天有什麼值得期待的事？
   paused_accounts:
+    comment_blocked: "此帳戶已暫停，無法新增留言。"
     settings_text: "想暫時離開 if-me.org 休息一下嗎？"
     pause_button: "暫停我的帳戶"
     pause_confirm: "要暫停您的帳戶嗎？待處理的盟友請求將會取消。重新登入即可恢復。"

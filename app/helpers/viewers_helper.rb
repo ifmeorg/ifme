@@ -60,7 +60,7 @@ module ViewersHelper
     return only_you_as_viewer(link) if data.blank?
 
     ids = Array(data)
-    names_by_id = User.where(id: ids).pluck(:id, :name).to_h
+    names_by_id = User.where(id: ids, paused_at: nil).pluck(:id, :name).to_h
     names = ids.filter_map { |id| names_by_id[id] }.to_sentence
     return only_you_as_viewer(link) if names.blank?
 

@@ -1139,6 +1139,7 @@ sv:
         Vad är en sak du uppskattar med dig själv?<br />Vad ser du fram emot
         idag?
   paused_accounts:
+    comment_blocked: "Det här kontot är pausat, så det går inte att lägga till nya kommentarer."
     settings_text: "Behöver du en paus från if-me.org?"
     pause_button: "Pausa mitt konto"
     pause_confirm: "Vill du pausa ditt konto? Väntande förfrågningar om allierade avbryts. Du kan återuppta det genom att logga in igen."

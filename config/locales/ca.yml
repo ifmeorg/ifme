@@ -1146,6 +1146,7 @@ ca:
       premade2_description: Què és el que valores de tu mateix/a?<br />Què esperes avui?
 
   paused_accounts:
+    comment_blocked: "Aquest compte està en pausa, per això no es poden afegir comentaris nous."
     settings_text: "Necessites un descans d'if-me.org?"
     pause_button: "Posa el meu compte en pausa"
     pause_confirm: "Vols posar el compte en pausa? Les sol·licituds d'aliats pendents es cancel·laran. Pots reprendre'l tornant a iniciar la sessió."

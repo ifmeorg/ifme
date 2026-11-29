@@ -1167,6 +1167,7 @@ it:
         Qual è una cosa che apprezzi di te stesso?<br />Cosa aspetti con
         impazienza oggi?
   paused_accounts:
+    comment_blocked: "Questo account è in pausa, quindi non è possibile aggiungere nuovi commenti."
     settings_text: "Ti serve una pausa da if-me.org?"
     pause_button: "Metti in pausa il mio account"
     pause_confirm: "Mettere in pausa il tuo account? Le richieste di alleati in sospeso verranno annullate. Potrai riattivarlo accedendo di nuovo."

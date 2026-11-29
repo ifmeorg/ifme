@@ -1151,6 +1151,7 @@ vi:
         Bạn đánh giá cao điều gì ở bản thân?<br />Bạn mong đợi điều gì ở ngày
         hôm nay?
   paused_accounts:
+    comment_blocked: "Tài khoản này đang tạm dừng nên không thể thêm bình luận mới."
     settings_text: "Bạn cần tạm nghỉ khỏi if-me.org?"
     pause_button: "Tạm dừng tài khoản của tôi"
     pause_confirm: "Tạm dừng tài khoản của bạn? Các yêu cầu đồng minh đang chờ sẽ bị hủy. Bạn có thể tiếp tục bằng cách đăng nhập lại."

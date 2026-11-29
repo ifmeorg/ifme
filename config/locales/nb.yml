@@ -1133,6 +1133,7 @@ nb:
         Hva er en ting du setter pris på med deg selv?<br />Hva gleder du deg
         til i dag?
   paused_accounts:
+    comment_blocked: "Denne kontoen er satt på pause, så det kan ikke legges til nye kommentarer."
     settings_text: "Trenger du en pause fra if-me.org?"
     pause_button: "Sett kontoen min på pause"
     pause_confirm: "Vil du sette kontoen på pause? Ventende forespørsler om støttespillere blir avbrutt. Du kan gjenoppta den ved å logge inn igjen."

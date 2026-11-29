@@ -150,6 +150,21 @@ describe 'Invitation', type: :request do
       end
     end
 
+    context 'when the inviter has paused their account' do
+      it 'accepts the invitation without creating an allyship' do
+        token = invited_user.raw_invitation_token
+        update_params = { name: name, password: password, password_confirmation: password, invitation_token: token }
+        allow_any_instance_of(::Users::InvitationsController).to receive(:update_resource_params).and_return(update_params)
+        user.pause!
+
+        expect { put user_invitation_path, params: update_params }
+          .not_to change(Allyship, :count)
+
+        expect(invited_user.reload.invitation_accepted_at).to be_present
+        expect(response).to have_http_status(302)
+      end
+    end
+
     context 'when invalid params are given' do
       it 'does not create an allyship' do
         # Arrange

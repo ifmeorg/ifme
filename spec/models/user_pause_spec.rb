@@ -44,4 +44,16 @@ describe User, 'pausing' do
 
     expect(Allyship.where(user: [user, ally])).to be_empty
   end
+
+  it 'explains why a comment on a paused account is rejected' do
+    moment = create(:moment, user: user)
+    user.pause!
+
+    comment = Comment.new(commentable_type: 'Moment', commentable_id: moment.id,
+                          comment_by: ally.id, comment: 'Hi', visibility: 'all')
+
+    expect(comment).not_to be_valid
+    expect(comment.errors[:base])
+      .to include(I18n.t('paused_accounts.comment_blocked'))
+  end
 end

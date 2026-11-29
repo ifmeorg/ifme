@@ -1178,6 +1178,7 @@ fr:
         Qu'est-ce que vous appréciez chez vous?<br />Qu'attendez-vous
         aujourd'hui?
   paused_accounts:
+    comment_blocked: "Ce compte est en pause. Il n'est pas possible d'ajouter de nouveaux commentaires."
     settings_text: "Besoin d'une pause d'if-me.org ?"
     pause_button: "Mettre mon compte en pause"
     pause_confirm: "Mettre votre compte en pause ? Les demandes d'alliés en attente seront annulées. Vous pourrez le réactiver en vous reconnectant."

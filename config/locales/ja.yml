@@ -872,6 +872,7 @@ ja:
       premade2_name: '感謝'
       premade2_description: '自分のいいところを1つ挙げるとしたら？<br />今日楽しみにしていることは何ですか？'
   paused_accounts:
+    comment_blocked: "このアカウントは一時停止中のため、新しいコメントは追加できません。"
     settings_text: "if-me.orgを少しお休みしますか？"
     pause_button: "アカウントを一時停止する"
     pause_confirm: "アカウントを一時停止しますか？保留中の味方リクエストはキャンセルされます。もう一度ログインすれば再開できます。"

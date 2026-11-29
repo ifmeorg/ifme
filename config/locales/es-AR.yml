@@ -1127,6 +1127,7 @@ es-AR:
       premade2_name: Gratitud
       premade2_description: '¿Qué es algo que valorás de vos mismo/a?<br />¿Qué te da ganas de que llegue hoy?'
   paused_accounts:
+    comment_blocked: "Esta cuenta está en pausa, así que no se pueden agregar comentarios nuevos."
     settings_text: "¿Necesitás un descanso de if-me.org?"
     pause_button: "Pausar mi cuenta"
     pause_confirm: "¿Pausar tu cuenta? Las solicitudes de aliados pendientes se cancelarán. Podés reanudarla volviendo a iniciar sesión."

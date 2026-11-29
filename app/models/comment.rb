@@ -72,7 +72,7 @@ class Comment < ApplicationRecord
     ]
     return unless story_class&.find_by(id: commentable_id)&.user&.paused?
 
-    errors.add(:base, 'this account is paused')
+    errors.add(:base, I18n.t('paused_accounts.comment_blocked'))
   end
 
   def associated_record
