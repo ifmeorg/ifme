@@ -16,7 +16,8 @@ class PagesController < ApplicationController
     if user_signed_in?
       setup_stories
       load_dashboard_data if @stories.present? && @stories.count.positive?
-      @show_crisis_prevention_index = recent_unacknowledged_crisis_moments?
+      @show_crisis_prevention_index = recent_unacknowledged_crisis_moments? ||
+                                       recent_unacknowledged_crisis_who5_check_ins?(current_user)
       @show_who5_reminder = who5_reminder_due?
     else
       @blurbs = set_blurbs

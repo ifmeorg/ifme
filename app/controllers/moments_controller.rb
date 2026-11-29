@@ -83,6 +83,10 @@ class MomentsController < ApplicationController
         crisis_prevention_acknowledged_text: moment.why
       )
     end
+    current_user.who5_check_ins
+                .where(crisis_prevention_acknowledged: false)
+                .where('created_at >= ?', 1.month.ago)
+                .update_all(crisis_prevention_acknowledged: true)
     render json: { acknowledged: true }
   end
 

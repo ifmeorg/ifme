@@ -49,4 +49,36 @@ describe Who5CheckInsHelper, type: :controller do
       end
     end
   end
+
+  describe '#recent_unacknowledged_crisis_who5_check_ins?' do
+    it 'is false when there are no check-ins' do
+      expect(controller.recent_unacknowledged_crisis_who5_check_ins?(user)).to be false
+    end
+
+    it 'is true for a recent unacknowledged low-scoring check-in' do
+      create(:who5_check_in, user_id: user.id, cheerful_score: 0, calm_score: 0,
+                             active_score: 0, rested_score: 0, interested_score: 0,
+                             crisis_prevention_acknowledged: false, created_at: 1.week.ago)
+      expect(controller.recent_unacknowledged_crisis_who5_check_ins?(user)).to be true
+    end
+
+    it 'is false when the low-scoring check-in is already acknowledged' do
+      create(:who5_check_in, user_id: user.id, cheerful_score: 0, calm_score: 0,
+                             active_score: 0, rested_score: 0, interested_score: 0,
+                             crisis_prevention_acknowledged: true, created_at: 1.week.ago)
+      expect(controller.recent_unacknowledged_crisis_who5_check_ins?(user)).to be false
+    end
+
+    it 'is false when the low-scoring check-in is older than one month' do
+      create(:who5_check_in, user_id: user.id, cheerful_score: 0, calm_score: 0,
+                             active_score: 0, rested_score: 0, interested_score: 0,
+                             crisis_prevention_acknowledged: false, created_at: 6.weeks.ago)
+      expect(controller.recent_unacknowledged_crisis_who5_check_ins?(user)).to be false
+    end
+
+    it 'is false when the recent check-in is not low-scoring' do
+      create(:who5_check_in, user_id: user.id, created_at: 1.week.ago)
+      expect(controller.recent_unacknowledged_crisis_who5_check_ins?(user)).to be false
+    end
+  end
 end

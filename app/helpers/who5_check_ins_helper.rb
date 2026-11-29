@@ -14,6 +14,13 @@ module Who5CheckInsHelper
     last.nil? || last.created_at <= 2.weeks.ago
   end
 
+  def recent_unacknowledged_crisis_who5_check_ins?(user)
+    user.who5_check_ins
+        .where(crisis_prevention_acknowledged: false)
+        .where('created_at >= ?', 1.month.ago)
+        .any?(&:low_score?)
+  end
+
   def who5_chart_data(user)
     range = 6.months.ago..Time.current
     user.who5_check_ins

@@ -75,6 +75,29 @@ describe Who5CheckIn, type: :model do
     end
   end
 
+  describe '#low_score?' do
+    it 'is true when the total raw score is below 13' do
+      check_in = described_class.new(
+        valid_attributes.merge(cheerful_score: 2, calm_score: 2, active_score: 2,
+                                rested_score: 2, interested_score: 2)
+      )
+      expect(check_in).to be_low_score
+    end
+
+    it 'is false when the total raw score is 13 or above and no item is 0 or 1' do
+      check_in = described_class.new(valid_attributes)
+      expect(check_in).not_to be_low_score
+    end
+
+    it 'is true when a single item is 0 or 1, even if the total score is not low' do
+      check_in = described_class.new(
+        valid_attributes.merge(cheerful_score: 5, calm_score: 5, active_score: 5,
+                                rested_score: 5, interested_score: 1)
+      )
+      expect(check_in).to be_low_score
+    end
+  end
+
   describe 'USER_DATA_ATTRIBUTES' do
     it 'includes the item scores and timestamps' do
       expect(described_class::USER_DATA_ATTRIBUTES).to eq(

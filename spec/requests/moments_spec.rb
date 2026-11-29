@@ -338,6 +338,16 @@ describe 'Moments', type: :request do
                       crisis_prevention_acknowledged: false,
                       created_at: 2.months.ago)
     end
+    let!(:low_who5_check_in) do
+      create(:who5_check_in, user_id: user.id, cheerful_score: 0, calm_score: 0,
+                             active_score: 0, rested_score: 0, interested_score: 0,
+                             crisis_prevention_acknowledged: false, created_at: 1.week.ago)
+    end
+    let!(:old_low_who5_check_in) do
+      create(:who5_check_in, user_id: user.id, cheerful_score: 0, calm_score: 0,
+                             active_score: 0, rested_score: 0, interested_score: 0,
+                             crisis_prevention_acknowledged: false, created_at: 6.weeks.ago)
+    end
 
     context 'when the user is logged in' do
       before do
@@ -366,6 +376,14 @@ describe 'Moments', type: :request do
 
       it 'does not acknowledge moments older than one month' do
         expect(old_moment.reload.crisis_prevention_acknowledged).to be false
+      end
+
+      it 'acknowledges recent unacknowledged low WHO-5 check-ins' do
+        expect(low_who5_check_in.reload.crisis_prevention_acknowledged).to be true
+      end
+
+      it 'does not acknowledge WHO-5 check-ins older than one month' do
+        expect(old_low_who5_check_in.reload.crisis_prevention_acknowledged).to be false
       end
     end
 
