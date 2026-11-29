@@ -1,0 +1,55 @@
+# frozen_string_literal: true
+module Who5CheckInsHelper
+  include FormHelper
+
+  def new_who5_check_in_props
+    new_form_props(who5_check_in_form_inputs, who5_check_ins_path)
+  end
+
+  def who5_reminder_due?
+    return false unless user_signed_in?
+
+    last = current_user.who5_check_ins.order(created_at: :desc).first
+    last.nil? || last.created_at <= 2.weeks.ago
+  end
+
+  def who5_chart_data(user)
+    range = 6.months.ago..Time.current
+    user.who5_check_ins
+        .where(created_at: range)
+        .order(:created_at)
+        .each_with_object({}) do |check_in, hash|
+          hash[check_in.created_at.to_date] = check_in.percentage_score
+        end
+  end
+
+  private
+
+  def who5_check_in_form_inputs
+    Who5CheckIn::ITEM_ATTRIBUTES.map { |attr| who5_score_input(attr) }
+  end
+
+  def who5_score_input(attr)
+    {
+      id: "who5_check_in_#{attr}",
+      name: "who5_check_in[#{attr}]",
+      type: 'select',
+      label: t("who5_check_ins.questions.#{attr}"),
+      value: '',
+      options: who5_scale_options(attr)
+    }
+  end
+
+  def who5_scale_options(attr)
+    [{ id: "#{attr}_blank", value: '', label: t('who5_check_ins.scale.prompt') }] +
+      (0..5).map { |value| who5_scale_option(attr, value) }
+  end
+
+  def who5_scale_option(attr, value)
+    {
+      id: "#{attr}_#{value}",
+      value: value.to_s,
+      label: t("who5_check_ins.scale.#{value}")
+    }
+  end
+end

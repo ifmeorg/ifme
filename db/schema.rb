@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2026_11_28_000001) do
+ActiveRecord::Schema[7.0].define(version: 2026_11_29_000001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -343,6 +343,19 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_28_000001) do
     t.index ["user_id"], name: "index_users_data_requests_on_user_id"
   end
 
+  create_table "who5_check_ins", force: :cascade do |t|
+    t.integer "cheerful_score", null: false
+    t.integer "calm_score", null: false
+    t.integer "active_score", null: false
+    t.integer "rested_score", null: false
+    t.integer "interested_score", null: false
+    t.bigint "user_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id", "created_at"], name: "index_who5_check_ins_on_user_id_and_created_at"
+    t.index ["user_id"], name: "index_who5_check_ins_on_user_id"
+  end
+
   add_foreign_key "moment_templates", "users"
   add_foreign_key "moments_categories", "categories"
   add_foreign_key "moments_categories", "moments"
@@ -353,4 +366,5 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_28_000001) do
   add_foreign_key "strategies_categories", "categories"
   add_foreign_key "strategies_categories", "strategies"
   add_foreign_key "users_data_requests", "users"
+  add_foreign_key "who5_check_ins", "users"
 end

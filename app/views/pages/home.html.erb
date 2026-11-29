@@ -10,6 +10,12 @@
   <%= react_component('CrisisPrevention', props: { acknowledged: false }) %>
 <% end %>
 
+<% if @show_who5_reminder %>
+  <div class="notice who5Reminder">
+    <%= t('who5_check_ins.reminder.banner_html', link: link_to(t('who5_check_ins.reminder.cta'), new_who5_check_in_path)) %>
+  </div>
+<% end %>
+
 <% if !user_signed_in? %>
   <%= render partial: 'not_signed_in' %>
 <% elsif @stories.any? %>

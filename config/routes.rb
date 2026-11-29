@@ -49,6 +49,8 @@ Rails.application.routes.draw do
 
   resources :secret_shares, only: %i[create show destroy]
 
+  resources :who5_check_ins, only: %i[new create]
+
   resources :strategies do
     collection do
       post 'premade'

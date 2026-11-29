@@ -5,6 +5,7 @@ class PagesController < ApplicationController
   include MomentsHelper
   include PagesHelper
   include PagesConcern
+  include Who5CheckInsHelper
 
   skip_before_action :if_not_signed_in, except: %i[home_data]
   before_action :if_not_signed_in, only: %i[home_data]
@@ -16,6 +17,7 @@ class PagesController < ApplicationController
       setup_stories
       load_dashboard_data if @stories.present? && @stories.count.positive?
       @show_crisis_prevention_index = recent_unacknowledged_crisis_moments?
+      @show_who5_reminder = who5_reminder_due?
     else
       @blurbs = set_blurbs
       @posts = fetch_posts
