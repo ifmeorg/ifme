@@ -74,10 +74,7 @@ class PagesController < ApplicationController
   private
 
   def recent_unacknowledged_crisis_moments?
-    current_user.moments
-                .where(crisis_prevention_acknowledged: false)
-                .where('created_at >= ?', 1.month.ago)
-                .any? do |moment|
+    current_user.moments.recent_unacknowledged.any? do |moment|
       ResourceRecommendations.new(moment: moment, current_user: current_user)
                              .has_crisis_keywords?
     end

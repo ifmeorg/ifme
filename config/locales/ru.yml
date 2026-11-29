@@ -1003,7 +1003,7 @@ ru:
       cta: 'Пройти опрос WHO-5'
       banner_html: 'Прошло уже пару недель с последнего опроса о вашем самочувствии. %{link}'
   stats:
-    who5_latest_score_html: 'Ваш последний показатель самочувствия: <strong>%{score}</strong>%.'
+    who5_latest_score_html: 'Ваш последний показатель самочувствия: <strong>%{score}%</strong>.'
     who5_delta: '%{delta} с последнего опроса'
     total_moments: >-
       <strong>Всего</strong> вы написали моментов:

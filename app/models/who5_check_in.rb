@@ -24,11 +24,14 @@ class Who5CheckIn < ApplicationRecord
     interested_score
   ].freeze
 
+  include CrisisPreventable
+
   belongs_to :user
 
   scope :recent, -> { order('created_at DESC') }
 
   validates(*ITEM_ATTRIBUTES, inclusion: { in: 0..5 })
+  validate :scores_must_be_integers
 
   USER_DATA_ATTRIBUTES = (%w[id] + ITEM_ATTRIBUTES + %w[created_at updated_at]).freeze
 
@@ -47,5 +50,16 @@ class Who5CheckIn < ApplicationRecord
 
   def low_score?
     total_score < LOW_SCORE_RAW_THRESHOLD || ITEM_ATTRIBUTES.any? { |attr| send(attr) <= 1 }
+  end
+
+  private
+
+  def scores_must_be_integers
+    ITEM_ATTRIBUTES.each do |attribute|
+      raw_score = public_send("#{attribute}_before_type_cast")
+      next if raw_score.blank? || raw_score.to_s.match?(/\A[+-]?\d+\z/)
+
+      errors.add(attribute, :invalid)
+    end
   end
 end

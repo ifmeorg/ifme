@@ -1015,7 +1015,7 @@ vi:
       cta: 'Thực hiện kiểm tra WHO-5 của bạn'
       banner_html: 'Đã vài tuần kể từ lần kiểm tra sức khỏe tinh thần gần nhất của bạn. %{link}'
   stats:
-    who5_latest_score_html: 'Điểm sức khỏe tinh thần gần nhất của bạn là <strong>%{score}</strong>%.'
+    who5_latest_score_html: 'Điểm sức khỏe tinh thần gần nhất của bạn là <strong>%{score}%</strong>.'
     who5_delta: '%{delta} kể từ lần kiểm tra trước'
     total_moments: >-
       Bạn đã viết <strong>tổng số</strong> <strong>%{count}</strong> khoảnh

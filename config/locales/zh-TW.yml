@@ -868,7 +868,7 @@ zh-TW:
       cta: '進行你的 WHO-5 打卡'
       banner_html: '距離你上次身心健康打卡已經有幾週了。%{link}'
   stats:
-    who5_latest_score_html: '你最近的身心健康得分是 <strong>%{score}</strong>%。'
+    who5_latest_score_html: '你最近的身心健康得分是 <strong>%{score}%</strong>。'
     who5_delta: '較上次打卡 %{delta}'
     total_moments: >-
       您已撰寫<strong>共</strong> <strong>%{count}</strong> 篇心情記事。

@@ -76,7 +76,17 @@ describe User do
     it { is_expected.to have_many :moods }
     it { is_expected.to have_many :moments }
     it { is_expected.to have_many :categories }
+    it { is_expected.to have_many(:who5_check_ins).dependent(:destroy) }
     it { is_expected.to belong_to(:invited_by).optional }
+  end
+
+  describe 'destroying WHO-5 check-ins' do
+    it 'deletes associated check-ins when the user is deleted' do
+      user = create(:user1)
+      create(:who5_check_in, user: user)
+
+      expect { user.destroy }.to change(Who5CheckIn, :count).by(-1)
+    end
   end
 
   context 'with validations' do

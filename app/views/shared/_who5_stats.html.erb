@@ -10,7 +10,7 @@
         <% unless delta.zero? %>
           <i class="fa <%= delta.positive? ? 'fa-caret-up' : 'fa-caret-down' %>" aria-hidden="true"></i>
         <% end %>
-        <%= t('stats.who5_delta', delta: format('%+d', delta)) %>
+        <%= t('stats.who5_delta', delta: who5_delta_text(delta)) %>
       </div>
     <% end %>
     <ul class="who5History">

@@ -1025,7 +1025,7 @@ id:
       cta: 'Lakukan check-in WHO-5 Anda'
       banner_html: 'Sudah beberapa minggu sejak check-in kesejahteraan terakhir Anda. %{link}'
   stats:
-    who5_latest_score_html: 'Skor kesejahteraan terbaru Anda adalah <strong>%{score}</strong>%.'
+    who5_latest_score_html: 'Skor kesejahteraan terbaru Anda adalah <strong>%{score}%</strong>.'
     who5_delta: '%{delta} sejak check-in terakhir'
     total_moments: 'Anda telah menulis <strong>total</strong> <strong>%{count}</strong> momen.'
     total_moment: 'Anda telah menulis <strong>total</strong> <strong>%{count}</strong> momen.'

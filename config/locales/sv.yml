@@ -1006,7 +1006,7 @@ sv:
       cta: 'Gör din WHO-5-check-in'
       banner_html: 'Det har gått några veckor sedan din senaste välbefinnandecheck-in. %{link}'
   stats:
-    who5_latest_score_html: 'Ditt senaste välbefinnandevärde är <strong>%{score}</strong>%.'
+    who5_latest_score_html: 'Ditt senaste välbefinnandevärde är <strong>%{score}%</strong>.'
     who5_delta: '%{delta} sedan din senaste check-in'
     total_moments: >-
       Du har <strong>totalt</strong> skrivit <strong>%{count}</strong>

@@ -10,15 +10,12 @@ module Who5CheckInsHelper
   def who5_reminder_due?
     return false unless user_signed_in?
 
-    last = who5_history(current_user).first
+    last = current_user.who5_check_ins.recent.limit(1).first
     last.nil? || last.created_at <= 2.weeks.ago
   end
 
-  def recent_unacknowledged_crisis_who5_check_ins?(user)
-    user.who5_check_ins
-        .where(crisis_prevention_acknowledged: false)
-        .where('created_at >= ?', 1.month.ago)
-        .any?(&:low_score?)
+  def recent_unacknowledged_crisis_who5_check_ins?(user = current_user)
+    user.who5_check_ins.recent_unacknowledged.any?(&:low_score?)
   end
 
   def who5_chart_data(user)

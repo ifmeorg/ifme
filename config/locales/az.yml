@@ -983,7 +983,7 @@ az:
       cta: 'WHO-5 yoxlamanızı edin'
       banner_html: 'Son rifah yoxlamanızdan bir neçə həftə keçib. %{link}'
   stats:
-    who5_latest_score_html: 'Son rifah balınız <strong>%{score}</strong>%-dir.'
+    who5_latest_score_html: 'Son rifah balınız <strong>%{score}%</strong>-dir.'
     who5_delta: 'Son yoxlamadan bəri %{delta}'
     total_moments: >-
       <strong>Ümumilikdə</strong> <strong>%{count}</strong>

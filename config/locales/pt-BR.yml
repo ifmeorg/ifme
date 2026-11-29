@@ -1051,7 +1051,7 @@ pt-BR:
       cta: 'Faça seu check-in WHO-5'
       banner_html: 'Já faz umas duas semanas desde o seu último check-in de bem-estar. %{link}'
   stats:
-    who5_latest_score_html: 'Sua pontuação de bem-estar mais recente é <strong>%{score}</strong>%.'
+    who5_latest_score_html: 'Sua pontuação de bem-estar mais recente é <strong>%{score}%</strong>.'
     who5_delta: '%{delta} desde o seu último check-in'
     total_moments: >-
       Você escreveu um <strong>total</strong> de <strong>%{count}</strong>

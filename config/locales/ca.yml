@@ -1016,7 +1016,7 @@ ca:
       cta: 'Fes el teu check-in WHO-5'
       banner_html: 'Ja fa un parell de setmanes des del teu últim check-in de benestar. %{link}'
   stats:
-    who5_latest_score_html: 'La teva puntuació de benestar més recent és <strong>%{score}</strong>%.'
+    who5_latest_score_html: 'La teva puntuació de benestar més recent és <strong>%{score}%</strong>.'
     who5_delta: '%{delta} des del teu últim check-in'
     total_moments: >-
       Has escrit un <strong>total</strong> de <strong>%{count}</strong> moments.

@@ -107,7 +107,7 @@ class User < ApplicationRecord
   has_many :moods
   has_many :moments
   has_many :categories
-  has_many :who5_check_ins
+  has_many :who5_check_ins, dependent: :destroy
   has_many :care_plan_contacts
   has_many :moment_templates
   has_many :data_requests, class_name: 'Users::DataRequest'

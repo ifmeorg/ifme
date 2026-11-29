@@ -885,7 +885,7 @@ ko:
       cta: 'WHO-5 체크인 하기'
       banner_html: '마지막 웰빙 체크인 이후 몇 주가 지났습니다. %{link}'
   stats:
-    who5_latest_score_html: '최근 웰빙 점수는 <strong>%{score}</strong>%입니다.'
+    who5_latest_score_html: '최근 웰빙 점수는 <strong>%{score}%</strong>입니다.'
     who5_delta: '지난 체크인 이후 %{delta}'
     total_moments: '<strong>총</strong> <strong>%{count}</strong> 개의 경험들을 작성했습니다.'
     total_moment: |-

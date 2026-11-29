@@ -989,7 +989,7 @@ en:
       cta: Take your WHO-5 check-in
       banner_html: "It's been a couple weeks since your last well-being check-in. %{link}"
   stats:
-    who5_latest_score_html: 'Your latest well-being score is <strong>%{score}</strong>%.'
+    who5_latest_score_html: 'Your latest well-being score is <strong>%{score}%</strong>.'
     who5_delta: '%{delta} since your last check-in'
     total_moments: >-
       You have written a <strong>total</strong> of <strong>%{count}</strong>

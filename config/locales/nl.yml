@@ -1037,7 +1037,7 @@ nl:
       cta: 'Doe je WHO-5 check-in'
       banner_html: 'Het is alweer een paar weken geleden sinds je laatste welzijnscheck-in. %{link}'
   stats:
-    who5_latest_score_html: 'Je laatste welzijnsscore is <strong>%{score}</strong>%.'
+    who5_latest_score_html: 'Je laatste welzijnsscore is <strong>%{score}%</strong>.'
     who5_delta: '%{delta} sinds je laatste check-in'
     total_moments: >-
       Je hebt in <strong>totaal</strong> <strong>%{count}</strong> momenten

@@ -16,4 +16,8 @@ module Who5StatsHelper
 
     'who5DeltaNeutral'
   end
+
+  def who5_delta_text(delta)
+    delta.zero? ? delta.to_s : format('%+d', delta)
+  end
 end

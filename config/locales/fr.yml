@@ -1037,7 +1037,7 @@ fr:
       cta: 'Faites votre bilan WHO-5'
       banner_html: 'Cela fait quelques semaines depuis votre dernier bilan de bien-être. %{link}'
   stats:
-    who5_latest_score_html: 'Votre dernier score de bien-être est de <strong>%{score}</strong>%.'
+    who5_latest_score_html: 'Votre dernier score de bien-être est de <strong>%{score}%</strong>.'
     who5_delta: '%{delta} depuis votre dernier bilan'
     total_moments: >-
       Vous avez rédigé un <strong>total</strong> de <strong>%{count}</strong>

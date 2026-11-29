@@ -999,7 +999,7 @@ nb:
       cta: 'Ta din WHO-5-sjekk'
       banner_html: 'Det er noen uker siden din siste trivselssjekk. %{link}'
   stats:
-    who5_latest_score_html: 'Din siste trivselsskåre er <strong>%{score}</strong>%.'
+    who5_latest_score_html: 'Din siste trivselsskåre er <strong>%{score}%</strong>.'
     who5_delta: '%{delta} siden forrige sjekk'
     total_moments: >-
       Du har skrevet ett <strong>totalt</strong> av <strong>%{count}</strong>

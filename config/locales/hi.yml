@@ -1012,7 +1012,7 @@ hi:
       cta: 'अपनी WHO-5 जांच करें'
       banner_html: 'आपकी पिछली भलाई जांच को कुछ सप्ताह हो गए हैं। %{link}'
   stats:
-    who5_latest_score_html: 'आपका नवीनतम भलाई स्कोर <strong>%{score}</strong>% है।'
+    who5_latest_score_html: 'आपका नवीनतम भलाई स्कोर <strong>%{score}%</strong> है।'
     who5_delta: 'पिछली जांच के बाद से %{delta}'
     total_moments: 'आपने <strong> कुल %{count}</strong> क्षण लिखा है।'
     total_moment: 'आपने <strong> कुल %{count}</strong> क्षण लिखा है।'

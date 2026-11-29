@@ -18,6 +18,15 @@ describe Who5CheckIn, type: :model do
       expect(described_class.new(valid_attributes)).to be_valid
     end
 
+    it 'rejects non-integer scores even when coercion produces an in-range value' do
+      ['garbage', '1.5'].each do |score|
+        check_in = described_class.new(valid_attributes.merge(cheerful_score: score))
+
+        expect(check_in).not_to be_valid
+        expect(check_in.errors[:cheerful_score]).not_to be_empty
+      end
+    end
+
     it 'belongs to a user' do
       check_in = described_class.new(valid_attributes.except(:user_id))
       expect(check_in).not_to be_valid

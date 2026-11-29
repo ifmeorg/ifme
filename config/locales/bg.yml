@@ -780,7 +780,7 @@ bg:
       cta: 'Направи своята WHO-5 проверка'
       banner_html: 'Минаха няколко седмици от последната ти проверка на благосъстоянието. %{link}'
   stats:
-    who5_latest_score_html: 'Последният ти резултат за благосъстояние е <strong>%{score}</strong>%.'
+    who5_latest_score_html: 'Последният ти резултат за благосъстояние е <strong>%{score}%</strong>.'
     who5_delta: '%{delta} от последната проверка'
     total_moments: Написа <strong>общо</strong> <strong>%{count}</strong> момента.
     total_moment: Написа <strong>общо</strong> <strong>%{count}</strong> момент.

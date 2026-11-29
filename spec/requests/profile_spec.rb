@@ -32,7 +32,7 @@ describe "Profile", type: :request do
 
             get profile_index_path, params: {uid: user.uid}
             expect(response.body).to_not include("StoryContainer")
-            expect(response.body).to include("Your latest well-being score is <strong>60</strong>%.")
+            expect(response.body).to include("Your latest well-being score is <strong>60%</strong>.")
           end
         end
 
@@ -55,7 +55,7 @@ describe "Profile", type: :request do
                                     active_score: 4, rested_score: 4, interested_score: 4)
 
             get profile_index_path, params: {uid: user.uid}
-            expect(response.body).to include("Your latest well-being score is <strong>80</strong>%.")
+            expect(response.body).to include("Your latest well-being score is <strong>80%</strong>.")
             expect(response.body).to include('class="who5Delta who5DeltaUp"')
             expect(response.body).to include("+40 since your last check-in")
             expect(response.body).to include('class="who5History"')

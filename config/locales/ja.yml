@@ -777,7 +777,7 @@ ja:
       cta: 'WHO-5チェックインを行う'
       banner_html: '前回のウェルビーイングチェックインから数週間が経っています。%{link}'
   stats:
-    who5_latest_score_html: '最新のウェルビーイングスコアは<strong>%{score}</strong>%です。'
+    who5_latest_score_html: '最新のウェルビーイングスコアは<strong>%{score}%</strong>です。'
     who5_delta: '前回のチェックインから%{delta}'
     total_moments: 'これまでに<strong>合計</strong><strong>%{count}</strong>件のできごとを書きました。'
     total_moment: 'これまでに<strong>合計</strong><strong>%{count}</strong>件のできごとを書きました。'
