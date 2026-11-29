@@ -26,6 +26,14 @@ describe "Profile", type: :request do
             get profile_index_path, params: {uid: user.uid}
             expect(response.body).to_not include("StoryContainer")
           end
+
+          it "still shows the WHO-5 stats, since well-being check-ins don't depend on having written a story" do
+            create(:who5_check_in, user_id: user.id)
+
+            get profile_index_path, params: {uid: user.uid}
+            expect(response.body).to_not include("StoryContainer")
+            expect(response.body).to include("Your latest well-being score is <strong>60</strong>%.")
+          end
         end
 
         context "when user has moments or strategies" do

@@ -55,27 +55,30 @@
   </div>
 </div>
 
+<% if @profile == current_user %>
+  <div class="marginTop">
+    <%= render partial: '/shared/stats', locals: { data_type: 'who5', user: @profile } %>
+    <% if @react_who5_scores.present? %>
+      <div class="hideOnMobile marginTop marginBottom">
+        <%= react_component("ChartControl", props: {
+          types: [],
+          initialParams: {
+            type: 'WHO5',
+            data: {
+              WHO5: @react_who5_scores,
+            }
+          }
+        })%>
+      </div>
+    <% end %>
+  </div>
+<% end %>
+
 <% if !@stories.nil? && @stories.any? %>
   <div class="marginTop">
     <%= render partial: '/shared/stats', locals: { data_type: 'categories', user: @profile } %>
     <%= render partial: '/shared/stats', locals: { data_type: 'moods', user: @profile } %>
     <%= render partial: '/shared/stats', locals: { data_type: 'strategies', user: @profile } %>
-    <% if @profile == current_user %>
-      <%= render partial: '/shared/stats', locals: { data_type: 'who5', user: @profile } %>
-      <% if @react_who5_scores.present? %>
-        <div class="hideOnMobile marginTop marginBottom">
-          <%= react_component("ChartControl", props: {
-            types: [],
-            initialParams: {
-              type: 'WHO5',
-              data: {
-                WHO5: @react_who5_scores,
-              }
-            }
-          })%>
-        </div>
-      <% end %>
-    <% end %>
   </div>
   <div class="title">
     <%= t('pages.home.stories') %>

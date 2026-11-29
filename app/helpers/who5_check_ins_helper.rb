@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 module Who5CheckInsHelper
   include FormHelper
+  include Who5StatsHelper
 
   def new_who5_check_in_props
     new_form_props(who5_check_in_form_inputs, who5_check_ins_path)
@@ -9,7 +10,7 @@ module Who5CheckInsHelper
   def who5_reminder_due?
     return false unless user_signed_in?
 
-    last = current_user.who5_check_ins.order(created_at: :desc).first
+    last = who5_history(current_user).first
     last.nil? || last.created_at <= 2.weeks.ago
   end
 
