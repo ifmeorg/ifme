@@ -2,10 +2,13 @@
 
 class ProfileController < ApplicationController
   include ProfileHelper
+  include Who5CheckInsHelper
+  include Who5StatsHelper
 
   def index
     setup_stories
     redirect_to_path(allies_path) if hidden_profile?
+    @react_who5_scores = who5_chart_data(@profile) if @profile == current_user
   end
 
   def data
