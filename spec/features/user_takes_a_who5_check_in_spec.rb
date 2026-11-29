@@ -50,6 +50,27 @@ feature 'UserTakesAWho5CheckIn', type: :feature, js: true do
       expect(page).to_not have_content("It's been a couple weeks since your last well-being check-in.")
     end
 
+    it 'does not show the crisis modal again after acknowledging a low score and submitting a high score' do
+      login_as user
+      visit new_who5_check_in_path
+
+      select_all_scores('At no time')
+      find('#submit').click
+
+      visit root_path
+      within('.modal') do
+        click_button 'Acknowledged, I am going to tend to my needs.'
+      end
+      expect(page).to have_no_selector('.modal')
+
+      visit new_who5_check_in_path
+      select_all_scores('All of the time')
+      find('#submit').click
+
+      visit root_path
+      expect(page).to have_no_selector('.modal')
+    end
+
     it 'shows a point-difference delta and history after a second check-in' do
       create(:who5_check_in, user_id: user.id, cheerful_score: 2, calm_score: 2,
                              active_score: 2, rested_score: 2, interested_score: 2, created_at: 1.week.ago)
