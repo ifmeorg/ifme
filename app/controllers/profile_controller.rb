@@ -3,7 +3,6 @@
 class ProfileController < ApplicationController
   include ProfileHelper
   include Who5CheckInsHelper
-  include Who5StatsHelper
 
   def index
     setup_stories

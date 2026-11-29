@@ -6,8 +6,10 @@
     </div>
     <% delta = who5_delta(check_ins) %>
     <% if delta %>
-      <div class="who5Delta <%= delta >= 0 ? 'who5DeltaUp' : 'who5DeltaDown' %>">
-        <i class="fa <%= delta >= 0 ? 'fa-caret-up' : 'fa-caret-down' %>" aria-hidden="true"></i>
+      <div class="who5Delta <%= who5_delta_css_class(delta) %>">
+        <% unless delta.zero? %>
+          <i class="fa <%= delta.positive? ? 'fa-caret-up' : 'fa-caret-down' %>" aria-hidden="true"></i>
+        <% end %>
         <%= t('stats.who5_delta', delta: format('%+d', delta)) %>
       </div>
     <% end %>

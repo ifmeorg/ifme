@@ -3,8 +3,8 @@ module Who5CheckInsHelper
   include FormHelper
   include Who5StatsHelper
 
-  def new_who5_check_in_props
-    new_form_props(who5_check_in_form_inputs, who5_check_ins_path)
+  def new_who5_check_in_props(who5_check_in)
+    new_form_props(who5_check_in_form_inputs(who5_check_in), who5_check_ins_path, defer_autosave_clear: true)
   end
 
   def who5_reminder_due?
@@ -26,17 +26,17 @@ module Who5CheckInsHelper
 
   private
 
-  def who5_check_in_form_inputs
-    Who5CheckIn::ITEM_ATTRIBUTES.map { |attr| who5_score_input(attr) }
+  def who5_check_in_form_inputs(who5_check_in)
+    Who5CheckIn::ITEM_ATTRIBUTES.map { |attr| who5_score_input(attr, who5_check_in) }
   end
 
-  def who5_score_input(attr)
+  def who5_score_input(attr, who5_check_in)
     {
       id: "who5_check_in_#{attr}",
       name: "who5_check_in[#{attr}]",
       type: 'select',
       label: t("who5_check_ins.questions.#{attr}"),
-      value: '',
+      value: who5_check_in.public_send(attr)&.to_s || '',
       dark: true,
       options: who5_scale_options(attr)
     }

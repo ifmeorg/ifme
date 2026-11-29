@@ -33,6 +33,12 @@ describe 'Who5CheckIns', type: :request do
           expect(Who5CheckIn.first.user_id).to eq user.id
           expect(response).to redirect_to profile_index_path(uid: user.uid)
         end
+
+        it 'sets the autosave draft to be cleared once the redirect lands' do
+          sign_in user
+          post who5_check_ins_path, params: { who5_check_in: valid_who5_check_in_params }
+          expect(flash[:autosave_clear_key]).to be_present
+        end
       end
 
       context 'when invalid params are supplied' do
@@ -43,6 +49,19 @@ describe 'Who5CheckIns', type: :request do
           expect(response).to render_template(:new)
           expect(assigns(:who5_check_in).errors).not_to be_empty
           expect(Who5CheckIn.all.count).to eq 0
+        end
+
+        it 'preserves the answers that were filled in' do
+          sign_in user
+          partial_params = valid_who5_check_in_params.merge(interested_score: nil)
+          post who5_check_ins_path, params: { who5_check_in: partial_params }
+          expect(response.body).to match(/"name":"who5_check_in\[cheerful_score\]".*?"value":"#{partial_params[:cheerful_score]}"/)
+        end
+
+        it 'defers clearing the autosave draft instead of clearing it eagerly' do
+          sign_in user
+          post who5_check_ins_path, params: { who5_check_in: invalid_who5_check_in_params }
+          expect(response.body).to include('"deferAutosaveClear":true')
         end
       end
 

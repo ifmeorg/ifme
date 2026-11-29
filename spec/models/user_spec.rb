@@ -375,5 +375,11 @@ describe User do
       csv_data = user.build_csv_data.to_a.flatten
       expect(csv_data).not_to include('meeting_info')
     end
+
+    it 'includes who5 check-ins' do
+      create(:who5_check_in, user_id: user.id)
+      csv_data = user.build_csv_data.to_a.flatten
+      expect(csv_data).to include('who5_check_in_info')
+    end
   end
 end

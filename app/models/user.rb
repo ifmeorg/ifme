@@ -217,6 +217,7 @@ class User < ApplicationRecord
     Moment.build_csv_rows(moments, &)
     Notification.build_csv_rows(notifications, &)
     Mood.build_csv_rows(moods, &)
+    Who5CheckIn.build_csv_rows(who5_check_ins, &)
     CarePlanContact.build_csv_rows(care_plan_contacts, &)
     Allyship.build_csv_rows(allyships, &)
     MeetingMember.build_csv_rows(meeting_members, &)

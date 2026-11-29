@@ -25,20 +25,11 @@ class Who5CheckIn < ApplicationRecord
 
   belongs_to :user
 
-  ITEM_ATTRIBUTES.each do |attr|
-    validates attr, presence: true, inclusion: { in: 0..5 }
-  end
+  scope :recent, -> { order('created_at DESC') }
 
-  USER_DATA_ATTRIBUTES = %w[
-    id
-    cheerful_score
-    calm_score
-    active_score
-    rested_score
-    interested_score
-    created_at
-    updated_at
-  ].map!(&:freeze).freeze
+  validates(*ITEM_ATTRIBUTES, inclusion: { in: 0..5 })
+
+  USER_DATA_ATTRIBUTES = (%w[id] + ITEM_ATTRIBUTES + %w[created_at updated_at]).freeze
 
   def total_score
     ITEM_ATTRIBUTES.sum { |attr| send(attr) }
