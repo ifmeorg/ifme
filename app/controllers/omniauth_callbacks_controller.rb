@@ -16,6 +16,7 @@ class OmniauthCallbacksController < Devise::OmniauthCallbacksController
     end
 
     user.accept_invitation! if invitation_token
+    user.remember_me = true
     upload_avatar(omniauth_avatar)
     flash[:notice] = I18n.t('devise.omniauth_callbacks.success',
                             kind: t("navigation.#{provider_key}"))

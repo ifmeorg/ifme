@@ -314,7 +314,7 @@ Devise.setup do |config|
     ENV['GOOGLE_CLIENT_ID'],
     ENV['GOOGLE_CLIENT_SECRET'],
     access_type: 'offline',
-    prompt: 'select_account consent',
+    prompt: 'select_account',
     scope: 'userinfo.email,userinfo.profile,calendar'
   )
 
