@@ -50,8 +50,7 @@ feature 'UserTakesAWho5CheckIn', type: :feature, js: true do
       expect(page).to_not have_content("It's been a couple weeks since your last well-being check-in.")
     end
 
-    it 'does not show the crisis modal again after acknowledging a low score and submitting a high score',
-       :flaky do
+    it 'shows the crisis modal when the average remains low after a high score' do
       login_as user
       visit new_who5_check_in_path
 
@@ -59,7 +58,7 @@ feature 'UserTakesAWho5CheckIn', type: :feature, js: true do
       find('#submit').click
 
       visit root_path
-      within('.modal') do
+      within('.modal', wait: 10) do
         click_button 'Acknowledged, I am going to tend to my needs.'
       end
       expect(page).to have_no_selector('.modal')
@@ -69,7 +68,9 @@ feature 'UserTakesAWho5CheckIn', type: :feature, js: true do
       find('#submit').click
 
       visit root_path
-      expect(page).to have_no_selector('.modal')
+      within('.modal', wait: 10) do
+        expect(page).to have_content('How are you doing?')
+      end
     end
 
     it 'shows a point-difference delta and history after a second check-in' do

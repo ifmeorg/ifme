@@ -94,7 +94,6 @@ end
 group :test do
   gem 'database_cleaner'
   gem 'rails-controller-testing'
-  gem 'rspec-retry'
   gem 'shoulda-matchers', '~> 6.5.0'
   gem 'simplecov', '~> 0.17.0'
 end

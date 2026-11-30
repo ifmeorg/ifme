@@ -541,8 +541,6 @@ GEM
       rspec-expectations (~> 3.13)
       rspec-mocks (~> 3.13)
       rspec-support (~> 3.13)
-    rspec-retry (0.6.2)
-      rspec-core (> 3.3)
     rspec-support (3.13.8)
     rspec_junit_formatter (0.8.0)
       rspec-core (>= 3.13, < 4)
@@ -754,7 +752,6 @@ DEPENDENCIES
   rspec-collection_matchers (~> 1.1.3)
   rspec-html-matchers (~> 0.9.0)
   rspec-rails (~> 7.1)
-  rspec-retry
   rspec_junit_formatter
   rubocop
   rubocop-performance
