@@ -35,9 +35,10 @@ class Who5CheckIn < ApplicationRecord
 
   USER_DATA_ATTRIBUTES = (%w[id] + ITEM_ATTRIBUTES + %w[created_at updated_at]).freeze
 
-  # Per the WHO-5's own published interpretation guidance: a raw score below
-  # this is a cue to screen further for depression, as is any single item
-  # answered 0 or 1, even when the total score is otherwise not low.
+  MINIMUM_CHECK_INS_FOR_ROLLING_AVERAGE = 2
+
+  # WHO-5 guidance uses a raw total below 13 as an indication for further assessment.
+  # https://www.who.int/publications/m/item/WHO-UCN-MSD-MHE-2024.01
   LOW_SCORE_RAW_THRESHOLD = 13
 
   def total_score
@@ -49,7 +50,7 @@ class Who5CheckIn < ApplicationRecord
   end
 
   def low_score?
-    total_score < LOW_SCORE_RAW_THRESHOLD || ITEM_ATTRIBUTES.any? { |attr| send(attr) <= 1 }
+    total_score < LOW_SCORE_RAW_THRESHOLD
   end
 
   private

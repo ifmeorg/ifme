@@ -87,5 +87,44 @@ describe Who5CheckInsHelper, type: :controller do
       create(:who5_check_in, user_id: user.id, created_at: 1.week.ago)
       expect(controller.recent_unacknowledged_crisis_who5_check_ins?(user)).to be false
     end
+
+    it 'does not trigger for an older low score when the latest score and average are not low' do
+      create(:who5_check_in, user_id: user.id, score: 0, created_at: 3.weeks.ago)
+      create(:who5_check_in, user_id: user.id, score: 5, created_at: 2.weeks.ago)
+      create(:who5_check_in, user_id: user.id, score: 5, created_at: 1.week.ago)
+
+      expect(controller.recent_unacknowledged_crisis_who5_check_ins?(user)).to be false
+    end
+
+    it 'triggers when the average of at least two recent scores is below 13' do
+      create(:who5_check_in, user_id: user.id, score: 2, created_at: 2.weeks.ago)
+      create(:who5_check_in, user_id: user.id, score: 3, created_at: 1.week.ago)
+
+      expect(controller.recent_unacknowledged_crisis_who5_check_ins?(user)).to be true
+    end
+
+    it 'does not trigger when the average is exactly 13' do
+      create(:who5_check_in, user_id: user.id, score: 2, created_at: 2.weeks.ago)
+      create(:who5_check_in, user_id: user.id, cheerful_score: 4, calm_score: 3, active_score: 3,
+                             rested_score: 3, interested_score: 3, created_at: 1.week.ago)
+
+      expect(controller.recent_unacknowledged_crisis_who5_check_ins?(user)).to be false
+    end
+
+    it 'does not trigger the average rule when all recent check-ins are acknowledged' do
+      create(:who5_check_in, user_id: user.id, score: 2, crisis_prevention_acknowledged: true,
+                             created_at: 2.weeks.ago)
+      create(:who5_check_in, user_id: user.id, score: 3, crisis_prevention_acknowledged: true,
+                             created_at: 1.week.ago)
+
+      expect(controller.recent_unacknowledged_crisis_who5_check_ins?(user)).to be false
+    end
+
+    it 'does not include check-ins older than one month in the average' do
+      create(:who5_check_in, user_id: user.id, score: 0, created_at: 6.weeks.ago)
+      create(:who5_check_in, user_id: user.id, score: 3, created_at: 1.week.ago)
+
+      expect(controller.recent_unacknowledged_crisis_who5_check_ins?(user)).to be false
+    end
   end
 end

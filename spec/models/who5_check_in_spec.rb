@@ -76,21 +76,27 @@ describe Who5CheckIn, type: :model do
 
   describe '#low_score?' do
     it 'is true when the total raw score is below 13' do
-      check_in = described_class.new(valid_attributes.merge(uniform_scores(2)))
+      check_in = described_class.new(
+        valid_attributes.merge(cheerful_score: 3, calm_score: 3, active_score: 2,
+                                rested_score: 2, interested_score: 2)
+      )
       expect(check_in).to be_low_score
     end
 
-    it 'is false when the total raw score is 13 or above and no item is 0 or 1' do
-      check_in = described_class.new(valid_attributes)
+    it 'is false when the total raw score is exactly 13' do
+      check_in = described_class.new(
+        valid_attributes.merge(cheerful_score: 3, calm_score: 3, active_score: 3,
+                                rested_score: 2, interested_score: 2)
+      )
       expect(check_in).not_to be_low_score
     end
 
-    it 'is true when a single item is 0 or 1, even if the total score is not low' do
+    it 'is false when the total raw score is 13 or above, even if an item is 0 or 1' do
       check_in = described_class.new(
         valid_attributes.merge(cheerful_score: 5, calm_score: 5, active_score: 5,
                                 rested_score: 5, interested_score: 1)
       )
-      expect(check_in).to be_low_score
+      expect(check_in).not_to be_low_score
     end
   end
 

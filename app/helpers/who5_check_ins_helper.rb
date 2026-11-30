@@ -15,7 +15,15 @@ module Who5CheckInsHelper
   end
 
   def recent_unacknowledged_crisis_who5_check_ins?(user = current_user)
-    user.who5_check_ins.recent_unacknowledged.any?(&:low_score?)
+    recent_check_ins = user.who5_check_ins.within_crisis_prevention_window.recent.to_a
+    return false unless recent_check_ins.any? { |check_in| !check_in.crisis_prevention_acknowledged }
+
+    return true if recent_check_ins.first.low_score?
+    return false if recent_check_ins.size < Who5CheckIn::MINIMUM_CHECK_INS_FOR_ROLLING_AVERAGE
+
+    # WHO's cutoff applies per assessment; the rolling-average trigger is app-defined.
+    recent_check_ins.sum(&:total_score) <
+      Who5CheckIn::LOW_SCORE_RAW_THRESHOLD * recent_check_ins.size
   end
 
   def who5_chart_data(check_ins)

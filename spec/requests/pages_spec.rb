@@ -81,16 +81,16 @@ describe "Pages", type: :request do
         end
       end
 
-      context "with a recent unacknowledged WHO-5 check-in with a single low item" do
+      context "with a recent unacknowledged WHO-5 check-in with one low item but a total above 13" do
         before do
           create(:who5_check_in, user_id: user.id, cheerful_score: 5, calm_score: 5,
-                                  active_score: 5, rested_score: 5, interested_score: 0,
+                                  active_score: 5, rested_score: 5, interested_score: 1,
                                   crisis_prevention_acknowledged: false, created_at: 1.week.ago)
         end
 
-        it "sets show_crisis_prevention_index to true" do
+        it "sets show_crisis_prevention_index to false" do
           get pages_home_path
-          expect(assigns(:show_crisis_prevention_index)).to be true
+          expect(assigns(:show_crisis_prevention_index)).to be false
         end
       end
 
