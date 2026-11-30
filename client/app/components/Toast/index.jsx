@@ -63,7 +63,7 @@ export const Toast = ({
   }, [autosaveClearKey]);
 
   return (
-    <>
+    <div className={css.toastContainer}>
       <div
         id="toast-notice"
         aria-label={showNotice ? I18n.t('alert_auto_hide') : ''}
@@ -73,8 +73,6 @@ export const Toast = ({
         className={`${
           showNotice ? 'notice toastElementVisible' : 'toastElementHidden'
         } ${css.toast} ${
-          showNotice ? 'smallMarginTop' : ''
-        } ${
           showNotice && (showAlert || appendDashboardClass)
             ? 'smallMarginBottom'
             : ''
@@ -103,8 +101,6 @@ export const Toast = ({
         className={`${
           showAlert ? 'alert toastElementVisible' : 'toastElementHidden'
         } ${css.toast} ${
-          showAlert && !showNotice ? 'smallMarginTop' : ''
-        } ${
           showAlert && appendDashboardClass ? 'smallMarginBottom' : ''
         }`}
       >
@@ -124,7 +120,7 @@ export const Toast = ({
           </>
         )}
       </div>
-    </>
+    </div>
   );
 };
 

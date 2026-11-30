@@ -1,12 +1,24 @@
 @import "~styles/_global";
 
+.toastContainer {
+  position: fixed;
+  top: $size-20;
+  left: 0;
+  width: 100%;
+  z-index: $z-index-front + 1;
+  pointer-events: none;
+
+  @media screen and (max-width: $medium) {
+    top: $size-10;
+  }
+}
+
 .toast {
   display: flex;
   justify-content: space-between;
   width: fit-content;
   margin: 0 auto;
-  position: relative;
-  z-index: $z-index-front + 1;
+  pointer-events: auto;
 
   button {
     background: transparent;
