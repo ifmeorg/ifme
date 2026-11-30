@@ -1027,7 +1027,43 @@ pt-BR:
     reminder_mailer:
       subject: 'if-me.org | Não se esqueça de realizar %{name}!'
       body: 'Aqui está um lembrete amigo para realizar %{name}!'
+  who5_check_ins:
+    new:
+      title: 'Check-in de bem-estar WHO-5'
+      instructions: 'Nas últimas duas semanas, com que frequência você se sentiu assim? Este é o Índice de Bem-Estar WHO-5, uma ferramenta de triagem de bem-estar amplamente utilizada.'
+    attribution:
+      citation_label: 'Citação sugerida: '
+      publication: The World Health Organization-Five Well-Being Index (WHO-5)
+      citation_suffix: '. Geneva: World Health Organization; 2024.'
+      license_label: 'Licença do conteúdo do WHO-5: '
+      translation_disclaimer: >-
+        Esta versão digital é uma adaptação feita pelo if-me.org e não foi
+        criada pela OMS. As traduções exibidas aqui também não foram criadas
+        pela OMS. A OMS não se responsabiliza pelo conteúdo ou pela precisão
+        desta adaptação ou de suas traduções. A edição original em inglês é a
+        edição oficial e juridicamente válida.
+    questions:
+      cheerful_score: 'Me senti alegre e bem-humorado(a)'
+      calm_score: 'Me senti calmo(a) e tranquilo(a)'
+      active_score: 'Me senti ativo(a) e cheio(a) de energia'
+      rested_score: 'Acordei me sentindo renovado(a) e descansado(a)'
+      interested_score: 'Meu dia a dia foi preenchido com coisas que me interessam'
+    scale:
+      prompt: 'Selecione uma resposta'
+      '0': 'Nunca'
+      '1': 'Às vezes'
+      '2': 'Menos da metade do tempo'
+      '3': 'Mais da metade do tempo'
+      '4': 'Na maior parte do tempo'
+      '5': 'O tempo todo'
+    create:
+      success: 'Obrigado por fazer seu check-in!'
+    reminder:
+      cta: 'Faça seu check-in WHO-5'
+      banner_html: 'Já faz umas duas semanas desde o seu último check-in de bem-estar. %{link}'
   stats:
+    who5_latest_score_html: 'Sua pontuação de bem-estar mais recente é <strong>%{score}%</strong>.'
+    who5_delta: '%{delta} desde o seu último check-in'
     total_moments: >-
       Você escreveu um <strong>total</strong> de <strong>%{count}</strong>
       momentos.

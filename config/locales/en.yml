@@ -962,7 +962,46 @@ en:
     reminder_mailer:
       subject: 'if-me.org | Don''t forget to perform %{name}!'
       body: 'Here''s a friendly reminder to perform %{name}!'
+  who5_check_ins:
+    new:
+      title: WHO-5 Well-Being Check-In
+      instructions: >-
+        Over the last two weeks, how often have you felt each of the
+        following? This is the WHO-5 Well-Being Index, a widely used
+        well-being screening tool.
+    attribution:
+      citation_label: 'Suggested citation: '
+      publication: The World Health Organization-Five Well-Being Index (WHO-5)
+      citation_suffix: '. Geneva: World Health Organization; 2024.'
+      license_label: 'WHO-5 content licence: '
+      translation_disclaimer: >-
+        This digital version is an adaptation by if-me.org and was not created
+        by WHO. The translations shown here were not created by WHO. WHO is not
+        responsible for the content or accuracy of this adaptation or its
+        translations. The original English edition shall be the binding and
+        authentic edition.
+    questions:
+      cheerful_score: I have felt cheerful and in good spirits
+      calm_score: I have felt calm and relaxed
+      active_score: I have felt active and vigorous
+      rested_score: I woke up feeling fresh and rested
+      interested_score: My daily life has been filled with things that interest me
+    scale:
+      prompt: Select an answer
+      '0': At no time
+      '1': Some of the time
+      '2': Less than half of the time
+      '3': More than half of the time
+      '4': Most of the time
+      '5': All of the time
+    create:
+      success: Thanks for checking in!
+    reminder:
+      cta: Take your WHO-5 check-in
+      banner_html: "It's been a couple weeks since your last well-being check-in. %{link}"
   stats:
+    who5_latest_score_html: 'Your latest well-being score is <strong>%{score}%</strong>.'
+    who5_delta: '%{delta} since your last check-in'
     total_moments: >-
       You have written a <strong>total</strong> of <strong>%{count}</strong>
       moments.

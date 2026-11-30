@@ -97,6 +97,39 @@ describe('Form', () => {
     });
   });
 
+  describe('for a required select input', () => {
+    it('prevents submission and displays an error when no option is selected', async () => {
+      const { container } = render(
+        <Form
+          action="/fake-action"
+          inputs={[
+            {
+              id: 'required-select-id',
+              type: 'select',
+              name: 'required-select-name',
+              label: 'Required Select',
+              required: true,
+              value: '',
+              options: [
+                { id: 'prompt', value: '', label: 'Choose an option' },
+                { id: 'option-one', value: '1', label: 'Option One' },
+              ],
+            },
+            InputMocks.inputSubmitProps,
+          ]}
+        />,
+      );
+      const form = container.querySelector('form');
+      const submitEvent = new Event('submit', { bubbles: true, cancelable: true });
+      window.HTMLElement.prototype.scrollIntoView = jest.fn();
+
+      await fireEvent(form, submitEvent);
+
+      expect(submitEvent.defaultPrevented).toBe(true);
+      expect(getByRole('alert')).toBeInTheDocument();
+    });
+  });
+
   describe('auto-save', () => {
     beforeEach(() => { localStorage.clear(); });
     afterEach(() => { localStorage.clear(); });

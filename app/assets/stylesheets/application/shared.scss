@@ -67,6 +67,34 @@
       overflow-wrap: break-word;
     }
   }
+
+  .who5Delta {
+    @include setFontSize($size-16);
+    @include setMargin($size-8, $size-0, $size-0, $size-0);
+
+    &Up {
+      color: $limeade;
+    }
+
+    &Down {
+      color: $carmine;
+    }
+
+    &Neutral {
+      color: $grey;
+    }
+  }
+
+  .who5History {
+    @include setMargin($size-20, $size-0, $size-0, $size-0);
+    @include setPadding($size-0, $size-0, $size-0, $size-0);
+
+    list-style: none;
+
+    li {
+      @include setPadding($size-4, $size-0, $size-4, $size-0);
+    }
+  }
 }
 
 .search {

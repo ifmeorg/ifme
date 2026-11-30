@@ -1,0 +1,21 @@
+<% if check_ins.any? %>
+  <div class="center stats who5Stats">
+    <div>
+      <%= t('stats.who5_latest_score_html', score: check_ins.first.percentage_score) %>
+    </div>
+    <% delta = who5_delta(check_ins) %>
+    <% if delta %>
+      <div class="who5Delta <%= who5_delta_css_class(delta) %>">
+        <% if (icon = who5_delta_icon(delta)) %>
+          <i class="fa <%= icon %>" aria-hidden="true"></i>
+        <% end %>
+        <%= t('stats.who5_delta', delta: who5_delta_text(delta)) %>
+      </div>
+    <% end %>
+    <ul class="who5History">
+      <% check_ins.each do |check_in| %>
+        <li><%= format_date(check_in.created_at.to_date) %> &mdash; <%= check_in.percentage_score %>%</li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>

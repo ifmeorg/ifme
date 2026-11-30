@@ -25,6 +25,7 @@
 class Moment < ApplicationRecord
   include Viewer
   include CommonMethods
+  include CrisisPreventable
   extend FriendlyId
 
   USER_DATA_ATTRIBUTES = %w[

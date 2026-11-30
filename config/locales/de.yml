@@ -1080,7 +1080,44 @@ de:
     reminder_mailer:
       subject: 'if-me.org | Vergiss nicht, an %{name} zu denken!'
       body: 'Hier ist eine freundliche Erinnerung, damit Du %{name} nicht vergisst!'
+  who5_check_ins:
+    new:
+      title: 'WHO-5-Wohlbefindens-Check-in'
+      instructions: 'Wie oft haben Sie sich in den letzten zwei Wochen jeweils so gefühlt? Dies ist der WHO-5-Fragebogen zum Wohlbefinden, ein weit verbreitetes Screening-Instrument für das Wohlbefinden.'
+    attribution:
+      citation_label: 'Empfohlene Quellenangabe: '
+      publication: The World Health Organization-Five Well-Being Index (WHO-5)
+      citation_suffix: '. Geneva: World Health Organization; 2024.'
+      license_label: 'Lizenz für den WHO-5-Inhalt: '
+      translation_disclaimer: >-
+        Diese digitale Version ist eine Bearbeitung von if-me.org und wurde
+        nicht von der WHO erstellt. Die hier gezeigten Übersetzungen wurden
+        ebenfalls nicht von der WHO erstellt. Die WHO ist nicht für den Inhalt
+        oder die Richtigkeit dieser Bearbeitung oder ihrer Übersetzungen
+        verantwortlich. Die englische Originalausgabe ist die verbindliche
+        und authentische Ausgabe.
+    questions:
+      cheerful_score: 'Ich war froh und guter Laune'
+      calm_score: 'Ich habe mich ruhig und entspannt gefühlt'
+      active_score: 'Ich habe mich energisch und aktiv gefühlt'
+      rested_score: 'Ich habe mich beim Aufwachen frisch und ausgeruht gefühlt'
+      interested_score: 'Mein Alltag war voller Dinge, die mich interessieren'
+    scale:
+      prompt: 'Antwort auswählen'
+      '0': 'Zu keinem Zeitpunkt'
+      '1': 'Ab und zu'
+      '2': 'Etwas weniger als die Hälfte der Zeit'
+      '3': 'Etwas mehr als die Hälfte der Zeit'
+      '4': 'Meistens'
+      '5': 'Die ganze Zeit'
+    create:
+      success: 'Danke für deinen Check-in!'
+    reminder:
+      cta: 'Mach deinen WHO-5-Check-in'
+      banner_html: 'Es ist schon eine Weile her seit deinem letzten Wohlbefindens-Check-in. %{link}'
   stats:
+    who5_latest_score_html: 'Dein aktueller Wohlbefindens-Wert ist <strong>%{score}%</strong>.'
+    who5_delta: '%{delta} seit deinem letzten Check-in'
     total_moments: 'Du hast <strong>ingesamt %{count}</strong> Erlebnisse verfasst.'
     total_moment: 'Du hast <strong>ingesamt %{count}</strong> Erlebnis verfasst.'
     monthly_moments: |-

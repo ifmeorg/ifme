@@ -861,7 +861,42 @@ ko:
     reminder_mailer:
       subject: 'if-me.org | %{name}을(를) 하는것을 잊지 마십시오!!'
       body: '%{name}을(를) 수행하라는 친절한 알림메세지 입니다!'
+  who5_check_ins:
+    new:
+      title: 'WHO-5 웰빙 체크인'
+      instructions: '지난 2주 동안 이런 느낌을 얼마나 자주 받으셨나요? 이것은 널리 사용되는 웰빙 선별 도구인 WHO-5 웰빙 지수입니다.'
+    attribution:
+      citation_label: '권장 인용: '
+      publication: The World Health Organization-Five Well-Being Index (WHO-5)
+      citation_suffix: '. Geneva: World Health Organization; 2024.'
+      license_label: 'WHO-5 콘텐츠 라이선스: '
+      translation_disclaimer: >-
+        이 디지털 버전은 if-me.org가 각색했으며 WHO가 제작한 것이 아닙니다.
+        여기에 표시된 번역본도 WHO가 제작하지 않았습니다. WHO는 이 각색본이나
+        번역본의 내용 또는 정확성에 대해 책임지지 않습니다. 영어 원본이
+        구속력 있고 권위 있는 정본입니다.
+    questions:
+      cheerful_score: '나는 명랑하고 기분이 좋았다'
+      calm_score: '나는 차분하고 편안하다고 느꼈다'
+      active_score: '나는 활동적이고 활력이 넘친다고 느꼈다'
+      rested_score: '나는 자고 일어났을 때 상쾌하고 개운하다고 느꼈다'
+      interested_score: '나의 일상은 흥미로운 일들로 가득 차 있었다'
+    scale:
+      prompt: '답변을 선택하세요'
+      '0': '전혀 없었다'
+      '1': '가끔 있었다'
+      '2': '절반 미만의 시간 동안'
+      '3': '절반 이상의 시간 동안'
+      '4': '대부분의 시간 동안'
+      '5': '항상 그랬다'
+    create:
+      success: '체크인해 주셔서 감사합니다!'
+    reminder:
+      cta: 'WHO-5 체크인 하기'
+      banner_html: '마지막 웰빙 체크인 이후 몇 주가 지났습니다. %{link}'
   stats:
+    who5_latest_score_html: '최근 웰빙 점수는 <strong>%{score}%</strong>입니다.'
+    who5_delta: '지난 체크인 이후 %{delta}'
     total_moments: '<strong>총</strong> <strong>%{count}</strong> 개의 경험들을 작성했습니다.'
     total_moment: |-
       <strong>총</strong> <strong>%{count}</strong> 개의

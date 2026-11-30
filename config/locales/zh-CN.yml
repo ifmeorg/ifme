@@ -822,7 +822,41 @@ zh-CN:
     reminder_mailer:
       subject: 'if-me.org | 别忘了做一做%{name}！'
       body: '这是做一做%{name}的友好提示！'
+  who5_check_ins:
+    new:
+      title: 'WHO-5 身心健康打卡'
+      instructions: '在过去两周里，你有多频繁地感觉如此？这是广泛使用的身心健康筛查工具——WHO五项身心健康指标。'
+    attribution:
+      citation_label: '建议引用：'
+      publication: The World Health Organization-Five Well-Being Index (WHO-5)
+      citation_suffix: '. Geneva: World Health Organization; 2024.'
+      license_label: 'WHO-5 内容许可：'
+      translation_disclaimer: >-
+        此数字版本由 if-me.org 改编，并非由 WHO 制作。此处显示的译文也并非由 WHO 制作。
+        WHO 不对本改编及其译文的内容或准确性负责。如有不一致，以英文原版为准；
+        英文原版为具有约束力的正式版本。
+    questions:
+      cheerful_score: '我感觉快乐、心情舒畅'
+      calm_score: '我感觉宁静和放松'
+      active_score: '我感觉充满活力、精力充沛'
+      rested_score: '我睡醒时感到清新、得到了足够休息'
+      interested_score: '我每天生活充满了有趣的事情'
+    scale:
+      prompt: '请选择一个答案'
+      '0': '从未有过'
+      '1': '有时候'
+      '2': '少于一半的时间'
+      '3': '超过一半的时间'
+      '4': '大部分时间'
+      '5': '所有时间'
+    create:
+      success: '感谢你完成打卡！'
+    reminder:
+      cta: '进行你的 WHO-5 打卡'
+      banner_html: '距离你上次身心健康打卡已经有几周了。%{link}'
   stats:
+    who5_latest_score_html: '你最近的身心健康得分是 <strong>%{score}%</strong>。'
+    who5_delta: '较上次打卡 %{delta}'
     total_moments: '你写了<strong>总计</strong><strong>%{count} </strong> 个日记。'
     total_moment: '你写了<strong>总计</strong><strong>%{count} </strong> 个日记。'
     monthly_moments: '你在<strong> 此月 </strong>里写了<strong>%{count} </strong>个日记。'

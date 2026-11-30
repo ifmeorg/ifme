@@ -959,7 +959,43 @@ az:
     reminder_mailer:
       subject: 'if-me.org | %{name} üsulunu tətbiq etməyi unutma!'
       body: '%{name} üsulunu tətbiq etmək üçün səmimi bir xatırlatma!'
+  who5_check_ins:
+    new:
+      title: 'WHO-5 rifah yoxlaması'
+      instructions: 'Son iki həftə ərzində bunu nə qədər tez-tez hiss etdiniz? Bu, geniş istifadə olunan rifah qiymətləndirmə vasitəsi olan WHO-5 Rifah İndeksidir.'
+    attribution:
+      citation_label: 'Tövsiyə olunan istinad: '
+      publication: The World Health Organization-Five Well-Being Index (WHO-5)
+      citation_suffix: '. Geneva: World Health Organization; 2024.'
+      license_label: 'WHO-5 məzmununun lisenziyası: '
+      translation_disclaimer: >-
+        Bu rəqəmsal versiya if-me.org tərəfindən uyğunlaşdırılıb və ÜST
+        tərəfindən yaradılmayıb. Burada göstərilən tərcümələr də ÜST tərəfindən
+        hazırlanmayıb. ÜST bu uyğunlaşdırmanın və tərcümələrin məzmununa və
+        dəqiqliyinə görə məsuliyyət daşımır. Orijinal ingilis nəşri məcburi və
+        mötəbər nəşrdir.
+    questions:
+      cheerful_score: 'Özümü yaxşı əhval-ruhiyyədə, şən hiss etmişəm.'
+      calm_score: 'Özümü sakit və rahatlamış hiss etmişəm.'
+      active_score: 'Özümü aktiv və enerjik hiss etmişəm.'
+      rested_score: 'Səhərlər özümü gümrah və dincəlmiş hiss edərək oyanmışam.'
+      interested_score: 'Gündəlik həyatım məni maraqlandıran şeylərlə doludur.'
+    scale:
+      prompt: 'Cavab seçin'
+      '0': 'Heç vaxt'
+      '1': 'Bəzən'
+      '2': 'Vaxtın yarısından azında'
+      '3': 'Vaxtın yarısından çoxunda'
+      '4': 'Əsasən'
+      '5': 'Hər zaman'
+    create:
+      success: 'Yoxlamanı tamamladığınız üçün təşəkkürlər!'
+    reminder:
+      cta: 'WHO-5 yoxlamanızı edin'
+      banner_html: 'Son rifah yoxlamanızdan bir neçə həftə keçib. %{link}'
   stats:
+    who5_latest_score_html: 'Son rifah balınız <strong>%{score}%</strong>-dir.'
+    who5_delta: 'Son yoxlamadan bəri %{delta}'
     total_moments: >-
       <strong>Ümumilikdə</strong> <strong>%{count}</strong>
       an haqqında yazmısan.

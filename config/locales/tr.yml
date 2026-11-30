@@ -951,7 +951,43 @@ tr:
     reminder_mailer:
       subject: 'if-me.org | %{name} baş etme yolunu uygulamayı unutmayın!'
       body: '%{name} baş etme yolunu uygulamanız için küçük bir hatırlatma!'
+  who5_check_ins:
+    new:
+      title: 'WHO-5 İyilik Durumu İndeksi kontrolü'
+      instructions: 'Son iki hafta içinde ne sıklıkla böyle hissettiniz? Bu, yaygın olarak kullanılan bir tarama aracı olan WHO (Beş) İyilik Durumu İndeksi''dir.'
+    attribution:
+      citation_label: 'Önerilen atıf: '
+      publication: The World Health Organization-Five Well-Being Index (WHO-5)
+      citation_suffix: '. Geneva: World Health Organization; 2024.'
+      license_label: 'WHO-5 içeriğinin lisansı: '
+      translation_disclaimer: >-
+        Bu dijital sürüm if-me.org tarafından uyarlanmıştır ve WHO tarafından
+        oluşturulmamıştır. Burada gösterilen çeviriler de WHO tarafından
+        oluşturulmamıştır. WHO, bu uyarlamanın veya çevirilerinin içeriğinden
+        ya da doğruluğundan sorumlu değildir. İngilizce özgün baskı bağlayıcı
+        ve geçerli baskıdır.
+    questions:
+      cheerful_score: 'Kendimi neşeli ve keyifli hissettim'
+      calm_score: 'Kendimi sakin ve gevşemiş hissettim'
+      active_score: 'Kendimi aktif ve dinç hissettim'
+      rested_score: 'Sabahları kendimi taze ve dinlenmiş hissederek uyandım'
+      interested_score: 'Günlük yaşantım beni ilgilendiren şeylerle dolu'
+    scale:
+      prompt: 'Bir yanıt seçin'
+      '0': 'Hiçbir zaman'
+      '1': 'Bazen'
+      '2': 'Geçen zamanın yarısından daha azında'
+      '3': 'Geçen zamanın yarısından çoğunda'
+      '4': 'Çoğu zaman'
+      '5': 'Her zaman'
+    create:
+      success: 'Kontrolünüz için teşekkürler!'
+    reminder:
+      cta: 'WHO-5 kontrolünüzü yapın'
+      banner_html: 'Son iyilik hali kontrolünüzün üzerinden birkaç hafta geçti. %{link}'
   stats:
+    who5_latest_score_html: 'Son iyilik hali puanınız <strong>%{score}%</strong>.'
+    who5_delta: 'Son kontrolünüzden bu yana %{delta}'
     total_moments: >-
       <strong>Toplam</strong> <strong>%{count}</strong> an yazdınız.
     total_moment: >-

@@ -15,6 +15,11 @@ export type FormProps = {
 
 export type Errors = { [string]: boolean };
 
+const isValidatedType = (type: string): boolean => REQUIRES_DEFAULT.includes(type)
+  || type === 'select'
+  || type === 'textarea'
+  || type === 'textareaTemplate';
+
 type GetNewInputsArgs = {
   inputs: MyInputProps[],
   refs: Object,
@@ -32,14 +37,7 @@ export const getNewInputs = ({
   errors,
 }: GetNewInputsArgs): GetNewInputsReturn => {
   const isInputError = (input: MyInputProps) => {
-    const validType = REQUIRES_DEFAULT.includes(input.type)
-      || input.type === 'textarea'
-      || input.type === 'textareaTemplate';
     const element = refs[input.id];
-
-    if (!validType && !element) {
-      return false;
-    }
 
     if (!element) {
       return false;
@@ -75,11 +73,8 @@ export const getNewInputs = ({
       newInput.myKey = Utils.randomString(); // Triggers state change in child component
       newErrors[newInput.id] = true;
     } else {
-      const validType = REQUIRES_DEFAULT.includes(newInput.type)
-        || newInput.type === 'textarea'
-        || newInput.type === 'textareaTemplate';
       const element = refs[newInput.id];
-      if (validType || element) {
+      if (isValidatedType(newInput.type) || element) {
         newErrors[newInput.id] = false;
       }
     }

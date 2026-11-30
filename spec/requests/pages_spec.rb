@@ -69,6 +69,67 @@ describe "Pages", type: :request do
         end
       end
 
+      context "with a recent unacknowledged low WHO-5 score" do
+        before do
+          create(:who5_check_in, user_id: user.id, score: 0,
+                                  crisis_prevention_acknowledged: false, created_at: 1.week.ago)
+        end
+
+        it "sets show_crisis_prevention_index to true" do
+          get pages_home_path
+          expect(assigns(:show_crisis_prevention_index)).to be true
+        end
+      end
+
+      context "with a recent unacknowledged WHO-5 check-in with one low item but a total above 13" do
+        before do
+          create(:who5_check_in, user_id: user.id, cheerful_score: 5, calm_score: 5,
+                                  active_score: 5, rested_score: 5, interested_score: 1,
+                                  crisis_prevention_acknowledged: false, created_at: 1.week.ago)
+        end
+
+        it "sets show_crisis_prevention_index to false" do
+          get pages_home_path
+          expect(assigns(:show_crisis_prevention_index)).to be false
+        end
+      end
+
+      context "with a recent WHO-5 check-in that is not low" do
+        before do
+          create(:who5_check_in, user_id: user.id, score: 5,
+                                  crisis_prevention_acknowledged: false, created_at: 1.week.ago)
+        end
+
+        it "sets show_crisis_prevention_index to false" do
+          get pages_home_path
+          expect(assigns(:show_crisis_prevention_index)).to be false
+        end
+      end
+
+      context "when the low WHO-5 check-in is already acknowledged" do
+        before do
+          create(:who5_check_in, user_id: user.id, score: 0,
+                                  crisis_prevention_acknowledged: true, created_at: 1.week.ago)
+        end
+
+        it "sets show_crisis_prevention_index to false" do
+          get pages_home_path
+          expect(assigns(:show_crisis_prevention_index)).to be false
+        end
+      end
+
+      context "when the low WHO-5 check-in is older than one month" do
+        before do
+          create(:who5_check_in, user_id: user.id, score: 0,
+                                  crisis_prevention_acknowledged: false, created_at: 6.weeks.ago)
+        end
+
+        it "sets show_crisis_prevention_index to false" do
+          get pages_home_path
+          expect(assigns(:show_crisis_prevention_index)).to be false
+        end
+      end
+
       it "has no stories" do
         list = double
         allow(Kaminari).to receive(:paginate_array).and_return(list)

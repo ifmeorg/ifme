@@ -340,6 +340,21 @@ export const MultiSelect = () => (
 
 MultiSelect.storyName = 'MultiSelect';
 
+export const RequiredSelect = () => (
+  <>
+    {InputMocks.createInput(InputMocks.inputSelectProps, {
+      value: '',
+      required: true,
+      options: [
+        { id: 'required-select-prompt', value: '', label: 'Choose an option' },
+        ...InputMocks.inputSelectProps.options,
+      ],
+    })}
+  </>
+);
+
+RequiredSelect.storyName = 'Required select';
+
 export const SelectWithAccordion = () => (
   <>
     {InputMocks.createInput(InputMocks.inputSelectProps, {

@@ -992,7 +992,43 @@ ca:
     reminder_mailer:
       subject: 'if-me.org | No oblidis dur a terme %{name}!'
       body: 'Aquí tens un recordatori amable per dur a terme %{name}!'
+  who5_check_ins:
+    new:
+      title: 'Check-in de benestar WHO-5'
+      instructions: 'Durant les últimes dues setmanes, amb quina freqüència t''has sentit així? Aquest és l''Índex de Benestar WHO-5, una eina de cribratge del benestar àmpliament utilitzada.'
+    attribution:
+      citation_label: 'Citació suggerida: '
+      publication: The World Health Organization-Five Well-Being Index (WHO-5)
+      citation_suffix: '. Geneva: World Health Organization; 2024.'
+      license_label: 'Llicència del contingut WHO-5: '
+      translation_disclaimer: >-
+        Aquesta versió digital és una adaptació d’if-me.org i no ha estat
+        creada per l’OMS. Les traduccions que es mostren aquí tampoc no han
+        estat creades per l’OMS. L’OMS no és responsable del contingut ni de
+        l’exactitud d’aquesta adaptació o de les seves traduccions. L’edició
+        original en anglès és l’edició vinculant i autèntica.
+    questions:
+      cheerful_score: 'M''he sentit alegre i de bon humor'
+      calm_score: 'M''he sentit tranquil/a i relaxat/da'
+      active_score: 'M''he sentit actiu/va i enèrgic/a'
+      rested_score: 'M''he despertat sentint-me fresc/a i descansat/da'
+      interested_score: 'La meva vida diària ha estat plena de coses que m''interessen'
+    scale:
+      prompt: 'Selecciona una resposta'
+      '0': 'Mai'
+      '1': 'De tant en tant'
+      '2': 'Menys de la meitat del temps'
+      '3': 'Més de la meitat del temps'
+      '4': 'La majoria del temps'
+      '5': 'Tot el temps'
+    create:
+      success: 'Gràcies per fer el teu check-in!'
+    reminder:
+      cta: 'Fes el teu check-in WHO-5'
+      banner_html: 'Ja fa un parell de setmanes des del teu últim check-in de benestar. %{link}'
   stats:
+    who5_latest_score_html: 'La teva puntuació de benestar més recent és <strong>%{score}%</strong>.'
+    who5_delta: '%{delta} des del teu últim check-in'
     total_moments: >-
       Has escrit un <strong>total</strong> de <strong>%{count}</strong> moments.
     total_moment: >-

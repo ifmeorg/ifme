@@ -181,6 +181,9 @@ export const Input = ({
           value={value}
           options={options}
           onChange={onChange}
+          required={required}
+          hasError={(errorPresent: boolean) => hasError(errorPresent)}
+          myRef={myRef}
         />
       );
     }

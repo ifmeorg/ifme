@@ -1013,7 +1013,43 @@ nl:
     reminder_mailer:
       subject: 'if-me.org | Vergeet de uitvoering van %{name} niet!'
       body: 'Hier is een vriendelijke herinnering om %{name} uit te voeren!'
+  who5_check_ins:
+    new:
+      title: 'WHO-5 welzijnscheck-in'
+      instructions: 'Hoe vaak heb je je de afgelopen twee weken zo gevoeld? Dit is de WHO-5 welzijnsindex, een veelgebruikt screeningsinstrument voor welzijn.'
+    attribution:
+      citation_label: 'Voorgestelde bronvermelding: '
+      publication: The World Health Organization-Five Well-Being Index (WHO-5)
+      citation_suffix: '. Geneva: World Health Organization; 2024.'
+      license_label: 'Licentie voor de WHO-5-inhoud: '
+      translation_disclaimer: >-
+        Deze digitale versie is een bewerking door if-me.org en is niet door
+        de WHO gemaakt. De vertalingen die hier worden getoond, zijn ook niet
+        door de WHO gemaakt. De WHO is niet verantwoordelijk voor de inhoud of
+        nauwkeurigheid van deze bewerking of de vertalingen ervan. De originele
+        Engelse editie is de bindende en authentieke editie.
+    questions:
+      cheerful_score: 'Ik voelde me vrolijk en in een opperbeste stemming'
+      calm_score: 'Ik voelde me rustig en ontspannen'
+      active_score: 'Ik voelde me actief en doelbewust'
+      rested_score: 'Ik voelde me fris en uitgerust wanneer ik wakker werd'
+      interested_score: 'Mijn dagelijkse leven was gevuld met dingen die me interesseren'
+    scale:
+      prompt: 'Kies een antwoord'
+      '0': 'Helemaal niet'
+      '1': 'Soms'
+      '2': 'Minder dan de helft van de tijd'
+      '3': 'Meer dan de helft van de tijd'
+      '4': 'Meestal'
+      '5': 'Constant'
+    create:
+      success: 'Bedankt voor je check-in!'
+    reminder:
+      cta: 'Doe je WHO-5 check-in'
+      banner_html: 'Het is alweer een paar weken geleden sinds je laatste welzijnscheck-in. %{link}'
   stats:
+    who5_latest_score_html: 'Je laatste welzijnsscore is <strong>%{score}%</strong>.'
+    who5_delta: '%{delta} sinds je laatste check-in'
     total_moments: >-
       Je hebt in <strong>totaal</strong> <strong>%{count}</strong> momenten
       geschreven.

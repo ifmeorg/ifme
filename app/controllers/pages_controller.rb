@@ -5,6 +5,7 @@ class PagesController < ApplicationController
   include MomentsHelper
   include PagesHelper
   include PagesConcern
+  include Who5CheckInsHelper
 
   skip_before_action :if_not_signed_in, except: %i[home_data]
   before_action :if_not_signed_in, only: %i[home_data]
@@ -15,7 +16,9 @@ class PagesController < ApplicationController
     if user_signed_in?
       setup_stories
       load_dashboard_data if @stories.present? && @stories.count.positive?
-      @show_crisis_prevention_index = recent_unacknowledged_crisis_moments?
+      @show_crisis_prevention_index = recent_unacknowledged_crisis_moments? ||
+                                       recent_unacknowledged_crisis_who5_check_ins?(current_user)
+      @show_who5_reminder = who5_reminder_due?
     else
       @blurbs = set_blurbs
       @posts = fetch_posts
@@ -71,10 +74,7 @@ class PagesController < ApplicationController
   private
 
   def recent_unacknowledged_crisis_moments?
-    current_user.moments
-                .where(crisis_prevention_acknowledged: false)
-                .where('created_at >= ?', 1.month.ago)
-                .any? do |moment|
+    current_user.moments.recent_unacknowledged.any? do |moment|
       ResourceRecommendations.new(moment: moment, current_user: current_user)
                              .has_crisis_keywords?
     end

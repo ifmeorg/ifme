@@ -1,0 +1,24 @@
+<% title t('who5_check_ins.new.title') %>
+<div class="smallMarginBottom">
+  <%= t('who5_check_ins.new.instructions') %>
+</div>
+<%= react_component('Form', props: new_who5_check_in_props(@who5_check_in)) %>
+<div class="smallMarginTop" id="who5Attribution">
+  <small>
+    <p>
+      <%= t('who5_check_ins.attribution.citation_label') %>
+      World Health Organization.
+      <%= link_to t('who5_check_ins.attribution.publication', locale: :en),
+        'https://www.who.int/publications/m/item/WHO-UCN-MSD-MHE-2024.01',
+        target: '_blank', rel: 'noopener noreferrer' %>
+      <%= t('who5_check_ins.attribution.citation_suffix', locale: :en) %>
+    </p>
+    <p>
+      <%= t('who5_check_ins.attribution.license_label') %>
+      <%= link_to 'CC BY-NC-SA 3.0 IGO',
+        'https://creativecommons.org/licenses/by-nc-sa/3.0/igo/',
+        target: '_blank', rel: 'noopener noreferrer' %>.
+    </p>
+    <p><%= t('who5_check_ins.attribution.translation_disclaimer') %></p>
+  </small>
+</div>

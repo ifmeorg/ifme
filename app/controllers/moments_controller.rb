@@ -74,15 +74,14 @@ class MomentsController < ApplicationController
 
   # POST /moments/acknowledge_all_crisis_prevention
   def acknowledge_all_crisis_prevention
-    current_user.moments
-                .where(crisis_prevention_acknowledged: false)
-                .where('created_at >= ?', 1.month.ago)
-                .each do |moment|
+    current_user.moments.recent_unacknowledged.each do |moment|
       moment.update!(
         crisis_prevention_acknowledged: true,
         crisis_prevention_acknowledged_text: moment.why
       )
     end
+    current_user.who5_check_ins.recent_unacknowledged
+                .update_all(crisis_prevention_acknowledged: true, updated_at: Time.current)
     render json: { acknowledged: true }
   end
 

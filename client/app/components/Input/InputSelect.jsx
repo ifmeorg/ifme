@@ -15,6 +15,9 @@ export type Props = {
   value?: any,
   options: Option[],
   onChange?: Function,
+  required?: boolean,
+  hasError?: (errorPresent: boolean) => void,
+  myRef?: any,
 };
 
 export function InputSelect({
@@ -25,11 +28,18 @@ export function InputSelect({
   label,
   onChange,
   value: propValue,
+  required,
+  hasError,
+  myRef,
 }: Props): Node {
   const [value, setValue] = useState<any>(propValue);
 
   const toggleValue = (e: SyntheticEvent<HTMLInputElement>) => {
-    setValue(e.currentTarget.value);
+    const newValue = e.currentTarget.value;
+    if (required && hasError) {
+      hasError(!newValue);
+    }
+    setValue(newValue);
     if (onChange) {
       onChange(e);
     }
@@ -46,6 +56,8 @@ export function InputSelect({
         aria-label={label || ariaLabel}
         value={value}
         onChange={toggleValue}
+        required={required}
+        ref={myRef}
       >
         {options.map((option: Option) => (
           <option
