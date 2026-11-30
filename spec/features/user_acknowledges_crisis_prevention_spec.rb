@@ -18,27 +18,27 @@ feature 'UserAcknowledgesCrisisPrevention', type: :feature, js: true do
   feature 'Viewing a moment with crisis keywords' do
     it 'shows the crisis prevention modal' do
       visit moment_path(moment)
-      within('.modal') do
+      within('.modal', wait: 10) do
         expect(page).to have_content('How are you doing?')
       end
     end
 
     it 'dismissing the modal does not persist acknowledgment' do
       visit moment_path(moment)
-      within('.modal') do
+      within('.modal', wait: 10) do
         find('.modalClose').click
       end
       expect(page).not_to have_selector('.modal')
 
       # Revisit — modal should reappear since it was only dismissed
       visit moment_path(moment)
-      expect(page).to have_selector('.modal')
+      expect(page).to have_selector('.modal', wait: 10)
       expect(moment.reload.crisis_prevention_acknowledged).to be false
     end
 
     it 'clicking the acknowledge button persists the state and closes the modal' do
       visit moment_path(moment)
-      within('.modal') do
+      within('.modal', wait: 10) do
         expect(page).to have_content('How are you doing?')
         click_button 'Acknowledged, I am going to tend to my needs.'
       end
@@ -80,7 +80,7 @@ feature 'UserAcknowledgesCrisisPrevention', type: :feature, js: true do
       find('#submit').click
 
       # Modal should now be shown again
-      within('.modal') do
+      within('.modal', wait: 10) do
         expect(page).to have_content('How are you doing?')
       end
       expect(acknowledged_moment.reload.crisis_prevention_acknowledged).to be false

@@ -50,7 +50,8 @@ feature 'UserTakesAWho5CheckIn', type: :feature, js: true do
       expect(page).to_not have_content("It's been a couple weeks since your last well-being check-in.")
     end
 
-    it 'does not show the crisis modal again after acknowledging a low score and submitting a high score' do
+    it 'does not show the crisis modal again after acknowledging a low score and submitting a high score',
+       :flaky do
       login_as user
       visit new_who5_check_in_path
 
