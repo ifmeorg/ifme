@@ -164,4 +164,37 @@ describe('Comments', () => {
       await waitFor(() => expect(screen.queryByRole('article')).not.toBeInTheDocument());
     });
   });
+
+  describe('when written by a paused user', () => {
+    const pausedComment = {
+      ...getComment(),
+      commentByUid: null,
+      commentByName: '[removed]',
+      viewers: null,
+    };
+
+    it('shows the name as text, without a profile link or Report', () => {
+      render(<Comments formProps={formProps} comments={[pausedComment]} />);
+
+      expect(screen.getByRole('article')).toHaveTextContent('[removed]');
+      expect(
+        screen.queryByRole('link', { name: '[removed]' }),
+      ).not.toBeInTheDocument();
+      expect(
+        screen.queryByLabelText('Report comment by [removed]'),
+      ).not.toBeInTheDocument();
+      // Someone allowed to delete the comment still can.
+      expect(
+        screen.getByLabelText('Delete comment by [removed]'),
+      ).toBeInTheDocument();
+    });
+
+    it('links to the profile for an author who is not paused', () => {
+      render(<Comments formProps={formProps} comments={[getComment()]} />);
+
+      expect(
+        screen.getByRole('link', { name: 'Kind Human' }),
+      ).toHaveAttribute('href', '/profile?uid=uid');
+    });
+  });
 });

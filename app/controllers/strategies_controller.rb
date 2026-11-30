@@ -93,8 +93,9 @@ class StrategiesController < ApplicationController
     elsif saving_as_draft?
       @strategy.published_at = nil
     end
-    empty_array_for :viewers, :category
-    shared_update(@strategy, strategy_params)
+    viewers = @strategy.viewers_keeping_paused(strategy_params[:viewers])
+    empty_array_for :category
+    shared_update(@strategy, strategy_params.merge(viewers:))
   end
 
   # DELETE /strategies/1

@@ -50,6 +50,7 @@
 #  confirmation_sent_at   :datetime
 #  unconfirmed_email      :string
 #  session_token          :string
+#  paused_at              :datetime
 #
 
 describe User do
