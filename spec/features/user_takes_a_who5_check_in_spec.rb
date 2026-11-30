@@ -57,7 +57,7 @@ feature 'UserTakesAWho5CheckIn', type: :feature, js: true do
       select_all_scores('At no time')
       find('#submit').click
 
-      visit root_path
+      expect(page).to have_current_path(profile_index_path(uid: user.uid))
       within('.modal', wait: 10) do
         click_button 'Acknowledged, I am going to tend to my needs.'
       end
@@ -67,7 +67,7 @@ feature 'UserTakesAWho5CheckIn', type: :feature, js: true do
       select_all_scores('All of the time')
       find('#submit').click
 
-      visit root_path
+      expect(page).to have_current_path(profile_index_path(uid: user.uid))
       within('.modal', wait: 10) do
         expect(page).to have_content('How are you doing?')
       end

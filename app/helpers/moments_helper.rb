@@ -27,6 +27,12 @@ module MomentsHelper
                                  .count
   end
 
+  def recent_unacknowledged_crisis_moments?(user = current_user)
+    user.moments.recent_unacknowledged.any? do |moment|
+      ResourceRecommendations.new(moment: moment, current_user: user).has_crisis_keywords?
+    end
+  end
+
   def moments_or_strategy_props(elements)
     elements.map { |element| present_moment_or_strategy(element) }
   end

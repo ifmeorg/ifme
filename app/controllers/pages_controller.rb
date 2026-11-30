@@ -73,13 +73,6 @@ class PagesController < ApplicationController
 
   private
 
-  def recent_unacknowledged_crisis_moments?
-    current_user.moments.recent_unacknowledged.any? do |moment|
-      ResourceRecommendations.new(moment: moment, current_user: current_user)
-                             .has_crisis_keywords?
-    end
-  end
-
   def filter_keywords
     return [] if params[:filter].nil? || !params[:filter].is_a?(Array)
 

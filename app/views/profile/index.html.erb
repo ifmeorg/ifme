@@ -1,4 +1,8 @@
 <% title @profile.name %>
+<% if @show_crisis_prevention_index %>
+  <%= render partial: '/shared/crisis_prevention' %>
+<% end %>
+
 <div class="profile">
   <%= ProfilePicture.fetch(@profile.avatar.url) %>
   <div class="profileInfo">

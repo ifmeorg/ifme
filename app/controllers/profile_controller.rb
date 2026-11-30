@@ -8,6 +8,8 @@ class ProfileController < ApplicationController
     setup_stories
     redirect_to_path(allies_path) if hidden_profile?
     if @profile == current_user
+      @show_crisis_prevention_index = recent_unacknowledged_crisis_moments? ||
+                                       recent_unacknowledged_crisis_who5_check_ins?(@profile)
       @who5_history = who5_history(@profile)
       @react_who5_scores = who5_chart_data(@who5_history)
     end
