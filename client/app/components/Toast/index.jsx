@@ -73,6 +73,8 @@ export const Toast = ({
         className={`${
           showNotice ? 'notice toastElementVisible' : 'toastElementHidden'
         } ${css.toast} ${
+          showNotice ? 'smallMarginTop' : ''
+        } ${
           showNotice && (showAlert || appendDashboardClass)
             ? 'smallMarginBottom'
             : ''
@@ -101,6 +103,8 @@ export const Toast = ({
         className={`${
           showAlert ? 'alert toastElementVisible' : 'toastElementHidden'
         } ${css.toast} ${
+          showAlert && !showNotice ? 'smallMarginTop' : ''
+        } ${
           showAlert && appendDashboardClass ? 'smallMarginBottom' : ''
         }`}
       >
