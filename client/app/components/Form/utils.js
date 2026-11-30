@@ -39,10 +39,6 @@ export const getNewInputs = ({
   const isInputError = (input: MyInputProps) => {
     const element = refs[input.id];
 
-    if (!isValidatedType(input.type) && !element) {
-      return false;
-    }
-
     if (!element) {
       return false;
     }
