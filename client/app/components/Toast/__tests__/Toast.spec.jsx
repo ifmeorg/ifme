@@ -11,10 +11,10 @@ describe('Toast', () => {
       const { getByRole } = render(
         <Toast alert="Invalid username or password." appendDashboardClass />,
       );
-      expect(getByRole('alert')).toHaveClass('smallMarginTop');
+      expect(getByRole('alert').parentElement).toHaveClass('toastContainer');
     });
 
-    it('does not add a second top margin when a notice is also visible', () => {
+    it('renders notices and alerts in the same overlay container', () => {
       const { getByRole } = render(
         <Toast
           alert="Invalid username or password."
@@ -23,8 +23,8 @@ describe('Toast', () => {
         />,
       );
 
-      expect(getByRole('region')).toHaveClass('smallMarginTop');
-      expect(getByRole('alert')).not.toHaveClass('smallMarginTop');
+      expect(getByRole('region').parentElement).toHaveClass('toastContainer');
+      expect(getByRole('alert').parentElement).toBe(getByRole('region').parentElement);
     });
 
     it('closes correctly on button click', () => {
@@ -61,7 +61,7 @@ describe('Toast', () => {
   describe('Toast Type: Notice', () => {
     it('renders correctly', () => {
       const { getByRole } = render(<Toast notice="Login successful." />);
-      expect(getByRole('region')).toHaveClass('smallMarginTop');
+      expect(getByRole('region').parentElement).toHaveClass('toastContainer');
     });
 
     it('closes correctly on button click', () => {
