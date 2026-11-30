@@ -826,6 +826,15 @@ zh-CN:
     new:
       title: 'WHO-5 身心健康打卡'
       instructions: '在过去两周里，你有多频繁地感觉如此？这是广泛使用的身心健康筛查工具——WHO五项身心健康指标。'
+    attribution:
+      citation_label: '建议引用：'
+      publication: The World Health Organization-Five Well-Being Index (WHO-5)
+      citation_suffix: '. Geneva: World Health Organization; 2024.'
+      license_label: 'WHO-5 内容许可：'
+      translation_disclaimer: >-
+        此数字版本由 if-me.org 改编，并非由 WHO 制作。此处显示的译文也并非由 WHO 制作。
+        WHO 不对本改编及其译文的内容或准确性负责。如有不一致，以英文原版为准；
+        英文原版为具有约束力的正式版本。
     questions:
       cheerful_score: '我感觉快乐、心情舒畅'
       calm_score: '我感觉宁静和放松'

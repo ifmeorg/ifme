@@ -1084,6 +1084,18 @@ de:
     new:
       title: 'WHO-5-Wohlbefindens-Check-in'
       instructions: 'Wie oft haben Sie sich in den letzten zwei Wochen jeweils so gefühlt? Dies ist der WHO-5-Fragebogen zum Wohlbefinden, ein weit verbreitetes Screening-Instrument für das Wohlbefinden.'
+    attribution:
+      citation_label: 'Empfohlene Quellenangabe: '
+      publication: The World Health Organization-Five Well-Being Index (WHO-5)
+      citation_suffix: '. Geneva: World Health Organization; 2024.'
+      license_label: 'Lizenz für den WHO-5-Inhalt: '
+      translation_disclaimer: >-
+        Diese digitale Version ist eine Bearbeitung von if-me.org und wurde
+        nicht von der WHO erstellt. Die hier gezeigten Übersetzungen wurden
+        ebenfalls nicht von der WHO erstellt. Die WHO ist nicht für den Inhalt
+        oder die Richtigkeit dieser Bearbeitung oder ihrer Übersetzungen
+        verantwortlich. Die englische Originalausgabe ist die verbindliche
+        und authentische Ausgabe.
     questions:
       cheerful_score: 'Ich war froh und guter Laune'
       calm_score: 'Ich habe mich ruhig und entspannt gefühlt'

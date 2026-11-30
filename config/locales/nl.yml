@@ -1017,6 +1017,17 @@ nl:
     new:
       title: 'WHO-5 welzijnscheck-in'
       instructions: 'Hoe vaak heb je je de afgelopen twee weken zo gevoeld? Dit is de WHO-5 welzijnsindex, een veelgebruikt screeningsinstrument voor welzijn.'
+    attribution:
+      citation_label: 'Voorgestelde bronvermelding: '
+      publication: The World Health Organization-Five Well-Being Index (WHO-5)
+      citation_suffix: '. Geneva: World Health Organization; 2024.'
+      license_label: 'Licentie voor de WHO-5-inhoud: '
+      translation_disclaimer: >-
+        Deze digitale versie is een bewerking door if-me.org en is niet door
+        de WHO gemaakt. De vertalingen die hier worden getoond, zijn ook niet
+        door de WHO gemaakt. De WHO is niet verantwoordelijk voor de inhoud of
+        nauwkeurigheid van deze bewerking of de vertalingen ervan. De originele
+        Engelse editie is de bindende en authentieke editie.
     questions:
       cheerful_score: 'Ik voelde me vrolijk en in een opperbeste stemming'
       calm_score: 'Ik voelde me rustig en ontspannen'

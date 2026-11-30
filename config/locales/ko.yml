@@ -865,6 +865,16 @@ ko:
     new:
       title: 'WHO-5 웰빙 체크인'
       instructions: '지난 2주 동안 이런 느낌을 얼마나 자주 받으셨나요? 이것은 널리 사용되는 웰빙 선별 도구인 WHO-5 웰빙 지수입니다.'
+    attribution:
+      citation_label: '권장 인용: '
+      publication: The World Health Organization-Five Well-Being Index (WHO-5)
+      citation_suffix: '. Geneva: World Health Organization; 2024.'
+      license_label: 'WHO-5 콘텐츠 라이선스: '
+      translation_disclaimer: >-
+        이 디지털 버전은 if-me.org가 각색했으며 WHO가 제작한 것이 아닙니다.
+        여기에 표시된 번역본도 WHO가 제작하지 않았습니다. WHO는 이 각색본이나
+        번역본의 내용 또는 정확성에 대해 책임지지 않습니다. 영어 원본이
+        구속력 있고 권위 있는 정본입니다.
     questions:
       cheerful_score: '나는 명랑하고 기분이 좋았다'
       calm_score: '나는 차분하고 편안하다고 느꼈다'

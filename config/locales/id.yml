@@ -1005,6 +1005,17 @@ id:
     new:
       title: 'Check-in kesejahteraan WHO-5'
       instructions: 'Selama dua minggu terakhir, seberapa sering Anda merasakan hal ini? Ini adalah Indeks Kesejahteraan WHO-5, alat skrining kesejahteraan yang banyak digunakan.'
+    attribution:
+      citation_label: 'Sitasi yang disarankan: '
+      publication: The World Health Organization-Five Well-Being Index (WHO-5)
+      citation_suffix: '. Geneva: World Health Organization; 2024.'
+      license_label: 'Lisensi konten WHO-5: '
+      translation_disclaimer: >-
+        Versi digital ini merupakan adaptasi oleh if-me.org dan tidak dibuat
+        oleh WHO. Terjemahan yang ditampilkan di sini juga tidak dibuat oleh
+        WHO. WHO tidak bertanggung jawab atas isi atau keakuratan adaptasi ini
+        maupun terjemahannya. Edisi asli berbahasa Inggris merupakan edisi yang
+        mengikat dan autentik.
     questions:
       cheerful_score: 'Saya merasa ceria dan bersemangat'
       calm_score: 'Saya merasa tenang dan rileks'

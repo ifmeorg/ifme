@@ -955,6 +955,17 @@ tr:
     new:
       title: 'WHO-5 İyilik Durumu İndeksi kontrolü'
       instructions: 'Son iki hafta içinde ne sıklıkla böyle hissettiniz? Bu, yaygın olarak kullanılan bir tarama aracı olan WHO (Beş) İyilik Durumu İndeksi''dir.'
+    attribution:
+      citation_label: 'Önerilen atıf: '
+      publication: The World Health Organization-Five Well-Being Index (WHO-5)
+      citation_suffix: '. Geneva: World Health Organization; 2024.'
+      license_label: 'WHO-5 içeriğinin lisansı: '
+      translation_disclaimer: >-
+        Bu dijital sürüm if-me.org tarafından uyarlanmıştır ve WHO tarafından
+        oluşturulmamıştır. Burada gösterilen çeviriler de WHO tarafından
+        oluşturulmamıştır. WHO, bu uyarlamanın veya çevirilerinin içeriğinden
+        ya da doğruluğundan sorumlu değildir. İngilizce özgün baskı bağlayıcı
+        ve geçerli baskıdır.
     questions:
       cheerful_score: 'Kendimi neşeli ve keyifli hissettim'
       calm_score: 'Kendimi sakin ve gevşemiş hissettim'

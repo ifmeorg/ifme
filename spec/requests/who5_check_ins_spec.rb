@@ -13,6 +13,10 @@ describe 'Who5CheckIns', type: :request do
         sign_in user
         get new_who5_check_in_path
         expect(response).to render_template(:new)
+        expect(response.body).to include('Suggested citation:')
+        expect(response.body).to include('World Health Organization.')
+        expect(response.body).to include('CC BY-NC-SA 3.0 IGO')
+        expect(response.body).to include('The original English edition shall be the binding and authentic edition.')
       end
     end
 

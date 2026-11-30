@@ -986,6 +986,17 @@ sv:
     new:
       title: 'WHO-5 välbefinnandecheck'
       instructions: 'Hur ofta har du känt så här under de senaste två veckorna? Detta är WHO-5 välbefinnandeindex, ett vanligt använt screeninginstrument för välbefinnande.'
+    attribution:
+      citation_label: 'Föreslagen källhänvisning: '
+      publication: The World Health Organization-Five Well-Being Index (WHO-5)
+      citation_suffix: '. Geneva: World Health Organization; 2024.'
+      license_label: 'Licens för WHO-5-innehållet: '
+      translation_disclaimer: >-
+        Den här digitala versionen är en bearbetning av if-me.org och har inte
+        skapats av WHO. Översättningarna som visas här har inte heller skapats
+        av WHO. WHO ansvarar inte för innehållet eller riktigheten i denna
+        bearbetning eller dess översättningar. Den engelska originalutgåvan
+        ska vara den bindande och autentiska utgåvan.
     questions:
       cheerful_score: 'Jag har känt mig glad och på gott humör'
       calm_score: 'Jag har känt mig lugn och avslappnad'

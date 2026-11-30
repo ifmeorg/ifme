@@ -992,6 +992,17 @@ hi:
     new:
       title: 'WHO-5 भलाई जांच'
       instructions: 'पिछले दो हफ्तों में, आपने कितनी बार ऐसा महसूस किया? यह WHO-5 भलाई सूचकांक है, जो भलाई की जांच के लिए व्यापक रूप से उपयोग किया जाने वाला उपकरण है।'
+    attribution:
+      citation_label: 'सुझाया गया उद्धरण: '
+      publication: The World Health Organization-Five Well-Being Index (WHO-5)
+      citation_suffix: '. Geneva: World Health Organization; 2024.'
+      license_label: 'WHO-5 सामग्री का लाइसेंस: '
+      translation_disclaimer: >-
+        यह डिजिटल संस्करण if-me.org द्वारा अनुकूलित किया गया है और WHO ने इसे
+        नहीं बनाया है। यहाँ दिखाई गई अनुवादित सामग्री भी WHO ने नहीं बनाई है।
+        इस अनुकूलन या इसके अनुवादों की सामग्री अथवा सटीकता के लिए WHO
+        जिम्मेदार नहीं है। अंग्रेज़ी का मूल संस्करण ही बाध्यकारी और प्रामाणिक
+        संस्करण होगा।
     questions:
       cheerful_score: 'मुझे प्रसन्न और अच्छे मूड में महसूस हुआ'
       calm_score: 'मुझे शांत और तनावमुक्त महसूस हुआ'

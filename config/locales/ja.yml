@@ -757,6 +757,16 @@ ja:
     new:
       title: 'WHO-5 ウェルビーイング チェックイン'
       instructions: '過去2週間で、どのくらいの頻度でそう感じましたか？これはWHO-5精神的健康状態表で、広く使われているウェルビーイングのスクリーニングツールです。'
+    attribution:
+      citation_label: '推奨される引用：'
+      publication: The World Health Organization-Five Well-Being Index (WHO-5)
+      citation_suffix: '. Geneva: World Health Organization; 2024.'
+      license_label: 'WHO-5コンテンツのライセンス：'
+      translation_disclaimer: >-
+        このデジタル版はif-me.orgによる翻案であり、WHOが作成したものではありません。
+        ここに掲載されている翻訳もWHOが作成したものではありません。WHOは、この翻案や
+        翻訳の内容または正確性について責任を負いません。英語の原版が拘束力を持つ
+        正式な版となります。
     questions:
       cheerful_score: '明るく、楽しい気分で過ごした'
       calm_score: '落ち着いた、リラックスした気分で過ごした'

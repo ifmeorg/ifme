@@ -979,6 +979,17 @@ nb:
     new:
       title: 'WHO-5 trivselssjekk'
       instructions: 'Hvor ofte har du følt deg slik de siste to ukene? Dette er WHO-5, et mye brukt spørreskjema for trivsel og velvære.'
+    attribution:
+      citation_label: 'Foreslått referanse: '
+      publication: The World Health Organization-Five Well-Being Index (WHO-5)
+      citation_suffix: '. Geneva: World Health Organization; 2024.'
+      license_label: 'Lisens for WHO-5-innholdet: '
+      translation_disclaimer: >-
+        Denne digitale versjonen er en tilpasning laget av if-me.org og ble
+        ikke laget av WHO. Oversettelsene som vises her, ble heller ikke laget
+        av WHO. WHO er ikke ansvarlig for innholdet eller nøyaktigheten i denne
+        tilpasningen eller oversettelsene. Den engelske originalutgaven skal
+        være den bindende og autentiske utgaven.
     questions:
       cheerful_score: 'Jeg har følt meg glad og i godt humør'
       calm_score: 'Jeg har følt meg rolig og avslappet'
