@@ -5,6 +5,8 @@
   justify-content: space-between;
   width: fit-content;
   margin: 0 auto;
+  position: relative;
+  z-index: $z-index-front + 1;
 
   button {
     background: transparent;

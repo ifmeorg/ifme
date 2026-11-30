@@ -21,6 +21,14 @@ describe "Profile", type: :request do
           expect(response.body).to include(user.name)
         end
 
+        it "shows the crisis prevention component for a recent unacknowledged low WHO-5 score" do
+          create(:who5_check_in, user_id: user.id, score: 0, created_at: 1.week.ago)
+
+          get profile_index_path, params: {uid: user.uid}
+
+          expect(response.body).to include('CrisisPrevention')
+        end
+
         context "when user has no moments and strategies" do
           it "does not have the Stories section" do
             get profile_index_path, params: {uid: user.uid}
@@ -87,12 +95,14 @@ describe "Profile", type: :request do
           create(:allyships_accepted, user_id: user.id, ally_id: ally.id)
           create(:allyships_accepted, user_id: ally.id, ally_id: user.id)
           create(:moment, :with_published_at, user: ally, viewers: [user.id])
+          create(:who5_check_in, user_id: user.id, score: 0)
           create(:who5_check_in, user_id: ally.id)
           get profile_index_path, params: {uid: ally.uid}
         end
 
         it "does not show the ally's WHO-5 stats, history, or chart" do
           expect(response.body).to include("StoryContainer")
+          expect(response.body).to_not include('CrisisPrevention')
           expect(response.body).to_not include("Your latest well-being score is <strong>")
           expect(response.body).to_not include('class="who5History"')
           expect(response.body).to_not include('"type":"WHO5"')

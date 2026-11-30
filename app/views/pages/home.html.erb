@@ -7,7 +7,7 @@
 <% end %>
 
 <% if @show_crisis_prevention_index %>
-  <%= react_component('CrisisPrevention', props: { acknowledged: false }) %>
+  <%= render partial: '/shared/crisis_prevention' %>
 <% end %>
 
 <% if @show_who5_reminder %>
