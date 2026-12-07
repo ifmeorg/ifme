@@ -51,7 +51,7 @@ const config = {
   },
 
   entry: {
-    webpack_bundle: glob.sync('./app/startup/*'),
+    webpack_bundle: glob.sync('./app/startup/*', { dotRelative: true }).sort(),
   },
 
   output: {
