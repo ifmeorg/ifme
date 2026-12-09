@@ -40,6 +40,8 @@
 }
 
 .logo {
+  // The logo is a Latin wordmark: keep "if me" in this order in RTL pages too.
+  direction: ltr;
   display: flex;
   flex-direction: row;
   align-items: center;

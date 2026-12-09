@@ -1,0 +1,33 @@
+ar:
+  devise:
+    failure:
+      invited: >-
+        لديك دعوة معلّقة، اقبلها لإكمال إنشاء حسابك.
+    invitations:
+      send_instructions: 'تم إرسال رسالة دعوة إلى %{email}.'
+      failed_send: 'حدث خطأ. تعذّرت دعوة %{email}.'
+      invitation_token_invalid: رمز الدعوة المقدَّم غير صالح!
+      updated: تم تعيين كلمة المرور بنجاح، وأنت الآن مسجّل الدخول.
+      updated_not_active: تم تعيين كلمة المرور بنجاح.
+      no_invitations_remaining: لم تتبقَّ أي دعوات
+      invitation_removed: تمت إزالة دعوتك.
+      new:
+        header: إرسال دعوة لتكون من الداعمين
+        submit_button: إرسال دعوة
+      edit:
+        header: تعيين كلمة المرور
+        submit_button: تعيين كلمة المرور
+    mailer:
+      invitation_instructions:
+        subject: 'if-me.org | دعاك %{name} للانضمام إلى if-me.org!'
+        subject_nameless: if-me.org | دعاك شخص ما للانضمام إلى if-me.org!
+        hello: 'مرحبًا %{email}!'
+        someone_invited_you: >-
+          دعاك %{name} للانضمام إلى مجتمع http://www.if-me.org لمشاركة تجارب
+          الصحة النفسية مع أحبائك ومتابعة حالاتك المزاجية وأدويتك ورعايتك
+          الذاتية. يمكنك قبول الدعوة عبر الرابط أدناه.
+        accept: قبول الدعوة!
+        accept_until: 'تنتهي صلاحية هذه الدعوة في %{due_date}.'
+        ignore: >-
+          إذا لم تكن تريد قبول الدعوة، فيرجى تجاهل هذه الرسالة.<br/>لن يُنشأ
+          حسابك حتى تفتح الرابط أعلاه وتعيّن كلمة المرور.
