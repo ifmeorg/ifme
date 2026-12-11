@@ -1,0 +1,1144 @@
+ar:
+  app_name: if-me.org
+  app_description: مجتمع لتجارب الصحة النفسية
+  email: join.ifme@gmail.com
+  created: 'أُنشئ %{created_at}'
+  draft: مسودة
+  edited: 'أُنشئ %{created_at} (عُدِّل)'
+  edited_updated_at: 'أُنشئ %{created_at} (عُدِّل %{updated_at})'
+  salutation: 'مرحبًا %{name}،'
+  click_here: انقر هنا
+  language: اللغة
+  yes_text: 'نعم'
+  no_text: 'لا'
+  expand_menu: توسيع القائمة
+  close: إغلاق
+  alert_auto_hide: سيختفي هذا التنبيه تلقائيًا
+  load_more: تحميل المزيد
+  of: من
+  languages:
+    en: English
+    es: Español
+    nl: Nederlands
+    pt-BR: Português
+    sv: Svenska
+    various_languages: لغات متعددة
+    vi: Tiếng Việt
+    it: Italiano
+    nb: Norsk
+    de: Deutsch
+    fr: Français
+    hi: हिंदी
+    zh-CN: 中文
+    zh-TW: 正體中文
+    ko: 한국어
+    id: Bahasa Indonesia
+    ar: اَلْعَرَبِيَّةُ
+    ru: Русский
+    ca: Català
+    bg: Български
+    az: Azərbaycanca
+    tr: Türkçe
+    ja: 日本語
+  navigation:
+    skip_to_main_content: تخطي إلى المحتوى الرئيسي
+    google: Google
+    main_menu: القائمة الرئيسية
+    user_menu: قائمة المستخدم
+    about: حول الموقع
+    blog: المدونة
+    contribute: المساهمة
+    partners: الشركاء
+    privacy: سياسة الخصوصية
+    github: GitHub
+    open_collective: Open Collective
+    instagram: Instagram
+    rss: RSS
+    x: X
+    facebook: Facebook
+    feedback: الملاحظات
+    give_feedback: إرسال ملاحظات
+    press: الصحافة
+    faq: الأسئلة الشائعة
+    resources: الموارد
+    code_of_conduct: قواعد السلوك
+    digital_public_goods_alliance: تحالف المنافع العامة الرقمية
+  common:
+    name: الاسم
+    you: أنت
+    title: العنوان
+    date: التاريخ
+    daily_reminder: بريد تذكير يومي
+    actions:
+      plural: الإجراءات
+      submit: إرسال
+      submit_publish: نشر
+      submit_draft: حفظ كمسودة
+      confirm: هل أنت متأكد؟
+      delete: حذف
+      edit: تعديل
+      edit_instance: 'تعديل %{instance}'
+      join: انضمام
+      leave: مغادرة
+      add: إضافة
+      add_all: إضافة الكل
+      select_all: تحديد الكل
+      remove: إزالة
+      report: إبلاغ
+    form:
+      email: البريد الإلكتروني
+      location: الموقع
+      description: الوصف
+      error_explanation: يرجى ملء الحقول المميَّزة!
+      empty_error: لا يمكن ترك هذا الحقل فارغًا!
+      min_error: 'يجب أن تكون قيمة هذا الحقل %{min} أو أكثر!'
+      max_error: 'يجب أن تكون قيمة هذا الحقل %{max} أو أقل!'
+      min_max_error: 'يجب أن تكون قيمة هذا الحقل بين %{min} و %{max}!'
+      search_by_keywords: البحث بالكلمات المفتاحية
+      template: اختيار قالب
+    autosave:
+      restore_prompt: 'لديك مسودة غير محفوظة من %{time}. هل تريد استعادتها؟'
+      restore_button: استعادة المسودة
+      dismiss: إغلاق
+      time_just_now: الآن
+      time_one_minute: منذ دقيقة
+      time_minutes_ago: 'منذ %{count} د'
+      time_one_hour: منذ ساعة
+      time_hours_ago: 'منذ %{count} س'
+    time_ago: 'منذ %{date}'
+    write_to_us: راسلنا
+    days: الأيام
+  reports:
+    admin_dashboard: لوحة تحكم المشرف
+    reported_users: المستخدمون المُبلَّغ عنهم
+    banned_users: المستخدمون المحظورون
+    reasons: الأسباب
+    new: 'بلاغ جديد عن %{name}'
+    remove_ban: إلغاء الحظر
+    ban_user: حظر المستخدم
+    report_sent: 'تم إرسال البلاغ عن %{name}'
+    report_error: 'تعذّر إرسال البلاغ عن %{name}'
+    reportee: المُبلَّغ عنه
+    reporter: المُبلِّغ
+    user_banned: 'تم حظر %{name}'
+    ban_removed: 'تم إلغاء حظر %{name}'
+    user_banned_error: 'تعذّر حظر %{name}'
+    ban_removed_error: 'تعذّر إلغاء حظر %{name}'
+  comment:
+    singular: تعليق
+    plural: التعليقات
+    posting: جارٍ نشر التعليق...
+    allow_comments: السماح بالتعليقات؟
+    hint: يمكنك أنت والمشاهدون فقط التعليق
+    control: التحكم في من يمكنه المشاهدة والتعليق
+    report_comment_by: 'الإبلاغ عن تعليق كتبه %{name}'
+    delete_comment_by: 'حذف تعليق كتبه %{name}'
+  account:
+    singular: الحساب
+    sign_in: تسجيل الدخول
+    sign_up: إنشاء حساب
+    forgot_password: هل نسيت كلمة المرور؟
+  members:
+    zero: 'لا يوجد أعضاء'
+    one: 'عضو واحد'
+    two: 'عضوان'
+    few: '%{count} أعضاء'
+    many: '%{count} عضوًا'
+    other: '%{count} عضو'
+  allies:
+    add_ally: إضافة إلى الداعمين
+    cancel_ally_request: إلغاء الطلب
+    accept: قبول
+    reject: رفض
+    index:
+      title: الداعمون
+      outgoing: الطلبات المُرسلة
+      incoming: الطلبات الواردة
+      invited: تمت دعوتهم بالبريد الإلكتروني
+      invited_on: 'تاريخ الدعوة: %{date}'
+      invitation_expired: انتهت صلاحية الدعوة
+      invite: ادعُ أحباءك!
+      none: >-
+        ليس لديك داعمون حتى الآن! يمكنك البحث عنهم أو دعوة أحبائك للانضمام!
+      view_all_allies: عرض كل الداعمين
+      cancel: إلغاء
+    form:
+      placeholder: أدخل بريدًا إلكترونيًا واحدًا أو أكثر، مع الفصل بينها بفواصل
+  categories:
+    singular: الفئة
+    plural: الفئات
+    edit_category: تعديل الفئة
+    new: فئة جديدة
+    form:
+      name_hint: 'صنّف الأشخاص والأماكن والأشياء والأنشطة المتكررة وغيرها'
+    label:
+      zero: 'الفئات:'
+      one: 'الفئة:'
+      two: 'الفئتان:'
+      few: 'الفئات:'
+      many: 'الفئات:'
+      other: 'الفئات:'
+    index:
+      subtitle: 'الحياة فوضوية، فصنّف الأشخاص والأماكن والأشياء المختلفة.'
+      premade1_name: العائلة
+      premade1_description: ما يتعلق بالعائلة
+      premade2_name: الأصدقاء
+      premade2_description: ما يتعلق بالأصدقاء
+      premade3_name: العمل
+      premade3_description: ما يتعلق بالعمل
+      premade4_name: التأمل
+      premade4_description: 'التأمل والتنفس العميق وأنشطة الاسترخاء'
+      instructions: >-
+        لم تُنشئ أي فئات مخصصة بعد.<br />يمكنك أيضًا إضافة الفئات الجاهزة التالية
+        وتخصيصها لاحقًا.
+  errors:
+    home_page: العودة إلى الصفحة الرئيسية
+    internal_server_error:
+      header_message: تعذّر عرض هذه الصفحة
+    not_found:
+      header_message: هذه الصفحة غير موجودة
+    empty_params: لا يمكن أن يكون فارغًا
+  groups:
+    singular: المجموعة
+    plural: المجموعات
+    form:
+      leaders: المشرفون
+      only_leader: 'أنت المشرف الوحيد، لذا لا يمكنك المغادرة.'
+      cannot_delete: يرجى ملاحظة أنه لا يمكنك حذف المجموعات.
+      error_save: 'تعذّر حفظ هذه المجموعة للسبب التالي: '
+      error_edit_permission: يجب أن تكون مشرفًا على المجموعة لتتمكن من تعديلها
+    index:
+      subtitle: 'أنشئ مجموعات وانضم إليها لتجد الدعم والإرشاد والنقاش.'
+      available_groups: المجموعات المتاحة
+      joined_groups: المجموعات التي انضممت إليها
+      leader: (مشرف)
+      instructions: لست عضوًا في أي مجموعة بعد.
+    join:
+      success: انضممت إلى هذه المجموعة.
+      group_not_exists: لا يمكنك الانضمام إلى مجموعة غير موجودة.
+    leave:
+      error: 'لا يمكنك مغادرة المجموعة لأنك المشرف الوحيد.'
+      success: 'غادرت %{group}'
+      remove_member_success: 'تمت إزالة %{user} من %{group}'
+      remove_member_error: لا يمكنك إزالة عضو من المجموعة لأنك لست مشرفًا عليها.
+    new: مجموعة جديدة
+    show:
+      led_by: 'المشرفون:'
+      delete: حذف المجموعة
+  layouts:
+    application:
+      signin: شارك قصصك الآن
+      create_account: انضم إلى المجتمع الآن
+      update_account: تخصيص حسابك
+    mailer:
+      html:
+        app_description: >-
+          %{app_name} مجتمع يشجّع الناس على مشاركة قصصهم عن الصحة النفسية مع
+          أحبائهم.
+        no_reply: >-
+          لا يمكنك الرد على هذه الرسالة. إذا كانت لديك أي أسئلة أو مخاوف أو
+          ملاحظات، فراسلنا على %{email}!
+    title:
+      reset_password: إعادة تعيين كلمة المرور
+  medications:
+    singular: الدواء
+    edit_medication: تعديل الدواء
+    refill_reminder: بريد تذكير بإعادة صرف الدواء
+    dosage: 'الجرعة اليومية:'
+    weekly_dosage: 'الجرعة الأسبوعية:'
+    refill: 'إعادة الصرف:'
+    quantity: 'الكمية الإجمالية:'
+    strength: 'التركيز:'
+    event_summary: 'إعادة صرف %{name}.'
+    form:
+      strength: التركيز
+      strength_unit: وحدة التركيز
+      dosage: الجرعة
+      dosage_unit: وحدة الجرعة
+      refill: إعادة الصرف
+      name_hint: الاسم العلمي أو التجاري للدواء
+      comments_hint: 'أضف أي تعليقات أخرى هنا، مثل تسجيل الأعراض التي تشعر بها'
+      add_to_google_cal: تذكير في تقويم Google
+      google_cal_hint: سنضيف تذكيرًا بهذا الدواء إلى تقويم Google الخاص بك.
+      strength_hint: 'تركيز الدواء، ويكون عادةً بجانب الاسم'
+      total_hint: إجمالي عدد الأقراص أو كمية الدواء
+      dosage_hint: عدد الأقراص أو الجرعات يوميًا
+      weekly_dosage_hint: أيام الأسبوع التي تتناول فيها هذا الدواء
+      refill_hint: موعد إعادة صرف هذه الوصفة
+      refill_reminder_hint: >-
+        سنرسل إليك تذكيرًا بالبريد الإلكتروني قبل أسبوع من موعد إعادة صرف دوائك.
+      daily_reminder_hint: سنرسل إليك تذكيرًا يوميًا بالبريد الإلكتروني لتناول هذا الدواء
+      total: الإجمالي
+      total_unit: وحدة الإجمالي
+    new: دواء جديد
+    units:
+      display: '%{count} %{unit}'
+      mg: mg
+      ml: ml
+      tablets:
+        zero: أقراص
+        one: قرص
+        two: قرصان
+        few: أقراص
+        many: قرصًا
+        other: قرص
+    reminder_mailer:
+      subject: 'if-me.org | لا تنسَ تناول %{name}!'
+      body: 'هذا تذكير ودّي بتناول دوائك %{name}!'
+    refill_mailer:
+      subject: 'if-me.org | اقترب موعد إعادة صرف %{name}!'
+      body: >-
+        هذا تذكير ودّي بإعادة صرف دوائك %{name} في %{refill}!
+    index:
+      title: الأدوية
+      subtitle: 'تابع أدويتك، بما في ذلك الجرعات ومواعيد إعادة الصرف.'
+      instructions: >-
+        لم تحفظ أي أدوية بعد.<br /><br />إليك مثالًا على دواء محفوظ! ويمكنك
+        أيضًا الكتابة عن تجربتك.
+      example_name: Prozac
+      example_strength: 10 mg
+      example_total: 40 قرصًا
+      example_dosage: قرصان
+      example_refill: 05/31/2016
+    show:
+      comments: 'التعليقات:'
+  meetings:
+    singular: الاجتماع
+    edit_meeting: تعديل الاجتماع
+    form:
+      location_placeholder: رابط URL أو عنوان الشارع
+      maximum_members: الحد الأقصى للأعضاء
+      maximum_placeholder: 0 إذا لم يكن هناك حد أقصى
+    join_success: انضممت إلى هذا الاجتماع.
+    info:
+      cancel_meeting: إلغاء الاجتماع
+      meeting_time: الوقت
+      members_of_group_html:
+        zero: 'لا يوجد أعضاء من %{group}'
+        one: 'عضو واحد من %{group}'
+        two: 'عضوان من %{group}'
+        few: '%{count} أعضاء من %{group}'
+        many: '%{count} عضوًا من %{group}'
+        other: '%{count} عضو من %{group}'
+    reminder_mailer:
+      subject: 'if-me.org | اجتماعك «%{meeting_name}» غدًا في الساعة %{time}!'
+      body: |-
+        هذا تذكير ودّي بأن اجتماعك غدًا،
+         «%{meeting_name}»، سيُعقد في الساعة %{time} في
+         %{location}!
+    leave:
+      error: 'لا يمكنك مغادرة الاجتماع لأنك المشرف الوحيد.'
+      success: 'غادرت %{meeting}'
+    new: اجتماع جديد
+    google_cal:
+      create:
+        add: إضافة إلى تقويم Google
+        success: تمت إضافة الاجتماع إلى تقويم Google بنجاح.
+        error: حدث خطأ أثناء إضافة الاجتماع إلى تقويم Google.
+      destroy:
+        remove: إزالة من تقويم Google
+        success: تمت إزالة الاجتماع من تقويم Google بنجاح.
+        error: حدث خطأ أثناء إزالة الاجتماع من تقويم Google.
+  moments:
+    singular: اللحظة
+    plural: اللحظات
+    edit_moment: تعديل اللحظة
+    tagged_moments: اللحظات الموسومة
+    new: لحظة جديدة
+    secret_share:
+      singular: المشاركة السرية
+      expires_at: تنتهي في
+      cancel_secret_share: إلغاء المشاركة السرية
+      link_copied: تم نسخ رابط المشاركة السرية إلى الحافظة
+      link_info: تم إنشاء رابط المشاركة السرية
+      info: يمكن لأي شخص لديه هذا الرابط رؤية هذه الصفحة
+      info_public: >-
+        أنت تشاهد هذه الصفحة عبر رابط خاص. يرجى عدم مشاركتها دون موافقة
+        كاتبها.
+    form:
+      why: اكتب عنها
+      why_legacy: ماذا حدث وبماذا تشعر؟
+      fix_legacy: ما الأفكار التي تود أن تراودك؟
+      what_happened: ماذا حدث؟
+      viewers_hint: الداعمون الذين يمكنهم مشاهدة لحظتك
+      draft_question: هل تريد حفظ لحظتك كمسودة؟
+      bookmarked_question: إضافة إشارة مرجعية إلى هذه اللحظة؟
+      bookmarked_info: تظهر اللحظات ذات الإشارات المرجعية في خطة الرعاية الخاصة بك
+      resource_recommendations_question: عرض الموارد المقترحة؟
+    index:
+      subtitle: >-
+        تعمّق في لحظاتك: الأحداث والمواقف التي تؤثر في صحتك النفسية.
+      subtitle_link: أنشئ قوالب ونظّمها للكتابة عن لحظاتك.
+      instructions: >-
+        لم تكتب عن أي لحظات بعد.<br /><br /> لا تعرف من أين تبدأ؟ ما الشيء
+        الذي حدث اليوم وتود مشاركته ومناقشته مع شخص تحبه؟ قد يكون إيجابيًا أو
+        سلبيًا! ولست مضطرًا إلى مشاركته فورًا، بل فقط حين تكون مستعدًا! إليك
+        مثالًا على لحظة.
+      example_name: قلق شديد بسبب مقابلة عمل غدًا!
+      example_category: المسيرة المهنية
+    show:
+      strategies: ما الاستراتيجيات التي قد تساعد؟
+      resources: ما الموارد التي قد تساعد؟
+    filters:
+      secret_share: المشاركة السرية مفعّلة
+      no_viewers: بلا مشاهدين
+      one_viewer: مشاهد واحد على الأقل
+      comments_enabled: التعليقات مفعّلة
+      draft_enabled: مسودة
+      published: منشورة
+  moods:
+    singular: الحالة المزاجية
+    plural: الحالات المزاجية
+    edit_mood: تعديل الحالة المزاجية
+    new: حالة مزاجية جديدة
+    example_moods: 'متوتر، قلق، متفائل'
+    index:
+      subtitle: 'أنشئ وسومًا تصف حالتك الذهنية ومشاعرك وانفعالاتك.'
+      premade1_name: التقبّل
+      premade1_description: تقبّل الاختلافات والقيود والتصالح معها
+      premade2_name: الطموح
+      premade2_description: الشعور بالتفاؤل تجاه تحقيق الأهداف
+      premade3_name: الفضول
+      premade3_description: الشعور بالفضول تجاه المجهول
+      premade4_name: الاستياء
+      premade4_description: 'عدم تقبّل بعض الحقائق، والشعور بالغضب أو الرغبة في الانتقام أو الغيرة'
+      premade5_name: اليأس
+      premade5_description: الشعور بالحزن واليأس، والعجز عن إيجاد أي حلول ممكنة
+      instructions: >-
+        لم تُنشئ أي حالات مزاجية مخصصة بعد.<br />يمكنك أيضًا إضافة الحالات
+        المزاجية الجاهزة التالية وتخصيصها لاحقًا.
+  notifications:
+    plural: الإشعارات
+    none: لا توجد إشعارات
+    clear: مسح
+    created_by_html: '<strong>أنشأه</strong>: %{name}'
+    preview: عرض المزيد
+    members:
+      title: قائمة الأعضاء
+    ally:
+      accepted: 'قبل %{name} طلبك ليكون من داعميك!'
+      sent_html: 'أرسل %{link_to_user} طلبًا ليكون من داعميك!'
+    comment:
+      full: 'علّق %{name} بـ «%{comment}» على %{typename}'
+      truncated: 'علّق %{name} بـ «%{comment}» [...] على %{typename}'
+    group:
+      new_group: 'أنشأ %{name} مجموعة «%{group_name}»'
+      new_group_member: 'انضم %{name} إلى مجموعتك «%{group_name}»'
+      add_group_leader: 'أصبح %{name} مشرفًا على «%{group_name}»'
+      remove_group_leader: 'لم يعد %{name} مشرفًا على «%{group_name}»'
+    meeting:
+      new_meeting: 'أنشأ %{name} اجتماعًا جديدًا «%{meeting_name}» في «%{group_name}»'
+      remove_meeting: 'ألغى %{name} اجتماع «%{meeting_name}» في «%{group_name}»'
+      update_meeting: 'حدّث %{name} اجتماع «%{meeting_name}» في «%{group_name}»'
+      join_meeting: 'انضم %{name} إلى اجتماع «%{meeting_name}» في «%{group_name}»'
+    mailer:
+      comment_on_moment_subject: 'if-me.org | علّق %{user} على لحظتك «%{moment}»'
+      comment_on_strategy_subject: 'if-me.org | علّق %{user} على استراتيجيتك «%{strategy}»'
+      comment_on_meeting_subject: >-
+        if-me.org | علّق %{user} على الاجتماع «%{meeting}» في المجموعة
+        «%{group}»
+      comment_on_private_body: '<p>علّق الداعم <strong>%{user}</strong> بشكل خاص:</p>'
+      comment_on_body: '<p>علّق الداعم <strong>%{user}</strong>:</p>'
+      comment_text_cutoff: '<p><i>%{comment} [...]</i></p>'
+      comment_text: '<p><i>%{comment}</i></p>'
+      comment_link: '<p>لقراءته، %{link}!</p>'
+      new_group_subject: 'if-me.org | أنشأ %{user} مجموعة «%{group}»'
+      new_group_body: >-
+        <p>أنشأ %{user} مجموعة
+        «%{group}»:</p><p><i>%{description}</i></p><p>لمعرفة المزيد والانضمام،
+        %{link}!</p><p>يرجى الالتزام بـ %{code_of_conduct_link}!</p>
+      new_group_member_subject: 'if-me.org | انضم %{user} إلى مجموعتك «%{group}»'
+      add_group_leader_you_subject: 'if-me.org | أصبحت مشرفًا على «%{group}»'
+      add_group_leader_subject: 'if-me.org | أصبح %{user} مشرفًا على «%{group}»'
+      add_remove_group_leader_body: '<p>لعرض «%{group}»، %{link}!</p>'
+      remove_group_leader_you_subject: 'if-me.org | لم تعد مشرفًا على «%{group}»'
+      remove_group_leader_subject: 'if-me.org | لم يعد %{user} مشرفًا على «%{group}»'
+      update_meeting_subject: 'if-me.org | حدّث %{user} الاجتماع «%{meeting}» في «%{group}»'
+      new_meeting_subject: >-
+        if-me.org | أنشأ %{user} اجتماعًا جديدًا «%{meeting}» في
+        «%{group}»
+      meeting_body: >-
+        <p>%{subject}</p><p><i>%{description}</i></p>
+        <p><strong>المكان:</strong> %{location}</p><p><strong> التاريخ:</strong>
+        %{date}</p><p><strong>الوقت:</strong> %{time}</p>
+      new_meeting_link: '<p>لمعرفة المزيد والحضور، %{link}!</p>'
+      update_meeting_link: '<p>لمعرفة المزيد، %{link}!</p>'
+      remove_meeting_subject: 'if-me.org | ألغى %{user} اجتماع «%{meeting}» في «%{group}»'
+      join_meeting_subject: 'if-me.org | انضم %{user} إلى اجتماع «%{meeting}» في «%{group}»'
+      join_meeting_body: '<p>لعرض «%{meeting}»، %{link}!</p>'
+      reported_user_subject: if-me.org | أبلغت عن مستخدم
+      reported_user_body: 'أبلغت عن %{reported_name}. سيراجع أحد المشرفين البلاغ.'
+      reportee_user_subject: if-me.org | تم الإبلاغ عنك
+      reportee_user_body: تم الإبلاغ عنك. سيراجع أحد المشرفين البلاغ.
+      add_ban_subject: if-me.org | تم حظرك
+      add_ban_body: 'تم حظرك لمخالفة %{code_of_conduct_link}.'
+      remove_ban_subject: if-me.org | تم إلغاء حظرك
+      remove_ban_body: >-
+        سبق أن حُظرت لمخالفة %{code_of_conduct_link}. وقد أُلغي الحظر الآن.
+  omniauth:
+    access_denied: تم رفض الوصول
+  pages:
+    about:
+      main_message_one: >-
+        %{app_name} مجتمع لتجارب الصحة النفسية يشجّع الناس على مشاركة قصصهم
+        الشخصية مع داعمين موثوقين.
+      message_text_one: >-
+        الداعمون الموثوقون هم الأشخاص الذين نتعامل معهم يوميًا، ومنهم الأصدقاء
+        وأفراد العائلة وزملاء العمل والمعلمون والعاملون في مجال الصحة النفسية.
+      main_message_two: >-
+        التعامل مع الصحة النفسية جزء مما يجعلنا بشرًا. لكن الانفتاح في الحديث
+        عنها صعب على كثيرين منا.
+      message_text_two: >-
+        ليس الجميع مرشدين أو معالجين نفسيين. فالأشخاص الذين نتعامل معهم كل يوم
+        يشكّلون مشاعرنا وسلوكنا، وإشراكهم في علاج الصحة النفسية هو مفتاح التعافي.
+      message_text_three: >-
+        <strong>هل تود المساهمة في تمويلنا؟</strong> في عام 2016 حصلنا على منحة
+        مجتمعية من Linebreak، وفي عام 2017 حصلنا على تمويل من
+        %{fund_club_link}. يمكنك دعمنا بالتبرع عبر صفحتنا على
+        %{open_collective_link}.
+      fund_club: Fund Club
+    blog:
+      description: >-
+        إذا كنت مهتمًا بالكتابة لنا، فأرسل إلينا فكرتك على %{email}! ونرحب أيضًا
+        بالمشاركات المجهولة.
+    contribute:
+      contributor_avatar_alt: 'نبذة عن المساهم %{name}'
+      message_text_one: >-
+        نبحث دائمًا عن أفكار من الجميع، ومنهم <strong>المدافعون عن الصحة
+        النفسية</strong> و<strong>المختصون الصحيون</strong> و<strong>مطورو
+        البرمجيات</strong> و<strong>المترجمون</strong> و<strong>مصممو تجربة
+        المستخدم</strong>! <p class="noMarginBottom">يرجى %{email_link} وسنتواصل
+        معك! وستتلقى دعوة للمشاركة في صفحتنا على %{slack_link}، وهي أداة التواصل
+        الرئيسية لدينا. ولا تنسَ إنشاء نسخة (fork) من مستودعنا المستضاف على
+        %{github_link}!</p>
+      more_contributors: المزيد من المساهمين الرائعين!
+      thanks: شكرًا جزيلًا لـ
+      slack: Slack
+    faq:
+      title: الأسئلة الشائعة
+      data_access_question: من يمكنه الوصول إلى بياناتي؟
+      data_access_answer: >-
+        لا تُمنح البيانات لأي طرف ثالث ولا تُتاح له. وحذف حسابك يزيل جميع
+        بياناتك.<br /><br />تُحلَّل بيانات المستخدمين داخل الموقع لتقديم توصيات
+        مخصصة.<br /><br />يلزم جمع الاسم والبريد الإلكتروني لإنشاء حساب مستخدم.
+        وإذا سجّل المستخدم دخوله عبر Facebook أو Google، فستُستخدم صورة ملفه
+        الشخصي واسمه في حسابه.
+      moment_question: ما اللحظة؟
+      moment_answer: >-
+        <strong>%{moment}</strong> حدث أو موقف يؤثر في صحتك النفسية، وقد يكون
+        إيجابيًا أو سلبيًا. تعامل معها كأنها صفحة في يومياتك أو تحديث لحالتك.<br
+        /><br />يمكنك وسم اللحظات بالاستراتيجيات والفئات والحالات المزاجية. ويمكنك
+        أيضًا اختيار الداعمين الذين يمكنهم مشاهدتها والتعليق عليها، أو جعلها
+        مرئية لك وحدك.<br /><br /><strong>%{moment_templates}</strong> تتيح لك
+        إنشاء قوالب كتابة قابلة لإعادة الاستخدام.
+      strategy_question: ما الاستراتيجية؟
+      strategy_answer: >-
+        <strong>%{strategy}</strong> نشاط أو طريقة تفكير أو شكل من أشكال الرعاية
+        الذاتية يساعدك على التأقلم أو التركيز على التعافي.<br /><br />يمكنك وسم
+        الاستراتيجيات بالفئات. ويمكنك أيضًا اختيار الداعمين الذين يمكنهم
+        مشاهدتها والتعليق عليها، أو جعلها مرئية لك وحدك. وستكون الاستراتيجيات
+        المشتركة مرئية لجميع الداعمين المحددين، أي أنك تستطيع وسم لحظاتك
+        باستراتيجياتهم!
+      category_question: ما الفئة؟
+      category_answer: >-
+        <strong>%{category}</strong> وسم يمكن أن يمثل الأشخاص والأماكن والأشياء
+        المهمة بالنسبة إليك.
+      mood_question: ما الحالة المزاجية؟
+      mood_answer: >-
+        <strong>%{mood}</strong> وسم يصف حالتك الذهنية ومشاعرك وانفعالاتك.
+      group_question: ما المجموعة؟
+      group_answer: >-
+        <strong>%{group}</strong> تقدم الدعم والإرشاد والنقاش حول الصحة النفسية.
+        يمكنك إنشاء مجموعات، ولداعميك حرية الانضمام إليها. ولا يمكنك الانضمام
+        إلا إلى المجموعات التي أنشأها داعموك.<br /><br />بصفتك مشرفًا على مجموعة،
+        يمكنك إنشاء <strong>اجتماعات</strong>. للاجتماعات مكان ووقت، وقد يكون
+        المكان عنوان شارع أو رابط اجتماع مرئي. وتتيح الاجتماعات أيضًا التعليقات.
+        وإذا كنت مشرفًا على مجموعة، فلا يمكنك مغادرتها ما لم يكن فيها مشرف آخر.
+        ولا يمكن حذف المجموعات إلا عندما تكون العضو الوحيد فيها.
+      medications_question: كيف أستخدم ميزة الأدوية؟
+      medications_answer: >-
+        تتيح لك ميزة <strong>%{medications}</strong> تسجيل الأدوية الموصوفة التي
+        تتناولها. ويمكنك أيضًا تسجيل أعراضك.
+      care_plan_question: كيف أستخدم ميزة خطة الرعاية؟
+      care_plan_answer: >-
+        تتيح لك ميزة <strong>%{care_plan}</strong> الاحتفاظ بقائمة بالأحباء
+        الذين يمكنك التواصل معهم في الأوقات الصعبة، وإضافة إشارات مرجعية إلى
+        استراتيجيات الرعاية الذاتية المفضلة لديك.
+      invite_question: كيف أدعو أحبائي للانضمام إلى التطبيق؟
+      invite_answer: >-
+        انتقل إلى صفحة <strong>%{allies}</strong> وانقر على رابط «ادعُ أحباءك».
+        ستتمكن من دعوتهم عبر البريد الإلكتروني. وعندما يقبل الشخص الدعوة،
+        سيُضاف إلى قائمة الداعمين لديك.
+      email_notifications_question: كيف أعدّل إشعارات البريد الإلكتروني؟
+      email_notifications_answer: >-
+        انتقل إلى صفحة <strong>%{accounts}</strong>. يمكنك هنا تعديل بريدك
+        الإلكتروني وكلمة المرور وصورة ملفك الشخصي ونبذتك التعريفية. ويمكنك أيضًا
+        حذف حسابك، وعند حذفه تُحذف جميع بياناتك.
+    home:
+      update_pwd_modal:
+        title: تحديث كلمة المرور
+        body: >-
+          طبّقنا إجراءات أمان أقوى لمستخدمينا، لذا يرجى
+          %{update_password_link}
+        update_link: تحديث كلمة المرور.
+      stories: القصص
+      not_signed_in:
+        main_message_one: تواصل أفضل مع الأحباء يعني صحة نفسية أفضل.
+        message_text_one: نحتاج إلى دعم بعضنا لكسر الوصمة.
+        message_one: شارك قصصك مع أحبائك واحصل على الدعم الذي تستحقه
+        message_two: 'كن على طبيعتك، دون قيود، مع الأمان والخصوصية'
+        message_three: 'دوّن حالاتك المزاجية وأدويتك ورعايتك الذاتية'
+        main_message_two: نحن مفتوحو المصدر لأن الصحة النفسية يجب أن تكون مفتوحة.
+        message_text_two: >-
+          نتطلع <strong>دائمًا</strong> إلى %{help} و %{feedback}!
+        help: مساعدتك
+      signed_in_empty:
+        main_message_one: 'مرحبًا %{name}!'
+        message_text_one: إليك كيف تبدأ مشاركة قصصك.
+        main_message_two: حدّثنا عن نفسك.
+        cell_one: >-
+          خصّص %{profile}: أضف نبذة تعريفية وصورة شخصية <br />أضف %{moods}
+          مخصصة تصف مشاعرك بدقة<br />أضف %{allies}: الأصدقاء والعائلة وغيرهم ممن
+          تود المشاركة معهم
+        main_message_three: اكتب قصصك.
+        cell_two: >-
+          أنشئ %{categories} مخصصة لتنظيم لحظاتك <br />اكتب عن %{moments}:
+          الأحداث والمواقف التي تؤثر في صحتك النفسية
+        main_message_four: اعتنِ بنفسك.
+        cell_three: >-
+          %{strategize} لخطة رعايتك الذاتية!<br />هل تتناول %{medications}
+          حاليًا؟ تابعها وأنشئ تذكيرات!<br /> هل تحتاج إلى دعم إضافي؟ انضم إلى
+          %{group} أو أنشئ واحدة لتنفتح على الآخرين
+        main_message_five: هل لديك أي أسئلة أو مخاوف؟
+        message_text_three: 'اطّلع على صفحة %{faq} أو %{email_link}!'
+        strategize: خطّط
+    partners:
+      description: >-
+        هذه هي المؤسسات الرائعة التي نستلهم منها وتشرفنا بالعمل معها. ويسعدنا
+        العمل مع مؤسستك، راسلنا على %{email}.
+    privacy:
+      summary: ملخص
+      summary_description: >-
+        <p>سياسة الخصوصية هذه خاصة بهذا الموقع، وتنظّم خصوصية المستخدمين الذين
+        يختارون استخدامه. </p><p>نظرًا إلى حساسية محتوى الموقع، فإن الخصوصية
+        أمر بالغ الأهمية بالنسبة إلينا. وتوضح هذه السياسة كيف تُجمع بيانات
+        المستخدمين، وفيمَ تُستخدم، وكيف تُحمى.</p>
+      user_data: بيانات المستخدم
+      user_data_description: >-
+        <p>تتضمن صفحة %{faq_link} مزيدًا من المعلومات عن ميزات هذا الموقع.</p>
+      data_protection_rights: حقوق حماية البيانات
+      data_protection_rights_answer: >-
+        <p>يحق لكل مستخدم ما يلي:</p><p>حق الوصول – يحق للمستخدمين أن يطلبوا منا
+        نسخًا من بياناتهم الشخصية. وقد نفرض رسومًا رمزية على هذه الخدمة.</p><p>حق
+        التصحيح – يحق للمستخدمين أن يطلبوا منا تصحيح أي معلومات يرون أنها غير
+        دقيقة. ويحق لهم أيضًا أن يطلبوا منا استكمال المعلومات التي يرون أنها
+        ناقصة.</p><p>حق المحو – يحق للمستخدمين أن يطلبوا منا محو بياناتهم
+        الشخصية، وفق شروط معينة.</p><p>حق تقييد المعالجة – يحق للمستخدمين أن
+        يطلبوا منا تقييد معالجة بياناتهم الشخصية، وفق شروط معينة.</p><p>حق
+        الاعتراض على المعالجة – يحق للمستخدمين الاعتراض على معالجتنا لبياناتهم
+        الشخصية، وفق شروط معينة.</p><p>حق نقل البيانات – يحق للمستخدمين أن يطلبوا
+        منا نقل البيانات التي جمعناها إلى مؤسسة أخرى، أو إليهم مباشرة، وفق شروط
+        معينة.</p><p>عند تقديم طلب، لدينا مهلة شهر واحد للرد عليك.</p>
+      cookies: استخدام ملفات تعريف الارتباط
+      cookies_description: >-
+        <p>يستخدم هذا الموقع ملفات تعريف الارتباط لتحسين تجربة المستخدمين في
+        أثناء زيارته. وتُستخدم ملفات تعريف الارتباط الوظيفية للمصادقة ولتذكّر
+        التفضيلات المختارة سابقًا، ومنها اللغة التي تفضلها والموقع الذي توجد
+        فيه. وحيثما ينطبق ذلك، يستخدم هذا الموقع نظامًا للتحكم في ملفات تعريف
+        الارتباط يتيح للمستخدم في زيارته الأولى السماح باستخدام ملفات تعريف
+        الارتباط على حاسوبه أو جهازه أو رفضه.</p><p>ملفات تعريف الارتباط ملفات
+        صغيرة تُحفظ على القرص الصلب لحاسوب المستخدم، وتتتبع المعلومات المتعلقة
+        بتفاعلات المستخدم مع الموقع واستخدامه له وتحفظها وتخزنها. وهذا يتيح
+        للموقع، عبر خادمه، تقديم تجربة مخصصة للمستخدمين داخله.</p><p> ننبه
+        المستخدمين إلى أنهم إذا أرادوا منع استخدام ملفات تعريف الارتباط من هذا
+        الموقع وحفظها على القرص الصلب لحواسيبهم، فعليهم اتخاذ الخطوات اللازمة
+        في إعدادات الأمان بمتصفحاتهم لحظر جميع ملفات تعريف الارتباط من هذا
+        الموقع ومن مزودي الخدمات الخارجيين التابعين له.</p>
+      social_media: منصات التواصل الاجتماعي
+      social_media_description: >-
+        <p>يخضع التواصل والتفاعل والإجراءات التي تتم عبر منصات التواصل الاجتماعي
+        الخارجية التي يشارك فيها هذا الموقع للشروط والأحكام وسياسات الخصوصية
+        الخاصة بكل منصة منها.</p>
+      changes: التغييرات
+      changes_description: >-
+        <p>نراجع سياسة الخصوصية بانتظام وننشر أي تحديثات عليها في هذه الصفحة.
+        ونحرص على الالتزام بقانون حماية المعلومات الشخصية والمستندات الإلكترونية
+        (PIPEDA) في كندا، واللائحة العامة لحماية البيانات (GDPR) في الاتحاد
+        الأوروبي.</p><p>آخر تحديث لسياسة الخصوصية هذه كان في 11 فبراير
+        2024.</p>
+      contact: اتصل بنا
+      contact_description: >-
+        <p class="noMarginBottom">يرجى %{email_link} إذا كانت لديك أي أسئلة أو
+        مخاوف.</p>
+    resources:
+      description: >-
+        هذه قائمتنا المختارة من موارد الصحة النفسية، وتشمل مجتمعات وأدوات تعليمية
+        وخطوط مساعدة وخدمات.
+      emergency: >-
+        إذا كنت أنت أو شخص تعرفه تمر بحالة طوارئ نفسية، فاطلب المساعدة في أسرع
+        وقت ممكن.
+      popular_tags: الوسوم الشائعة
+      crisis_prevention:
+        title: كيف حالك؟
+        description: أنت محبوب مهما حدث
+        acknowledge: "فهمت، سأهتم باحتياجاتي."
+        care_plan_link: "يمكنك أيضًا مراجعة خطة الرعاية الخاصة بك للاطلاع على الموارد وجهات الاتصال."
+        die: 'موت( |$)|موتى( |$)|(^| )مات( |$)|(^| )ماتت( |$)|(^| )مت( |$)'
+        dead: 'ميت( |$)|ميتة( |$)'
+        died: 'توفي( |$)|توفيت( |$)'
+        dying: 'حتضر'
+        death: 'وفاة'
+        passed_away: 'فارق الحياة|فارقت الحياة'
+        kill_myself: 'قتل نفسي|قتلت نفسي'
+        hurt_myself: 'ذي نفسي'
+        suicide: 'نتحار'
+        suicidal: 'نتحر( |$)|نتحرت( |$)'
+        want_to_die: 'ريد الموت'
+        end_my_life: 'نهي حياتي|نهاء حياتي'
+        take_my_life: 'حد[^ ]* لحياتي'
+        end_it_all: 'نهي كل شي|نهاء كل شي'
+        self_harm: 'يذاء النفس|يذاء الذات'
+        no_reason_to_live: 'سبب[^ ]* للعيش'
+        not_worth_living: 'لا (ت|أ|ا)ستحق العيش'
+        overdose: 'جرع[ةه] زائد'
+      tags:
+        ai: الذكاء الاصطناعي
+        communities: مجتمعات
+        education: تعليم
+        hotlines: خطوط مساعدة
+        services: خدمات
+        people_of_colour: الملونون
+        women_of_colour: النساء الملونات
+        black_women: النساء السود
+        domestic_violence: العنف الأسري
+        dating_violence: العنف في العلاقات العاطفية
+        cyberbullying: التنمر الإلكتروني
+        therapy: العلاج النفسي
+        counseling: الإرشاد النفسي
+        youth: الشباب
+        lgbt: LGBT
+        harassment: التحرش
+        self_care: الرعاية الذاتية
+        women: النساء
+        chatbot: روبوت محادثة
+        anonymous: مجهول الهوية
+        free: مجاني
+        paid: مدفوع
+        twenty_four_seven: على مدار الساعة
+        videos: فيديوهات
+        blog: مدونة
+        podcast: بودكاست
+        books: كتب
+        publication: منشورات
+        video_chat: محادثة فيديو
+        texting: رسائل نصية
+        open_source: مفتوح المصدر
+        workplace: بيئة العمل
+        social_justice: العدالة الاجتماعية
+        tech_industry: قطاع التقنية
+        meditation: التأمل
+        anxiety: القلق
+        social_anxiety: القلق الاجتماعي
+        trigger_warnings: تحذيرات المحتوى
+        netflix: Netflix
+        homeless: المشردون
+        talks: محاضرات
+        voice_chat: محادثة صوتية
+        training: تدريب
+        directory: دليل
+        self_injury: إيذاء النفس
+        treatment: العلاج
+        care_planning: تخطيط الرعاية
+        depression: الاكتئاب
+        ocd: الوسواس القهري
+        advice: نصائح
+        forum: منتدى
+        crisis_prevention: الوقاية من الأزمات
+        safety_planning: تخطيط السلامة
+        suicide_prevention: الوقاية من الانتحار
+        android: Android
+        ios: iOS
+        support_groups: مجموعات الدعم
+        mindfulness: اليقظة الذهنية
+        journaling: كتابة اليوميات
+        mood_tracking: تتبع الحالة المزاجية
+        veterans: المحاربون القدامى
+        music: موسيقى
+        integrative: الطب التكاملي
+        ptsd: اضطراب ما بعد الصدمة
+        tbi: إصابات الدماغ الرضحية
+        news: أخبار
+        government: جهات حكومية
+        christian: مسيحي
+        humor: الفكاهة
+        conference: مؤتمر
+        addiction: الإدمان
+        rehabilitation: إعادة التأهيل
+        teachers: المعلمون
+        bipolar: الاضطراب ثنائي القطب
+        goal_tracking: تتبع الأهداف
+        social_network: شبكة اجتماعية
+        add: ADD
+        adhd: ADHD
+        sexual_assault_survivors: الناجون من الاعتداء الجنسي
+        political_movement: حركة سياسية
+        reporting: الإبلاغ
+        game: لعبة
+        stress: التوتر
+        fidget: أدوات تخفيف التوتر
+        colouring: التلوين
+        deaf: الصم
+        asl: لغة الإشارة الأمريكية
+        latinx: اللاتينيون
+        hispanic: الناطقون بالإسبانية
+        senior_citizens: كبار السن
+        black_people: السود
+        sexual_health: الصحة الجنسية
+        hackathon: هاكاثون
+        stories: قصص
+        teen: المراهقون
+        coaching: التدريب الشخصي
+        physical_dependence: الاعتماد الجسدي
+        codependency: الاعتمادية المشتركة
+        relationships: العلاقات
+        alcoholism: إدمان الكحول
+        cbt: العلاج المعرفي السلوكي
+        chrome: Chrome
+        firefox: Firefox
+        social_media_break: استراحة من التواصل الاجتماعي
+        quiz: اختبار قصير
+        attachment: التعلق
+        eating_disorders: اضطرابات الأكل
+        asian: الآسيويون
+        pacific_islander: سكان جزر المحيط الهادئ
+        south_asian: سكان جنوب آسيا
+        southeast_asian: سكان جنوب شرق آسيا
+        east_asian: سكان شرق آسيا
+        al_anon: Al-Anon
+        burnout: الاحتراق النفسي
+        breakup: الانفصال
+        indigenous: الشعوب الأصلية
+        therapists: المعالجون النفسيون
+        recovery: التعافي
+        advocacy: المناصرة
+        trauma: الصدمات النفسية
+        newsletter: نشرة بريدية
+        phobias: الرهاب
+        grief: الحزن
+        bereavement: الفقد
+      locations:
+        uk: المملكة المتحدة
+        us: الولايات المتحدة
+        intl: دولي
+        se: السويد
+        ca: كندا
+        ie: أيرلندا
+        nz: نيوزيلندا
+  profile:
+    index:
+      title: الملف الشخصي
+      edit_user: تخصيص الملف الشخصي
+  pusher:
+    not_authorized: غير مصرّح
+  search:
+    label: بحث
+    search_by_name: البحث بالاسم
+    search_by_tags: البحث بالوسوم
+    filter_by: تصفية حسب
+    form:
+      search_by_location: البحث بالموقع
+      search_by_email: البحث بالبريد الإلكتروني
+    index:
+      title: البحث عن داعمين
+      user_not_found: 'لم يُعثر على المستخدم %{email}'
+  shared:
+    footer:
+      licence: AGPL-3.0
+      licence_subtitle: 'مرخّص بموجب %{licence}'
+      connect: تواصل معنا
+    comments:
+      share_everyone: المشاركة مع الجميع
+      share_with: 'المشاركة مع %{name} فقط'
+      visible_only_between_you_and: 'مرئي لك ولـ %{name} فقط'
+      not_allies: (ليسوا من الداعمين)
+    header:
+      signout: تسجيل الخروج
+      home: الرئيسية
+    viewers_indicator:
+      disabled_comments: تم تعطيل التعليقات.
+      you_are_viewer_html:
+        zero: أنت المشاهد الوحيد.
+        one: أنت المشاهد الوحيد.
+        two: أنت <strong>لست</strong> المشاهد الوحيد.
+        few: أنت <strong>لست</strong> المشاهد الوحيد.
+        many: أنت <strong>لست</strong> المشاهد الوحيد.
+        other: أنت <strong>لست</strong> المشاهد الوحيد.
+      viewers_html:
+        zero: <strong>لا يوجد</strong> مشاهدون.
+        one: 'يمكن لـ %{names} المشاهدة.'
+        two: '%{names} يمكنهم المشاهدة.'
+        few: '%{names} يمكنهم المشاهدة.'
+        many: '%{names} يمكنهم المشاهدة.'
+        other: '%{names} يمكنهم المشاهدة.'
+    stats:
+      you_are_focusing: أكثر ما تركّز عليه
+      user_is_focusing: 'أكثر ما يركّز عليه %{name}'
+      visible_in_stats: مرئي في الإحصاءات
+      not_visible_in_stats: غير مرئي للوسم والعرض في إحصاءات الملف الشخصي
+      make_visible_in_stats: جعله مرئيًا للوسم والعرض في إحصاءات الملف الشخصي؟
+    viewers:
+      plural: المشاهدون
+      you: أنت فقط
+      you_link: مرئي لك وحدك
+      many: 'مرئي لـ %{viewers}'
+    meeting_info:
+      attending: أنت من الحضور. هل غيّرت رأيك؟
+      not_attending: 'أنت لست من الحضور. %{join}'
+      not_attending_one_spot_left: 'أنت لست من الحضور. بقي مكان واحد شاغر! %{join}'
+      not_attending_spots_left: 'أنت لست من الحضور. الأماكن الشاغرة المتبقية: %{number}! %{join}'
+      not_attending_no_spots_left: أنت لست من الحضور. لا توجد أماكن شاغرة للانضمام.
+    quick_create:
+      new: 'إضافة %{name}'
+  strategies:
+    singular: الاستراتيجية
+    plural: الاستراتيجيات
+    edit_strategy: تعديل الاستراتيجية
+    tagged_strategies: الاستراتيجيات الموسومة
+    new: استراتيجية جديدة
+    form:
+      describe: صف الاستراتيجية.
+      strategies_label: ما الاستراتيجيات التي قد تساعد في الوصول إلى هذه الأفكار؟
+      name_hint: 'أي نشاط أو طريقة تفكير أو شكل من أشكال الرعاية الذاتية يساعدك'
+      viewers_hint: الداعمون الذين يمكنهم مشاهدة استراتيجيتك ووسم لحظاتهم بها
+      daily_reminder_hint: سنرسل إليك تذكيرًا يوميًا بالبريد الإلكتروني لتطبيق هذه الاستراتيجية
+      draft_question: هل تريد حفظ استراتيجيتك كمسودة؟
+      bookmarked_question: إضافة إشارة مرجعية إلى هذه الاستراتيجية؟
+      bookmarked_info: تظهر الاستراتيجيات ذات الإشارات المرجعية في خطة الرعاية الخاصة بك
+    label:
+      zero: 'الاستراتيجيات:'
+      one: 'الاستراتيجية:'
+      two: 'الاستراتيجيتان:'
+      few: 'الاستراتيجيات:'
+      many: 'الاستراتيجيات:'
+      other: 'الاستراتيجيات:'
+    index:
+      subtitle: >-
+        خطّط لرعايتك الذاتية لتصل إلى الأفكار والمواقف التي تريدها تجاه لحظاتك.
+      premade1_name: تأمل لمدة خمس دقائق
+      premade1_description: >-
+        1) <b>اتخذ وضعية مريحة ومسترخية.</b> يمكنك الجلوس على كرسي أو على وسادة
+        على الأرض. أبقِ ظهرك مستقيمًا دون شد زائد، ويديك مستريحتين حيث تشعر
+        بالراحة، ولسانك على سقف فمك أو حيث تشعر بالراحة. <br /><br />2)<b>لاحظ
+        جسدك وأرخِه.</b> حاول ملاحظة شكل جسدك ووزنه. دع نفسك تسترخي وكن فضوليًا
+        تجاه جسدك وهو جالس هنا: الأحاسيس التي يشعر بها، واللمس، والتلامس مع
+        الأرض أو الكرسي. أرخِ أي مناطق مشدودة أو متوترة. تنفس فقط.<br /><br />3)
+        <b>انتبه إلى تنفسك.</b> اشعر بالتدفق الطبيعي للنفس: شهيقًا وزفيرًا. لست
+        بحاجة إلى فعل أي شيء بتنفسك، فلا تطيله ولا تقصّره، ودعه طبيعيًا. لاحظ أين
+        تشعر بنفسك في جسدك، فقد يكون في بطنك أو في صدرك أو حلقك أو في فتحتي
+        أنفك. حاول أن تشعر بأحاسيس التنفس نفسًا تلو الآخر. عندما ينتهي نفس، يبدأ
+        النفس التالي.<br /><br />4) <b>كن لطيفًا مع ذهنك الشارد.</b> في أثناء
+        ذلك، قد تلاحظ أن ذهنك بدأ يشرد، وقد تبدأ التفكير في أشياء أخرى. إذا حدث
+        ذلك فلا مشكلة، فهذا طبيعي جدًا. لاحظ فقط أن ذهنك قد شرد. يمكنك أن تقول
+        في نفسك بهدوء «تفكير» أو «شرود»، ثم أعد انتباهك برفق إلى التنفس. <br
+        /><br />5) <b>ابقَ على هذا الحال من خمس إلى سبع دقائق. </b> لاحظ تنفسك في
+        صمت. ستشرد في أفكارك من حين لآخر، ثم تعود إلى تنفسك.<br /><br />6)
+        <b>تفقّد نفسك قبل أن تنهي التمرين. </b> بعد بضع دقائق، لاحظ جسدك مرة
+        أخرى، جسدك كله وهو جالس هنا. دع نفسك تسترخي بعمق أكبر، ثم اشكر نفسك على
+        ممارسة هذا التمرين اليوم. <br /><br /><i>مأخوذ من
+        http://www.mindful.org/a-five-minute-breathing-meditation/ </i>
+      instructions: >-
+        لم تُنشئ أي استراتيجيات مخصصة بعد.<br />يمكنك أيضًا إضافة الاستراتيجية
+        الجاهزة التالية وتخصيصها لاحقًا.
+    reminder_mailer:
+      subject: 'if-me.org | لا تنسَ تطبيق %{name}!'
+      body: 'هذا تذكير ودّي بتطبيق %{name}!'
+  who5_check_ins:
+    new:
+      title: تقييم الرفاهية WHO-5
+      instructions: >-
+        خلال الأسبوعين الماضيين، كم مرة شعرت بكل مما يلي؟ هذا هو مؤشر الرفاهية
+        WHO-5، وهو أداة فحص للرفاهية واسعة الاستخدام.
+    attribution:
+      citation_label: 'الاقتباس المقترح: '
+      publication: The World Health Organization-Five Well-Being Index (WHO-5)
+      citation_suffix: '. Geneva: World Health Organization; 2024.'
+      license_label: 'ترخيص محتوى WHO-5: '
+      translation_disclaimer: >-
+        هذه النسخة الرقمية مقتبسة من إعداد if-me.org، ولم تُعدّها منظمة الصحة
+        العالمية. والترجمات المعروضة هنا لم تُعدّها منظمة الصحة العالمية، وهي
+        ليست مسؤولة عن محتوى هذا الاقتباس أو ترجماته أو دقتها. والنسخة الإنجليزية
+        الأصلية هي النسخة الملزمة والمعتمدة.
+    questions:
+      cheerful_score: شعرت بالبهجة والمزاج الجيد
+      calm_score: شعرت بالهدوء والاسترخاء
+      active_score: شعرت بالنشاط والحيوية
+      rested_score: استيقظت وأنا أشعر بالانتعاش والراحة
+      interested_score: امتلأت حياتي اليومية بأشياء تثير اهتمامي
+    scale:
+      prompt: اختر إجابة
+      '0': لم يحدث أبدًا
+      '1': بعض الوقت
+      '2': أقل من نصف الوقت
+      '3': أكثر من نصف الوقت
+      '4': معظم الوقت
+      '5': طوال الوقت
+    create:
+      success: شكرًا على إجراء التقييم!
+    reminder:
+      cta: أجرِ تقييم WHO-5
+      banner_html: "مر أسبوعان تقريبًا منذ آخر تقييم لرفاهيتك. %{link}"
+  stats:
+    who5_latest_score_html: 'أحدث نتيجة لرفاهيتك هي <strong>%{score}%</strong>.'
+    who5_delta: '%{delta} منذ آخر تقييم'
+    total_moments: >-
+      <strong>إجمالي</strong> اللحظات التي كتبتها: <strong>%{count}</strong>.
+    total_moment: >-
+      <strong>إجمالي</strong> اللحظات التي كتبتها: <strong>%{count}</strong>.
+    monthly_moments: 'اللحظات التي كتبتها هذا <strong>الشهر</strong>: <strong>%{count}</strong>.'
+    monthly_moment: 'اللحظات التي كتبتها هذا <strong>الشهر</strong>: <strong>%{count}</strong>.'
+  warnings:
+    no_description: لم تكتب وصفًا!
+    yes_description: كتابة وصف قد تساعدك وتساعد الآخرين على الفهم بتفصيل أكبر
+  mailers:
+    accepted_ally_request:
+      subject: 'if-me.org | قبل %{ally_name} طلبك ليكون من داعميك!'
+      message: >-
+        <p>تهانينا! يمكنك الآن مشاركة اللحظات والاستراتيجيات وغيرها مع
+        %{ally_name}.</p>
+    new_ally_request:
+      subject: 'if-me.org | أرسل %{ally_name} طلبًا ليكون من داعميك!'
+      message: >-
+        <p>يرجى <a href="%{allies_url}">تسجيل الدخول</a> لقبول الطلب أو رفضه!</p>
+  devise:
+    password: كلمة المرور
+    new_password: كلمة المرور الجديدة
+    current_password: كلمة المرور الحالية
+    password_change: تغيير كلمة المرور
+    remember_me: تذكرني
+    show_password: إظهار كلمة المرور
+    hide_password: إخفاء كلمة المرور
+    confirmations:
+      resend_confirmation: إعادة إرسال تعليمات التأكيد
+    mailer:
+      confirmation:
+        link_instructions: يمكنك تأكيد البريد الإلكتروني لحسابك عبر الرابط أدناه
+        link_text: تأكيد حسابي
+      reset_password:
+        link_instructions: >-
+          طلب شخص ما رابطًا لتغيير كلمة مرورك. يمكنك تغييرها عبر الرابط أدناه.
+        ignore: 'إذا لم تطلب ذلك، فيرجى تجاهل هذه الرسالة.'
+        info: >-
+          لن تتغير كلمة مرورك حتى تفتح الرابط أعلاه وتنشئ كلمة مرور جديدة.
+      unlock:
+        info: >-
+          تم قفل حسابك بسبب العدد الكبير من محاولات تسجيل الدخول غير الناجحة.
+        link_instructions: انقر على الرابط أدناه لفتح قفل حسابك
+        link_text: فتح قفل حسابي
+    passwords:
+      edit:
+        confirmation: تأكيد كلمة المرور الجديدة
+      new:
+        send_instructions: إرسال تعليمات إعادة تعيين كلمة المرور
+    registrations:
+      email_notifications: إشعارات البريد الإلكتروني
+      comment_notify_text: 'التعليقات على اللحظات والاستراتيجيات والاجتماعات'
+      ally_notify_text: طلبات الداعمين الجديدة والمقبولة
+      group_notify_text: تحديثات المجموعات
+      meeting_notify_text: تحديثات الاجتماعات
+      google_auth1: >-
+        إذا لم تعد تريد المصادقة عبر Google، فيرجى إدخال بريد إلكتروني وكلمة مرور
+        جديدين.
+      google_auth2: >-
+        بما أنك تستخدم المصادقة عبر Google، فلا تحتاج إلى إدخال كلمة المرور.<br
+        />إذا أردت تغيير ذلك، فيرجى إدخال بريد إلكتروني وكلمة مرور جديدين.
+      facebook_auth1: >-
+        إذا لم تعد تريد المصادقة عبر Facebook، فيرجى إدخال بريد إلكتروني وكلمة
+        مرور جديدين.
+      facebook_auth2: >-
+        بما أنك تستخدم المصادقة عبر Facebook، فلا تحتاج إلى إدخال كلمة المرور.<br
+        />إذا أردت تغيير ذلك، فيرجى إدخال بريد إلكتروني وكلمة مرور جديدين.
+      password_errors:
+        format: يجب أن تتكون من 8 إلى 128 حرفًا.
+      placeholders:
+        repeat_password: تكرار كلمة المرور
+      edit:
+        labels:
+          profile_picture: صورة الملف الشخصي
+          remove_picture: إزالة الصورة
+          about: نبذة عني
+          password_for: كلمة مرور حساب <strong>if-me.org</strong>
+          update: تحديث
+        placeholders:
+          optional: اختياري
+          about: >-
+            عرّف بنفسك! لماذا أنت هنا وما الذي تسعى إلى تحقيقه؟ يرجى ملاحظة أن
+            هذه النبذة ستظهر عندما يبحث عنك المستخدمون
+          required: مطلوب
+        delete:
+          text: ألا يناسبك <strong>if-me.org</strong>؟
+          button: حذف حسابي نهائيًا
+          confirm: >-
+            هل أنت متأكد؟ ستفقد جميع بياناتك، لكن يمكنك دائمًا إنشاء حساب من جديد!
+      new:
+        subtitle: >-
+          ابدأ مشاركة قصصك والعناية بصحتك في مساحة آمنة وخاصة
+        label: بعض التفاصيل
+    sessions:
+      subtitle: 'مرحبًا بعودتك، يسعدنا أن نساعدك على مواجهة يومك'
+    shared:
+      sign_in_google: تسجيل الدخول باستخدام Google
+      sign_up_google: إنشاء حساب باستخدام Google
+      sign_in_facebook: تسجيل الدخول باستخدام Facebook
+      sign_up_facebook: إنشاء حساب باستخدام Facebook
+      confirmation: ألم تصلك تعليمات التأكيد؟
+      unlock: ألم تصلك تعليمات فتح القفل؟
+    unlock:
+      resend: إعادة إرسال تعليمات فتح القفل
+  care_plan:
+    index:
+      title: خطة الرعاية
+      subtitle: ضع خطة تساعدك على تجاوز الأوقات الصعبة
+      contacts: جهات الاتصال
+      new_contact: جهة اتصال جديدة
+      edit_contact: تعديل جهة الاتصال
+      phone_number: رقم الهاتف
+      contacts_info: الأحباء الذين يمكنك التحدث إليهم
+  users:
+    data_request:
+      errors:
+        enqueued_for_user: يوجد بالفعل طلب في قائمة الانتظار لهذا المستخدم.
+        duplicate_request_id: يوجد بالفعل طلب بمعرّف الطلب request_id نفسه.
+    data_download:
+      label: تنزيل بياناتك
+      description: تنزيل ملف CSV يحتوي على بيانات حسابك من if-me.org
+      request: تنزيل بيانات المستخدم الخاصة بي
+      processing: جارٍ تجهيز بياناتك. قد يستغرق ذلك بضع دقائق...
+      download: تنزيل البيانات (CSV)
+      request_new: طلب تنزيل جديد
+      error: حدث خطأ أثناء تجهيز بياناتك. يرجى المحاولة مرة أخرى.
+  moment_templates:
+    index:
+      title: قوالب اللحظات
+      subtitle: قوالب كتابة للحظاتك
+      new_template: قالب جديد
+      edit_template: تعديل القالب
+      instructions: >-
+        لم تُنشئ أي قوالب بعد.<br />يمكنك أيضًا إضافة القوالب الجاهزة التالية
+        وتخصيصها لاحقًا.
+      premade1_name: أساسي
+      premade1_description: >-
+        ماذا حدث وبماذا تشعر؟<br />ما الأفكار التي تود أن تراودك؟
+      premade2_name: الامتنان
+      premade2_description: >-
+        ما الشيء الذي تقدّره في نفسك؟<br />ما الذي تتطلع إليه اليوم؟
+  paused_accounts:
+    comment_blocked: "هذا الحساب متوقف مؤقتًا، لذا لا يمكن إضافة تعليقات جديدة."
+    settings_text: "هل تحتاج إلى استراحة من if-me.org؟"
+    pause_button: "إيقاف حسابي مؤقتًا"
+    pause_confirm: "هل تريد إيقاف حسابك مؤقتًا؟ ستُلغى طلبات الداعمين المعلّقة. ويمكنك استئنافه بتسجيل الدخول مرة أخرى."
+    title: "حسابك متوقف مؤقتًا"
+    description: "ملفك الشخصي وقصصك مخفية عن الآخرين، ولم يُحذف أي شيء. استأنف حسابك لاستخدام if-me.org مرة أخرى."
+    resume_button: "استئناف حسابي"
+    paused_notice: "تم إيقاف حسابك مؤقتًا. سجّل الدخول متى شئت لاستئنافه."
+    resumed_notice: "مرحبًا بعودتك! تم استئناف حسابك."
+    comment_author: "[محذوف]"

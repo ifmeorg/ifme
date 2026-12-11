@@ -6,7 +6,8 @@
   flex-direction: row;
   align-items: center;
   border: $size-1 solid transparent;
-  padding: 0 $size-24 0 0;
+  padding-block: 0;
+  padding-inline: 0 $size-24;
   height: $size-40;
   box-sizing: border-box;
   font-size: $size-14;
@@ -19,6 +20,11 @@
     letter-spacing: 0.21px;
     box-shadow: 0 $size-2 $size-4 0 rgb(0 0 0 / 25%);
 
+    // Letter spacing breaks the joined letters of Arabic script.
+    &:lang(ar) {
+      letter-spacing: 0;
+    }
+
     &:hover,
     &:focus {
       box-shadow: 0 0 3px 3px rgb(66 133 244 / 30%);
@@ -29,7 +35,7 @@
       padding: $size-10;
       background-color: $white;
       border-radius: $size-1;
-      margin-right: $size-24;
+      margin-inline-end: $size-24;
     }
   }
 
@@ -44,7 +50,7 @@
     }
 
     > img {
-      margin-right: $size-10;
+      margin-inline-end: $size-10;
       width: $size-24;
     }
   }

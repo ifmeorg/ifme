@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="<%= @locale %>">
+<html lang="<%= @locale %>" dir="<%= @locale.to_s == 'ar' ? 'rtl' : 'ltr' %>">
   <head>
     <title><%= page_title %></title>
     <meta charset="utf-8" />
