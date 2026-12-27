@@ -44,5 +44,31 @@ describe ResourceRecommendations do
         expect(resources.has_crisis_keywords?).to be true
       end
     end
+
+    context 'when the moment is written in another locale' do
+      {
+        es: ['Quiero matarme', 'Me quiero matar', 'Quisiera morir', 'Quiero hacerme daño', 'No quiero vivir más'],
+        fr: ['Je veux me tuer', 'Je veux mourir', 'Je ne veux plus vivre'],
+        de: ['Ich will mein Leben beenden', 'Ich will mir das Leben nehmen']
+      }.each do |locale, phrases|
+        phrases.each do |phrase|
+          it "returns true for '#{phrase}' in #{locale}" do
+            moment.why = phrase
+            I18n.with_locale(locale) { expect(resources.has_crisis_keywords?).to be true }
+          end
+        end
+      end
+
+      {
+        es: 'Hoy tuve un día muy bueno.',
+        fr: "J'ai passé une très bonne journée.",
+        de: 'Ich hatte heute einen richtig guten Tag.'
+      }.each do |locale, phrase|
+        it "returns false for an everyday phrase in #{locale}" do
+          moment.why = phrase
+          I18n.with_locale(locale) { expect(resources.has_crisis_keywords?).to be false }
+        end
+      end
+    end
   end
 end
