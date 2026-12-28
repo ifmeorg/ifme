@@ -48,7 +48,8 @@ class ResourceRecommendations
   private
 
   def get_crisis_prevention_tag(tag)
-    I18n.t("pages.resources.crisis_prevention.#{tag}")
+    # MomentKeywords lowercases the Moment, so the keyword has to be lowercase too
+    I18n.t("pages.resources.crisis_prevention.#{tag}").downcase
   end
 
   def all_resources

@@ -744,17 +744,17 @@ es:
         description: Eres amado pase lo que pase
         acknowledge: "Reconocido, voy a atender mis necesidades."
         care_plan_link: "También puede consultar su Plan de cuidado para obtener recursos y contactos."
-        die: muere
+        die: morir|muere
         dead: muerto
         died: murió
         dying: muriendo
         death: muerte
         passed_away: falleció
-        kill_myself: suicídate
-        hurt_myself: herirme a mí mismo
+        kill_myself: matarme|me quiero matar
+        hurt_myself: hacerme daño|herirme|lastimarme
         suicide: suicidio
         suicidal: suicida
-        want_to_die: quiero morir
+        want_to_die: quiero morir|no quiero vivir
         end_my_life: terminar con mi vida
         take_my_life: quitarme la vida
         end_it_all: acabar con todo
