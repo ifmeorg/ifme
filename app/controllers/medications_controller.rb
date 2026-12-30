@@ -9,6 +9,7 @@ class MedicationsController < ApplicationController
   include Shared
   find_resource_by_slug :medication, redirect_to: :medications_path
   before_action :set_medication, only: %i[show edit update destroy]
+  redirect_unless_owner_for :medication
 
   # GET /medications
   # GET /medications.json
@@ -42,7 +43,6 @@ class MedicationsController < ApplicationController
   def edit
     TakeMedicationReminder.find_or_initialize_by(medication_id: @medication.id)
     RefillReminder.find_or_initialize_by(medication_id: @medication.id)
-    redirect_unless_owner!(@medication, medication_path(@medication))
   end
 
   def add_refill(medication)

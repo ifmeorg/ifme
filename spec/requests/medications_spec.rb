@@ -156,6 +156,23 @@ describe "Medications", type: :request do
     context 'when signed in' do
       before { sign_in user }
 
+      context 'when the medication does not belong to the current user' do
+        let(:another_user) { create(:user2) }
+        let!(:other_medication) { create(:medication, user_id: another_user.id) }
+        let(:redirect_path) { medication_path(other_medication) }
+
+        def perform_request(headers: {})
+          put medication_path(other_medication), params: { medication: valid_medication_params }, headers: headers
+        end
+
+        it 'does not update the medication' do
+          perform_request
+          expect(other_medication.reload.name).to eq 'Fancy Medication Name'
+        end
+
+        it_behaves_like :blocks_non_owner_write
+      end
+
       context 'when valid params are supplied' do
 
         it 'updates a medication' do
@@ -215,6 +232,22 @@ describe "Medications", type: :request do
     context 'when signed in' do
       before { sign_in user }
       json_header = { "ACCEPT" => "application/json" }
+
+      context 'when the medication does not belong to the current user' do
+        let(:another_user) { create(:user2) }
+        let!(:other_medication) { create(:medication, user_id: another_user.id) }
+        let(:redirect_path) { medication_path(other_medication) }
+
+        def perform_request(headers: {})
+          delete medication_path(other_medication), headers: headers
+        end
+
+        it 'does not destroy the medication' do
+          expect { perform_request }.not_to change(Medication, :count)
+        end
+
+        it_behaves_like :blocks_non_owner_write
+      end
 
       context 'when medication has no reminders' do
         let!(:medication) { create(:medication, user: user) }

@@ -10,6 +10,7 @@ class StrategiesController < ApplicationController
 
   find_resource_by_slug :strategy, redirect_to: :strategies_path
   before_action :set_strategy, only: %i[show edit update destroy]
+  redirect_unless_owner_for :strategy
 
   # GET /strategies
   # GET /strategies.json
@@ -49,7 +50,6 @@ class StrategiesController < ApplicationController
 
   # GET /strategies/1/edit
   def edit
-    redirect_unless_owner!(@strategy, strategy_path(@strategy))
     @viewers = current_user.allies_by_status(:accepted)
     @categories = current_user.categories.is_visible
                               .or(Category.where(id: @strategy.category_ids))

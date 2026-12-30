@@ -6,6 +6,18 @@ module PageRedirectConcern
     helper_method :if_not_signed_in, :if_not_admin, :redirect_to_path
   end
 
+  class_methods do
+    # Blocks the given actions for non-owners, redirecting to "<name>_path".
+    # Rails skips the action automatically once a before_action redirects.
+    def redirect_unless_owner_for(name, only: %i[edit update destroy])
+      before_action(only:) do
+        resource = instance_variable_get(:"@#{name}")
+        redirect_unless_owner!(resource, send(:"#{name}_path", resource))
+      end
+    end
+  end
+
+  # Redirects to fallback_path unless current_user owns resource.
   def redirect_unless_owner!(resource, fallback_path)
     return if resource.user_id == current_user.id
 

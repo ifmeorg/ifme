@@ -191,6 +191,24 @@ describe 'Categories', type: :request do
     context 'when the user is logged in' do
       before { sign_in user }
 
+      context 'when the category does not belong to the current user' do
+        let!(:other_category) { create(:category, user_id: user1.id, name: 'original name') }
+        let(:redirect_path) { category_path(other_category) }
+
+        def perform_request(headers: {})
+          patch category_path(other_category),
+                params: { id: other_category.id, category: valid_update_params },
+                headers: headers
+        end
+
+        it 'does not update the category' do
+          perform_request
+          expect(other_category.reload.name).to eq 'original name'
+        end
+
+        it_behaves_like :blocks_non_owner_write
+      end
+
       context 'when valid params are supplied' do
         before do
           patch category_path(category),
@@ -243,6 +261,21 @@ describe 'Categories', type: :request do
 
     context 'when the user is logged in' do
       before { sign_in user }
+
+      context 'when the category does not belong to the current user' do
+        let!(:other_category) { create(:category, user_id: user1.id) }
+        let(:redirect_path) { category_path(other_category) }
+
+        def perform_request(headers: {})
+          delete category_path(other_category), params: { id: other_category.id }, headers: headers
+        end
+
+        it 'does not delete the category' do
+          expect { perform_request }.not_to change(Category, :count)
+        end
+
+        it_behaves_like :blocks_non_owner_write
+      end
 
       it 'deletes the category' do
         expect {

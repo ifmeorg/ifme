@@ -172,6 +172,23 @@ describe 'Moods', type: :request do
     let(:invalid_update_params) { { name: nil } }
 
     context 'when the user is logged in' do
+      context 'when the mood does not belong to the current user' do
+        before { sign_in user }
+
+        let(:redirect_path) { mood_path(other_mood) }
+
+        def perform_request(headers: {})
+          patch mood_path(other_mood), params: { id: other_mood.id, mood: valid_update_params }, headers: headers
+        end
+
+        it 'does not update the mood' do
+          perform_request
+          expect(other_mood.reload.name).to eq 'Test Mood'
+        end
+
+        it_behaves_like :blocks_non_owner_write
+      end
+
       context 'when valid params are supplied' do
         it 'updates the mood' do
           sign_in user
@@ -201,6 +218,25 @@ describe 'Moods', type: :request do
     let!(:moment) { create(:moment, user_id: user.id, mood: [user_mood.id]) }
 
     context 'when the user is logged in' do
+      context 'when the mood does not belong to the current user' do
+        before do
+          other_mood
+          sign_in user
+        end
+
+        let(:redirect_path) { mood_path(other_mood) }
+
+        def perform_request(headers: {})
+          delete mood_path(other_mood), headers: headers
+        end
+
+        it 'does not delete the mood' do
+          expect { perform_request }.not_to change(Mood, :count)
+        end
+
+        it_behaves_like :blocks_non_owner_write
+      end
+
       it 'deletes the mood' do
         expect(Mood.all.count).to eq 1
         sign_in user

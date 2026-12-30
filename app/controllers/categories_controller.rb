@@ -7,6 +7,7 @@ class CategoriesController < ApplicationController
   include TagsHelper
   find_resource_by_slug :category, redirect_to: :categories_path
   before_action :set_category, only: %i[show edit update destroy]
+  redirect_unless_owner_for :category
   respond_to :json, only: [:index]
 
   # GET /categories
@@ -33,9 +34,7 @@ class CategoriesController < ApplicationController
   end
 
   # GET /categories/1/edit
-  def edit
-    redirect_unless_owner!(@category, category_path(@category))
-  end
+  def edit; end
 
   # POST /categories
   # POST /categories.json

@@ -204,6 +204,23 @@ describe 'Moments', type: :request do
     context 'when the user is logged in' do
       before { sign_in user }
 
+      context 'when the moment does not belong to the current user' do
+        let(:another_user) { create(:user) }
+        let!(:other_moment) { create(:moment, user: another_user, why: 'original why') }
+        let(:redirect_path) { moment_path(other_moment) }
+
+        def perform_request(headers: {})
+          patch moment_path(other_moment.id), params: { moment: valid_moment_params }, headers: headers
+        end
+
+        it 'does not update the record' do
+          perform_request
+          expect(other_moment.reload.why).to eq('original why')
+        end
+
+        it_behaves_like :blocks_non_owner_write
+      end
+
       context 'when the params are valid' do
         before(:each) do
           patch moment_path(moment.id), params: { moment: valid_moment_params }
@@ -251,6 +268,22 @@ describe 'Moments', type: :request do
 
     context 'when the user is logged in' do
       before { sign_in user }
+
+      context 'when the moment does not belong to the current user' do
+        let(:another_user) { create(:user) }
+        let!(:other_moment) { create(:moment, user: another_user) }
+        let(:redirect_path) { moment_path(other_moment) }
+
+        def perform_request(headers: {})
+          delete moment_path(other_moment.id), headers: headers
+        end
+
+        it 'does not destroy the moment' do
+          expect { perform_request }.not_to change(Moment, :count)
+        end
+
+        it_behaves_like :blocks_non_owner_write
+      end
 
       it 'destroys the moment' do
         expect { delete moment_path(moment.id) }.to(
