@@ -904,7 +904,7 @@
   {
     "name": "Kiva Centers",
     "link": "https://kivacenters.org/",
-    "tags": ["trauma", "training", "support_groups", "addiction", "recovery", "education", "recovery", "services", "videos"],
+    "tags": ["trauma", "training", "support_groups", "addiction", "recovery", "education", "services", "videos"],
     "languages": ["en", "zh-CN", "nl", "fr", "de", "it", "pt-BR", "es", "ar", "ru"],
     "locations": ["us"]
   },
@@ -1051,7 +1051,7 @@
   {
     "name": "Check it Out",
     "link": "https://check.areyouok.org.nz/",
-    "tags": ["domestic_violence", "quiz", "education", "free", "twenty_four_seven", "free", "anonymous", "hotlines"],
+    "tags": ["domestic_violence", "quiz", "education", "free", "twenty_four_seven", "anonymous", "hotlines"],
     "languages": ["en"],
     "locations": ["nz"]
   },
@@ -1211,5 +1211,11 @@
     "link": "https://getmental.app/",
     "tags": ["ios", "free", "paid", "mood_tracking", "journaling"],
     "languages": ["en"]
+  },
+  {
+    "name": "Огледалото на ума (Mirror of the Mind)",
+    "link": "https://psihologzahariev.com/ogledaloto-na-uma/",
+    "tags": ["free", "anonymous", "education", "anxiety"],
+    "languages": ["bg"]
   }
 ]
