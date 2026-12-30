@@ -24,8 +24,9 @@ const cssLoaderWithModules = {
   options: {
     modules: {
       localIdentName: '[name]__[local]___[hash:base64:5]',
+      namedExport: false,
+      exportLocalsConvention: 'camel-case',
     },
-    localsConvention: 'camelCase',
     importLoaders: 1,
   },
 };
@@ -123,8 +124,9 @@ const config = {
             options: {
               modules: {
                 localIdentName: '[name]__[local]___[hash:base64:5]',
+                namedExport: false,
+                exportLocalsConvention: 'camel-case',
               },
-              localsConvention: 'camelCase',
             },
           },
         ],
@@ -147,8 +149,9 @@ const config = {
             options: {
               modules: {
                 localIdentName: '[name]__[local]___[hash:base64:5]',
+                namedExport: false,
+                exportLocalsConvention: 'camel-case',
               },
-              localsConvention: 'camelCase',
             },
           },
           'sass-loader',
