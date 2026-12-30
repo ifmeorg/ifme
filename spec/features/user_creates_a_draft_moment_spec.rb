@@ -34,7 +34,7 @@ feature 'UserCreatesADraftMoment', type: :feature, js: true do
       fill_in_textarea('A moment why', '#moment_why')
 
       within('#moment_category_accordion') do
-        find('.accordion').click
+        toggle_accordion
         find('.tagAutocomplete').set('Test Category')
         page.find('.tagAutocomplete').native.send_keys(:return)
         find('.tagAutocomplete').set('Some New Category')
@@ -46,11 +46,11 @@ feature 'UserCreatesADraftMoment', type: :feature, js: true do
       end
 
       within('#moment_category_accordion') do
-        find('.accordion').click
+        toggle_accordion
       end
 
       within('#moment_mood_accordion') do
-        find('.accordion').click
+        toggle_accordion
         find('.tagAutocomplete').set('Test Mood')
         page.find('.tagAutocomplete').native.send_keys(:return)
         find('.tagAutocomplete').set('Some New Mood')
@@ -62,11 +62,11 @@ feature 'UserCreatesADraftMoment', type: :feature, js: true do
       end
 
       within('#moment_mood_accordion') do
-        find('.accordion').click
+        toggle_accordion
       end
 
       within('#moment_strategy_accordion') do
-        find('.accordion').click
+        toggle_accordion
         find('.tagAutocomplete').set('Test Strategy')
         page.find('.tagAutocomplete').native.send_keys(:return)
         find('.tagAutocomplete').set('Some New Strategy')
@@ -79,10 +79,10 @@ feature 'UserCreatesADraftMoment', type: :feature, js: true do
       end
 
       within('#moment_viewers_accordion') do
-        find('.accordion').click
+        toggle_accordion
         find('.tagAutocomplete').set('Ally 1')
         page.find('.tagAutocomplete').native.send_keys(:return)
-        find('.accordion').click
+        toggle_accordion
       end
 
       find('#moment_comment_switch').click
@@ -120,25 +120,25 @@ feature 'UserCreatesADraftMoment', type: :feature, js: true do
       within('#moment_category_accordion') do
         expect(page).to have_content 'Test Category'
         expect(page).to have_content 'Some New Category'
-        find('.accordion').click
+        toggle_accordion
       end
 
       within('#moment_mood_accordion') do
         expect(page).to have_content 'Test Mood'
         expect(page).to have_content 'Some New Mood'
-        find('.accordion').click
+        toggle_accordion
       end
 
       within('#moment_strategy_accordion') do
         expect(page).to have_content 'Test Strategy'
         expect(page).to have_content 'Some New Strategy'
-        find('.accordion').click
+        toggle_accordion
       end
 
       within('#moment_viewers_accordion') do
-        find('.accordion').click
+        toggle_accordion
         expect(page).to have_content 'Ally 1'
-        find('.accordion').click
+        toggle_accordion
       end
 
       moment_why_text = 'I am changing my moment why. I am struggling a lot and sometimes think about dying.'
