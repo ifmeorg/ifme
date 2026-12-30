@@ -73,7 +73,9 @@ describe 'Comments', type: :request do
             it_behaves_like 'a comment is forbidden'
           end
 
-          context 'and the user is an explicit viewer of a published moment' do
+          context 'and the user is a mutual ally and a chosen viewer of a published moment' do
+            before { make_mutual_allies(other_user, user) }
+
             let(:relational_args) do
               { commentable_id: create(
                 :moment, :with_published_at, user: other_user, viewers: [user.id]
@@ -81,6 +83,29 @@ describe 'Comments', type: :request do
             end
 
             it_behaves_like 'a comment is succesfully created'
+          end
+
+          context 'and the owner accepted the user as an ally and chose them as a viewer, ' \
+                  'even though the user has not reciprocated the allyship' do
+            before { create(:allyships_accepted, user: other_user, ally: user) }
+
+            let(:relational_args) do
+              { commentable_id: create(
+                :moment, :with_published_at, user: other_user, viewers: [user.id]
+              ).id }
+            end
+
+            it_behaves_like 'a comment is succesfully created'
+          end
+
+          context 'and the user is a viewer with no ally relationship at all' do
+            let(:relational_args) do
+              { commentable_id: create(
+                :moment, :with_published_at, user: other_user, viewers: [user.id]
+              ).id }
+            end
+
+            it_behaves_like 'a comment is forbidden'
           end
         end
       end

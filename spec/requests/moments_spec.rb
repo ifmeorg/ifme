@@ -140,6 +140,20 @@ describe 'Moments', type: :request do
       get moment_path(moment.id)
       expect(response).to render_template(:show)
     end
+
+    context "when viewing another user's published moment" do
+      let(:story_factory) { :moment }
+
+      def visit_other_story
+        get moment_path(other_story)
+      end
+
+      def story_index_path
+        moments_path
+      end
+
+      it_behaves_like :enforces_story_sharing_rules
+    end
   end
 
   describe '#create' do

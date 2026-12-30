@@ -24,7 +24,7 @@ class CommentableAuthorizationService
   def commentable?
     return @commentable.member?(@user) if @commentable.is_a?(Meeting)
 
-    owner? || (@commentable.published? && (ally? || viewer?))
+    owner? || (@commentable.published? && ally? && viewer?)
   end
 
   private
@@ -34,7 +34,7 @@ class CommentableAuthorizationService
   end
 
   def ally?
-    @commentable.user.mutual_allies?(@user)
+    @commentable.user.ally?(@user)
   end
 
   def viewer?
