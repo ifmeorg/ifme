@@ -54,7 +54,7 @@ describe('BaseContainer', () => {
           const loadMoreButton = getByRole('button');
           fireEvent.click(loadMoreButton);
           await act(() => fetchGetSpy());
-          expect(fetchGetSpy).toBeCalledWith(
+          expect(fetchGetSpy).toHaveBeenCalledWith(
             'https://if-me.org/some-fetch-url.json?page=2',
           );
           const stories = container.querySelectorAll('.story');
@@ -97,7 +97,7 @@ describe('BaseContainer', () => {
           fireEvent.click(loadMoreButton);
           await act(() => fetchGetSpy());
           const stories = container.querySelectorAll('.story');
-          expect(fetchGetSpy).toBeCalledWith(
+          expect(fetchGetSpy).toHaveBeenCalledWith(
             'https://if-me.org/some-fetch-url.json?page=2&uid=some-uid',
           );
           expect(loadMoreButton).not.toBeInTheDocument();

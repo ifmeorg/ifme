@@ -79,7 +79,7 @@ describe('DynamicForm', () => {
         await userEvent.click(
           getByRole('button', { name: 'Some Submit Value' }),
         );
-        await waitFor(() => expect(fetchPostSpy).toBeCalled());
+        await waitFor(() => expect(fetchPostSpy).toHaveBeenCalled());
       });
 
       it('has errors when submit is clicked', async () => {
@@ -111,7 +111,7 @@ describe('DynamicForm', () => {
         await userEvent.click(
           getByRole('button', { name: 'Some Submit Value' }),
         );
-        await waitFor(() => expect(fetchPostSpy).toBeCalled());
+        await waitFor(() => expect(fetchPostSpy).toHaveBeenCalled());
       });
 
       it('has errors when submit is clicked', async () => {
@@ -159,7 +159,7 @@ describe('DynamicForm', () => {
         await userEvent.click(
           getByRole('button', { name: 'Some Submit Value' }),
         );
-        await waitFor(() => expect(fetchPostSpy).toBeCalled());
+        await waitFor(() => expect(fetchPostSpy).toHaveBeenCalled());
       });
 
       it('has errors when submit is clicked', async () => {
@@ -192,7 +192,7 @@ describe('DynamicForm', () => {
         await userEvent.click(
           getByRole('button', { name: 'Some Submit Value' }),
         );
-        await waitFor(() => expect(fetchPostSpy).toBeCalled());
+        await waitFor(() => expect(fetchPostSpy).toHaveBeenCalled());
       });
 
       it('has errors when submit is clicked', async () => {
