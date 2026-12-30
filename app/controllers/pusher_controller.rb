@@ -1,9 +1,6 @@
 # frozen_string_literal: true
 
 class PusherController < ApplicationController
-  # stop rails CSRF protection for this action
-  protect_from_forgery except: :auth
-
   # POST /pusher/auth
   # @argument channel_name [String] The name of the pusher channel.
   # @argument socket_id [String] The id of the pusher socket.

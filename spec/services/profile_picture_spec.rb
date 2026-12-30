@@ -105,6 +105,20 @@ describe ProfilePicture do
     it 'returns false for non-Cloudinary URL' do
       expect(subject.send(:cloudinary_src, LOCAL_ASSET)).not_to be
     end
+
+    [
+      'https://evil.example/.cloudinary.com/a.jpg',
+      'https://evil.example/a.jpg?from=res.cloudinary.com',
+      'https://res.cloudinary.com.evil.example/a.jpg',
+      'https://res.cloudinary.com@evil.example/a.jpg',
+      'https://evilcloudinary.com/a.jpg',
+      'not a URL .cloudinary.com',
+      nil
+    ].each do |path|
+      it "returns false for #{path.inspect}" do
+        expect(subject.send(:cloudinary_src, path)).not_to be
+      end
+    end
   end
 
   describe '#get_cloudinary_image_id' do

@@ -80,29 +80,35 @@ export const Notifications = ({ element, pusher }: Props): Node => {
   );
 
   useEffect(() => {
+    // The connection is shared, so only ever unbind this component's listener
+    let channel;
+    let isCurrent = true;
+    const handleNewNotification = () => fetchNotifications();
+
     const fetchData = () => {
       Utils.setCsrfToken();
       return fetchWrapper
         .get('/notifications/signed_in')
         .then((response: any) => {
           if (response && response.data && !!response.data.signed_in) {
-            if (pusher) {
-              const channel = pusher.subscribe(
-                `private-${response.data.signed_in}`,
-              );
-              // `fetchNotifications`'s identity can change (it depends on
-              // `alreadyMounted`), re-running this effect. Unbind first so
-              // we don't accumulate duplicate listeners on the same channel.
-              channel.unbind('new_notification');
-              channel.bind('new_notification', () => {
-                fetchNotifications();
-              });
+            if (pusher && isCurrent) {
+              channel = pusher.subscribe(`private-${response.data.signed_in}`);
+              channel.bind('new_notification', handleNewNotification);
             }
             fetchNotifications();
           }
         });
     };
     fetchData();
+
+    // `fetchNotifications` can change (it depends on `alreadyMounted`), which
+    // re-runs this effect, so remove the old listener to avoid duplicates.
+    return () => {
+      isCurrent = false;
+      if (channel) {
+        channel.unbind('new_notification', handleNewNotification);
+      }
+    };
   }, [fetchNotifications, pusher]);
 
   return (

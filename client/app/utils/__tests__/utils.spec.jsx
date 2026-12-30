@@ -84,22 +84,46 @@ describe('Utils', () => {
       expect(Utils.getPusher()).toBeNull();
     });
 
+    const addMeta = (name, content) => {
+      const meta = document.createElement('meta');
+      meta.setAttribute('name', name);
+      meta.setAttribute('content', content);
+      document.head.appendChild(meta);
+    };
+
+    // A fresh copy of the module, so no earlier Pusher instance is reused
+    const freshGetPusher = () => {
+      let getPusher;
+      jest.isolateModules(() => {
+        ({ getPusher } = jest.requireActual('../index').Utils);
+      });
+      window.Pusher = jest.fn(function Pusher(key, options) {
+        Object.assign(this, { key, ...options });
+      });
+      addMeta('pusher-key', 'abc123');
+      addMeta('pusher-cluster', 'mt1');
+      return getPusher;
+    };
+
     it('should return a configured Pusher instance with meta tag values', () => {
-      window.Pusher = jest.fn((key, options) => ({ key, ...options }));
-
-      const metaKey = document.createElement('meta');
-      metaKey.setAttribute('name', 'pusher-key');
-      metaKey.setAttribute('content', 'abc123');
-      document.head.appendChild(metaKey);
-
-      const metaCluster = document.createElement('meta');
-      metaCluster.setAttribute('name', 'pusher-cluster');
-      metaCluster.setAttribute('content', 'mt1');
-      document.head.appendChild(metaCluster);
-
-      const pusher = Utils.getPusher();
+      const pusher = freshGetPusher()();
       expect(pusher.key).toBe('abc123');
       expect(pusher.cluster).toBe('mt1');
+      expect(pusher.auth).toBeUndefined();
+    });
+
+    it('should send the CSRF token when authorizing channels', () => {
+      const getPusher = freshGetPusher();
+      addMeta('csrf-token', 'token123');
+      expect(getPusher().auth).toEqual({
+        headers: { 'X-CSRF-Token': 'token123' },
+      });
+    });
+
+    it('should reuse the same connection', () => {
+      const getPusher = freshGetPusher();
+      expect(getPusher()).toBe(getPusher());
+      expect(window.Pusher).toHaveBeenCalledTimes(1);
     });
   });
 
