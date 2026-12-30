@@ -42,10 +42,10 @@ class AvatarUploader < CarrierWave::Uploader::Base
     process resize_to_fit: [200, 200]
   end
 
-  # Add a white list of extensions which are allowed to be uploaded.
-  # For images you might use something like this:
-  def extension_white_list
-    %w[jpg jpeg gif png]
+  # Only checked for files the user uploads. Remote avatars from Google and
+  # Facebook have no extension, and Cloudinary fetches those itself.
+  def extension_allowlist
+    %w[jpg jpeg gif png webp]
   end
 
   # Override the filename of the uploaded files:
