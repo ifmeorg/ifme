@@ -29,8 +29,8 @@ module CommentsHelper
 
   def hide_page?(subject)
     subject.user.paused? \
-    || (!current_user.mutual_allies?(subject.user) \
-    && !subject.viewer?(current_user)) \
+    || !subject.user.ally?(current_user) \
+    || !subject.viewer?(current_user) \
     || !subject.published?
   end
 

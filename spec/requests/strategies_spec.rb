@@ -73,6 +73,20 @@ describe 'Strategy', type: :request do
           expect(response.body).to be_empty
         end
       end
+
+      context "when viewing another user's published strategy" do
+        let(:story_factory) { :strategy }
+
+        def visit_other_story
+          get strategy_path(other_story)
+        end
+
+        def story_index_path
+          strategies_path
+        end
+
+        it_behaves_like :enforces_story_sharing_rules
+      end
     end
 
     context 'when the user is not logged in' do
