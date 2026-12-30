@@ -44,11 +44,33 @@ describe 'OmniAuth token exchange', type: :request do
     end
   end
 
-  def sign_in_with(provider, state: nil)
-    post "/users/auth/#{provider}"
+  def sign_in_with(provider, state: nil, params: {})
+    post "/users/auth/#{provider}", params: params
     query = Rack::Utils.parse_query(URI.parse(response.location).query)
     get "/users/auth/#{provider}/callback",
         params: { code: 'auth-code', state: state || query['state'] }
+  end
+
+  shared_examples 'a provider sign-in' do |provider|
+    it 'accepts an invitation through the sign-in round trip' do
+      invitee = User.invite!({ email: email }, create(:user1))
+      stub_token_endpoint(token_url, { access_token: 'access', expires_in: 3600 })
+
+      sign_in_with(provider, params: { invitation_token: invitee.raw_invitation_token })
+
+      expect(invitee.reload.invitation_accepted_at).to be_present
+    end
+
+    it 'can be started repeatedly from a page with a long URL' do
+      referer = "http://www.example.com/users/sign_in?q=#{'a' * 3000}"
+
+      statuses = Array.new(4) do
+        post "/users/auth/#{provider}", headers: { 'HTTP_REFERER' => referer }
+        response.status
+      end
+
+      expect(statuses).to all(eq(302))
+    end
   end
 
   def expect_credentials_in_body(provider)
@@ -81,8 +103,20 @@ describe 'OmniAuth token exchange', type: :request do
         json(scope: 'email profile')
       end
       stubs.get('https://www.googleapis.com/oauth2/v3/userinfo') do
-        json(sub: 'google-uid', name: 'Google User', email: email, email_verified: true)
+        json(sub: 'google-uid', name: 'Google User', email: email, email_verified: true,
+             picture: 'https://lh3.googleusercontent.com/a/avatar=s96-c')
       end
+    end
+
+    it_behaves_like 'a provider sign-in', 'google_oauth2'
+
+    it 'keeps the size on the avatar URL' do
+      stub_token_endpoint(token_url, { access_token: 'access', expires_in: 3600 })
+
+      sign_in_with('google_oauth2')
+
+      expect(request.env['omniauth.auth'].info.image)
+        .to eq('https://lh3.googleusercontent.com/a/avatar=s96-c')
     end
 
     it 'asks Google for offline access to the profile, email and calendar' do
@@ -148,6 +182,8 @@ describe 'OmniAuth token exchange', type: :request do
         json(id: 'facebook-uid', name: 'Facebook User', email: email)
       end
     end
+
+    it_behaves_like 'a provider sign-in', 'facebook'
 
     it 'exchanges the code and saves the token' do
       stub_token_endpoint(

@@ -316,6 +316,13 @@ Devise.setup do |config|
     access_type: 'offline',
     prompt: 'select_account',
     scope: 'userinfo.email,userinfo.profile,calendar',
+    # The strategy strips the size from Google's avatar URL. Put =s96-c back,
+    # so avatars saved before the upgrade don't all count as changed.
+    image_size: 96,
+    image_aspect_ratio: 'square',
+    # Unused by the app. Keeping it for each pending sign-in can overflow the
+    # session cookie when the referring URL is long.
+    origin_param: false,
     # oauth2 2.x defaults to sending the client ID and secret as a Basic auth
     # header. Keep sending them in the POST body, as oauth2 1.x did.
     client_options: { auth_scheme: :request_body }
@@ -334,6 +341,7 @@ Devise.setup do |config|
       auth_scheme: :request_body
     },
     token_params: { parse: :json },
+    origin_param: false,
     strategy_class: OmniAuth::Strategies::Facebook
   )
 end
