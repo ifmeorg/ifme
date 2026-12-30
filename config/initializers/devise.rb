@@ -315,7 +315,10 @@ Devise.setup do |config|
     ENV['GOOGLE_CLIENT_SECRET'],
     access_type: 'offline',
     prompt: 'select_account',
-    scope: 'userinfo.email,userinfo.profile,calendar'
+    scope: 'userinfo.email,userinfo.profile,calendar',
+    # oauth2 2.x defaults to sending the client ID and secret as a Basic auth
+    # header. Keep sending them in the POST body, as oauth2 1.x did.
+    client_options: { auth_scheme: :request_body }
   )
 
   require 'omniauth-facebook'
@@ -327,7 +330,8 @@ Devise.setup do |config|
     info_fields: 'email,first_name,last_name',
     client_options: {
       site: 'https://graph.facebook.com/v2.11',
-      authorize_url: "https://www.facebook.com/v2.11/dialog/oauth"
+      authorize_url: "https://www.facebook.com/v2.11/dialog/oauth",
+      auth_scheme: :request_body
     },
     token_params: { parse: :json },
     strategy_class: OmniAuth::Strategies::Facebook

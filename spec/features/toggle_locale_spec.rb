@@ -64,8 +64,9 @@ feature 'ToggleLocale', type: :feature, js: true do
 
         expect(find('.pageTitle')).to have_content es_signed_in_root_title
 
-        click_link('Momentos')
-        expect(find('.dashboardSection')).to have_content 'Momentos'
+        # The sidebar repeats this link on wide screens
+        within('.dashboardSection') { click_link('Momentos') }
+        expect(page).to have_css '.pageTitle', text: 'Momentos'
       end
     end
 
@@ -104,8 +105,9 @@ feature 'ToggleLocale', type: :feature, js: true do
         change_language('es')
         expect(find('.pageTitle')).to have_content es_signed_in_root_title
 
-        click_link('Estrategias')
-        expect(find('.dashboardSection')).to have_content 'Estrategias'
+        # The sidebar repeats this link on wide screens
+        within('.dashboardSection') { click_link('Estrategias') }
+        expect(page).to have_css '.pageTitle', text: 'Estrategias'
       end
     end
   end

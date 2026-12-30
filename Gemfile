@@ -4,7 +4,7 @@ source 'https://rubygems.org'
 ruby '~> 3.3.0' # Adjusted for general 3.3 compatibility
 
 gem 'logger'
-gem 'puma', '7.2.1'
+gem 'puma', '7.2.4'
 gem 'rack-rewrite'
 gem 'rails', '~> 7.0.8.4'
 
@@ -34,7 +34,7 @@ gem 'google-api-client', '~> 0.53.0'
 gem 'kaminari', '1.2.1'
 gem 'omniauth', '~> 2.2'
 gem 'omniauth-facebook'
-gem 'omniauth-google-oauth2', '~> 1.0.1'
+gem 'omniauth-google-oauth2', '~> 1.2.0'
 gem 'omniauth-rails_csrf_protection', '~> 1.0.2'
 gem 'premailer-rails'
 gem 'pusher', '1.3.3'
@@ -52,8 +52,8 @@ gem 'groupdate', '~> 6.5.1'
 gem 'react_on_rails', '12.0.1'
 gem 'webpacker'
 
-gem 'selenium-webdriver', '~> 4.22.0'
-gem 'rubyzip', '~> 1.3.0'
+gem 'selenium-webdriver', '~> 4.40.0'
+gem 'rubyzip', '~> 3.9'
 
 gem 'sidekiq', '6.5.10'
 gem 'sidekiq-middleware'
