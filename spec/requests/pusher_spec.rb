@@ -12,8 +12,8 @@ describe 'Pusher', type: :request do
     context 'when the user is logged in' do
       before { sign_in user }
 
-      it 'returns the pusher auth token in json' do
-        post pusher_auth_path, params: { channel_name: 'channel_one', socket_id: '123.456' }
+      it 'returns the pusher auth token in json for the user\'s own channel' do
+        post pusher_auth_path, params: { channel_name: "private-#{user.id}", socket_id: '123.456' }
         json = JSON.parse(response.body)
 
         expect(json['auth']).to_not be_nil
@@ -28,7 +28,7 @@ describe 'Pusher', type: :request do
       end
 
       it 'returns an error if socket_id is not passed' do
-        post pusher_auth_path, params: { channel_name: 'channel_one' }
+        post pusher_auth_path, params: { channel_name: "private-#{user.id}" }
         json = JSON.parse(response.body)
 
         expect(response).to have_http_status("400")
@@ -42,6 +42,22 @@ describe 'Pusher', type: :request do
         expect(response).to have_http_status("400")
         expect(json['channel_name']).to eq([I18n.t('errors.empty_params')])
         expect(json['socket_id']).to eq([I18n.t('errors.empty_params')])
+      end
+
+      context 'when the channel does not belong to the current user' do
+        let(:another_user) { create(:user) }
+
+        it 'does not authenticate for another user\'s channel' do
+          post pusher_auth_path, params: { channel_name: "private-#{another_user.id}", socket_id: '123.456' }
+
+          expect(response).to have_http_status(:forbidden)
+        end
+
+        it 'does not authenticate for an arbitrary channel name' do
+          post pusher_auth_path, params: { channel_name: 'channel_one', socket_id: '123.456' }
+
+          expect(response).to have_http_status(:forbidden)
+        end
       end
     end
 
