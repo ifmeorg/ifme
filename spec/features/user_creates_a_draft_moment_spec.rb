@@ -11,7 +11,7 @@ feature 'UserCreatesADraftMoment', type: :feature, js: true do
     it 'is not successful' do
       login_as user
       visit new_moment_path
-      find('#moment_publishing_switch').click
+      toggle_switch('moment_publishing_switch')
       find('#submit').click
       expect(page).to have_content('New Moment')
       expect(page).to have_css('.labelError')
@@ -85,8 +85,8 @@ feature 'UserCreatesADraftMoment', type: :feature, js: true do
         toggle_accordion
       end
 
-      find('#moment_comment_switch').click
-      find('#moment_publishing_switch').click
+      toggle_switch('moment_comment_switch')
+      toggle_switch('moment_publishing_switch')
       find('#submit').click
 
       # VIEWING AS OWNER
@@ -110,8 +110,7 @@ feature 'UserCreatesADraftMoment', type: :feature, js: true do
       visit back
       
       expect(find('.pageTitle')).not_to have_content 'My New Moment'
-      login_as user
-      visit back
+      visit_as(user, back)
 
       # EDITING
       find('.storyActionsEdit').click
@@ -145,7 +144,7 @@ feature 'UserCreatesADraftMoment', type: :feature, js: true do
       fill_in_textarea(moment_why_text, '#moment_why')
 
       # PUBLISH
-      find('#moment_publishing_switch').click
+      toggle_switch('moment_publishing_switch')
       find('#submit').click
 
       # VIEWING AFTER EDITING
@@ -160,8 +159,7 @@ feature 'UserCreatesADraftMoment', type: :feature, js: true do
       expect(page).to have_css('#comments')
 
       # TRYING TO VIEW AS ALLY
-      login_as ally
-      visit back
+      visit_as(ally, back)
       expect(find('.pageTitle')).to have_content 'My New Moment'
       expect(page).to have_content moment_why_text
     end

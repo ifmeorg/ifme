@@ -56,7 +56,7 @@ feature 'UserCreatesAPublishedStrategy', type: :feature, js: true do
         toggle_accordion
       end
 
-      find('#strategy_comment_switch').click
+      toggle_switch('strategy_comment_switch')
       find('#strategy_perform_strategy_reminder').click
       find('#submit').click
 

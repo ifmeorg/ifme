@@ -87,7 +87,7 @@ feature 'UserCreatesAPublishedMoment', type: :feature, js: true do
         toggle_accordion
       end
 
-      find('#moment_comment_switch').click
+      toggle_switch('moment_comment_switch')
       find('#submit').click
 
       # VIEWING

@@ -9,7 +9,7 @@ feature 'UserCreatesADraftStrategy', type: :feature, js: true do
     it 'is not successful' do
       login_as user
       visit new_strategy_path
-      find('#strategy_publishing_switch').click
+      toggle_switch('strategy_publishing_switch')
       find('#submit').click
       expect(page).to have_content('New Strategy')
       expect(page).to have_css('.labelError')
@@ -54,9 +54,9 @@ feature 'UserCreatesADraftStrategy', type: :feature, js: true do
         toggle_accordion
       end
 
-      find('#strategy_comment_switch').click
+      toggle_switch('strategy_comment_switch')
       find('#strategy_perform_strategy_reminder').click
-      find('#strategy_publishing_switch').click
+      toggle_switch('strategy_publishing_switch')
       find('#submit').click
 
       # VIEWING
@@ -93,7 +93,7 @@ feature 'UserCreatesADraftStrategy', type: :feature, js: true do
       fill_in_textarea(strategy_description_text, '#strategy_description')
 
       # PUBLISH
-      find('#strategy_publishing_switch').click
+      toggle_switch('strategy_publishing_switch')
       find('#submit').click
 
       # VIEWING AFTER EDITING
@@ -103,8 +103,7 @@ feature 'UserCreatesADraftStrategy', type: :feature, js: true do
       expect(page).to have_css('#comments')
 
       # TRYING TO VIEW AS ALLY
-      login_as ally
-      visit back
+      visit_as(ally, back)
       expect(find('.pageTitle')).to have_content 'My New Strategy'
       expect(page).to have_content strategy_description_text
     end
