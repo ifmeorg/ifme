@@ -34,4 +34,25 @@ describe('Notifications', () => {
       expect(screen.queryByText('Hello')).not.toBeInTheDocument();
     });
   });
+
+  it('keeps every listener on a shared Pusher connection', async () => {
+    const listeners = new Set();
+    const channel = {
+      bind: (event, callback) => listeners.add(callback),
+      unbind: (event, callback) => listeners.delete(callback),
+    };
+    const pusher = { subscribe: () => channel };
+    jest.spyOn(fetchWrapper, 'get').mockImplementation((url) => Promise.resolve(
+      url === '/notifications/signed_in'
+        ? { data: { signed_in: 1 } }
+        : { data: { fetch_notifications: [] } },
+    ));
+
+    const first = render(<Notifications element={button} pusher={pusher} />);
+    render(<Notifications element={button} pusher={pusher} />);
+    await waitFor(() => expect(listeners.size).toBe(2));
+
+    first.unmount();
+    expect(listeners.size).toBe(1);
+  });
 });

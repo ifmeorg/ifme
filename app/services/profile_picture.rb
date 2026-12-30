@@ -35,8 +35,7 @@ class ProfilePicture
     private
 
     def cloudinary_src(path)
-      host = URI.parse(path.to_s).host
-      host.present? && host.downcase.end_with?('.cloudinary.com')
+      URI.parse(path.to_s).host.to_s.downcase.end_with?('.cloudinary.com')
     rescue URI::InvalidURIError
       false
     end
