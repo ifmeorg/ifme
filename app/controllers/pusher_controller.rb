@@ -14,16 +14,24 @@ class PusherController < ApplicationController
   # If there is an error, the response will look like this
   # {"channel_name":["can't be blank"],"socket_id":["can't be blank"]}
   def auth
-    errors = {}
+    errors = param_errors
+    return render(json: errors, status: :bad_request) if errors.present?
+    return head(:forbidden) unless own_channel?
+
+    render json: Pusher[params[:channel_name]].authenticate(params[:socket_id])
+  end
+
+  private
+
+  def param_errors
     message = [I18n.t('errors.empty_params')]
+    errors = {}
     errors[:channel_name] = message if params[:channel_name].blank?
     errors[:socket_id] = message if params[:socket_id].blank?
+    errors
+  end
 
-    if errors.empty?
-      response = Pusher[params[:channel_name]].authenticate(params[:socket_id])
-      render json: response
-    else
-      render json: errors, status: :bad_request
-    end
+  def own_channel?
+    params[:channel_name] == "private-#{current_user.id}"
   end
 end
