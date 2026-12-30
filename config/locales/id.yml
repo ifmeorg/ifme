@@ -874,6 +874,8 @@ id:
         ca: Kanada
         ie: Irlandia
         nz: Selandia Baru
+        au: Australia
+        bg: Bulgaria
   profile:
     index:
       title: Profil

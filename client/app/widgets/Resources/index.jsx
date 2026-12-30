@@ -1,5 +1,5 @@
 // @flow
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import type { Node } from 'react';
 import { I18n } from 'libs/i18n';
 import { Resource } from 'components/Resource';
@@ -169,6 +169,15 @@ export const Resources = ({
     filteredResources.length <= RESOURCES_PER_PAGE,
   );
 
+  const searchRef = useRef<?HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (checkboxes.some((checkbox) => checkbox.checked)) {
+      searchRef.current?.scrollIntoView();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   useEffect(() => {
     setFilteredResources(filterList(checkboxes, resources));
     const checkedCheckboxes = checkboxes.filter((checkbox) => checkbox.checked);
@@ -253,18 +262,20 @@ export const Resources = ({
   return (
     <>
       {infoDescription}
-      <InputTag
-        // `InputTag` copies `checkboxes` into local state once at mount and
-        // never re-syncs it from props (see InputTag.jsx), so this key is
-        // required to force a remount when the available tags change here.
-        key={Utils.randomString()}
-        id="resourceTags"
-        name="resourceTags"
-        aria-label={I18n.t('search.search_by_tags')}
-        placeholder={I18n.t('search.search_by_tags')}
-        checkboxes={checkboxes}
-        onCheckboxChange={(box) => checkboxChange(box)}
-      />
+      <div ref={searchRef} className={css.search}>
+        <InputTag
+          // `InputTag` copies `checkboxes` into local state once at mount and
+          // never re-syncs it from props (see InputTag.jsx), so this key is
+          // required to force a remount when the available tags change here.
+          key={Utils.randomString()}
+          id="resourceTags"
+          name="resourceTags"
+          aria-label={I18n.t('search.search_by_tags')}
+          placeholder={I18n.t('search.search_by_tags')}
+          checkboxes={checkboxes}
+          onCheckboxChange={(box) => checkboxChange(box)}
+        />
+      </div>
       {displayTags()}
     </>
   );

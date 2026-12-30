@@ -898,6 +898,8 @@ nl:
         ca: Canada
         ie: Ierland
         nz: Nieuw-Zeeland
+        au: Australië
+        bg: Bulgarije
   profile:
     index:
       title: Profiel

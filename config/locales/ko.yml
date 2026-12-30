@@ -761,6 +761,8 @@ ko:
         ca: 캐나다
         ie: 아일랜드
         nz: 뉴질랜드
+        au: 호주
+        bg: 불가리아
   profile:
     index:
       title: 프로필

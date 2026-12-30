@@ -875,6 +875,8 @@ vi:
         ca: Canada
         ie: Ailen
         nz: New Zealand
+        au: Úc
+        bg: Bulgaria
   profile:
     index:
       title: Hồ sơ

@@ -949,6 +949,8 @@ de:
         ca: Kanada
         ie: Irland
         nz: Neuseeland
+        au: Australien
+        bg: Bulgarien
   profile:
     index:
       title: Profil

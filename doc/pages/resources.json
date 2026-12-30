@@ -18,13 +18,6 @@
     "languages": ["en", "es", "de", "fr", "it", "hi", "nb", "nl", "pt-BR", "sv", "vi"]
   },
   {
-    "name": "Koko",
-    "link": "https://itskoko.com",
-    "tags": ["chatbot", "anonymous", "communities"],
-    "languages": ["en"]
-  },
-
-  {
     "name": "LifeSIGNS: Self Injury Guidance & Network Support",
     "link": "http://www.lifesigns.org.uk/",
     "tags": ["self_injury", "blog", "books", "communities"],
@@ -102,12 +95,6 @@
     "languages": ["en"]
   },
   {
-    "name": "Redefine Enough",
-    "link": "https://www.redefineenough.com",
-    "tags": ["podcast", "blog", "black_women", "women_of_colour", "support_groups", "communities"],
-    "languages": ["en"]
-  },
-  {
     "name": "The Better Because Collective",
     "link": "http://www.betterbecausecollective.org/",
     "tags": ["stories", "blog", "education", "communities"],
@@ -145,7 +132,7 @@
   },
   {
     "name": "Open Sourcing Mental Illness (OSMI)",
-    "link": "https://osmihelp.org",
+    "link": "https://osmhhelp.org/",
     "tags": ["open_source", "tech_industry", "workplace", "podcast", "books", "free", "education"],
     "languages": ["en"]
   },
@@ -485,12 +472,6 @@
     "locations": ["us"]
   },
   {
-    "name": "Online SOS",
-    "link": "https://www.onlinesosnetwork.org",
-    "tags": ["cyberbullying", "harassment", "free", "education"],
-    "languages": ["en"]
-  },
-  {
     "name": "Talkspace",
     "link": "https://www.talkspace.com",
     "tags": ["therapy", "therapists", "counseling", "paid", "texting", "video_chat", "voice_chat", "android", "ios"],
@@ -534,12 +515,6 @@
     "name": "NOCD",
     "link": "https://www.treatmyocd.com/",
     "tags": ["free", "ocd", "ios", "android", "therapists", "therapy", "counseling", "communities", "support_groups"],
-    "languages": ["en"]
-  },
-  {
-    "name": "Be Safe",
-    "link": "https://play.google.com/store/apps/details?id=com.mindyourmind.besafe",
-    "tags": ["free", "crisis_prevention", "safety_planning", "android"],
     "languages": ["en"]
   },
   {
@@ -623,7 +598,7 @@
   },
   {
     "name": "Daylio",
-    "link": "https://daylio.webflow.io/",
+    "link": "https://daylio.net/",
     "tags": ["mood_tracking", "android", "ios"],
     "languages": ["en"]
   },
@@ -646,12 +621,6 @@
     "tags": ["sexual_assault_survivors", "harassment", "cyberbullying", "reporting"],
     "languages": ["en"],
     "locations": ["us"]
-  },
-  {
-    "name": "TRU LUV",
-    "link": "https://truluv.ai/",
-    "tags": ["meditation", "game", "self_care", "android", "ios", "free"],
-    "languages": ["en"]
   },
   {
     "name": "Open Path Psychotherapy Collective",
@@ -692,27 +661,9 @@
     "locations": ["us"]
   },
   {
-    "name": "Woebot",
-    "link": "https://woebot.io",
-    "tags": ["chatbot", "self_care", "mood_tracking", "android", "ios", "free"],
-    "languages": ["en"]
-  },
-  {
     "name": "Stoic",
     "link": "https://www.stoicroutine.com/",
     "tags": ["ios", "free", "mood_tracking", "journaling", "meditation"],
-    "languages": ["en"]
-  },
-  {
-    "name": "Happy Not Perfect",
-    "link": "https://happynotperfect.com/",
-    "tags": ["ios", "android", "free", "paid", "mood_tracking", "meditation", "mindfulness"],
-    "languages": ["en"]
-  },
-  {
-    "name": "T2 Mood Tracker",
-    "link": "https://psyberguide.org/apps/t2-mood-tracker/",
-    "tags": ["ios", "android", "free", "mood_tracking", "anxiety", "depression", "ptsd", "stress"],
     "languages": ["en"]
   },
   {
@@ -767,18 +718,6 @@
     "name": "Addiction Group",
     "link": "https://www.addictiongroup.org/",
     "tags": ["addiction", "education", "blog"],
-    "languages": ["en"]
-  },
-  {
-    "name": "noOK",
-    "link": "https://www.notokapp.com/",
-    "tags": ["android", "ios", "free", "suicide_prevention", "crisis_prevention"],
-    "languages": ["en"]
-  },
-  {
-    "name": "MindShift CBT",
-    "link": "https://www.anxietycanada.com/resources/mindshift-cbt/",
-    "tags": ["android", "ios", "free", "cbt", "anxiety"],
     "languages": ["en"]
   },
   {
@@ -889,22 +828,9 @@
     "languages": ["en", "es"]
   },
   {
-    "name": "Online Therapy",
-    "link": "https://www.onlinetherapy.com/",
-    "tags": ["directory", "education", "therapy", "therapists", "counseling", "blog"],
-    "languages": ["en"]
-  },
-  {
-    "name": "Recovery Program Solutions of Virginia",
-    "link": "https://www.rpsva.org/",
-    "tags": ["addiction", "communities", "support_groups", "blog", "recovery", "homeless", "free", "videos"],
-    "languages": ["en"],
-    "locations": ["us"]
-  },
-  {
     "name": "Kiva Centers",
     "link": "https://kivacenters.org/",
-    "tags": ["trauma", "training", "support_groups", "addiction", "recovery", "education", "recovery", "services", "videos"],
+    "tags": ["trauma", "training", "support_groups", "addiction", "recovery", "education", "services", "videos"],
     "languages": ["en", "zh-CN", "nl", "fr", "de", "it", "pt-BR", "es", "ar", "ru"],
     "locations": ["us"]
   },
@@ -949,12 +875,6 @@
     "languages": ["en"]
   },
   {
-    "name": "Shine",
-    "link": "https://www.theshineapp.com/",
-    "tags": ["ios", "android", "paid", "people_of_colour", "black_people", "latinx", "hispanic", "asian", "south_asian", "pacific_islander", "southeast_asian", "east_asian", "indigenous", "meditation", "self_care", "education", "communities", "coaching", "podcast"],
-    "languages": ["en"]
-  },
-  {
     "name": "PTSD Coach",
     "link": "https://mobile.va.gov/app/ptsd-coach",
     "tags": ["ios", "android", "free", "veterans", "ptsd"],
@@ -965,12 +885,6 @@
     "name": "MoodMission",
     "link": "https://moodmission.com/",
     "tags": ["ios", "android", "paid", "stress", "anxiety", "mood_tracking", "depression", "self_care", "blog"],
-    "languages": ["en"]
-  },
-  {
-    "name": "Sanvello",
-    "link": "https://www.sanvello.com/",
-    "tags": ["ios", "android", "free", "paid", "self_care", "blog", "coaching", "therapy", "support_groups", "cbt", "mindfulness", "meditation"],
     "languages": ["en"]
   },
   {
@@ -1043,23 +957,11 @@
     "locations": ["us"]
   },
   {
-    "name": "Fort Refuge",
-    "link": "http://www.fortrefuge.com/",
-    "tags": ["domestic_violence", "forum", "education", "communities", "support_groups", "blog", "free"],
-    "languages": ["en", "hi"]
-  },
-  {
     "name": "Check it Out",
     "link": "https://check.areyouok.org.nz/",
-    "tags": ["domestic_violence", "quiz", "education", "free", "twenty_four_seven", "free", "anonymous", "hotlines"],
+    "tags": ["domestic_violence", "quiz", "education", "free", "twenty_four_seven", "anonymous", "hotlines"],
     "languages": ["en"],
     "locations": ["nz"]
-  },
-  {
-    "name": "Self-Care Fundamentals",
-    "link": "https://selfcarefundamentals.com/",
-    "tags": ["blog", "self_care", "education", "relationships", "stress", "anxiety", "depression"],
-    "languages": ["en"]
   },
   {
     "name": "FreeFrom",
@@ -1160,12 +1062,6 @@
     "languages": ["en"]
   },
   {
-    "name": "Youper",
-    "link": "https://www.youper.ai/",
-    "tags": ["android", "ios", "free", "cbt", "depression", "anxiety", "mood_tracking", "chatbot", "ai"],
-    "languages": ["en"]
-  },
-  {
     "name": "BetterMind",
     "link": "https://www.bettermind.com/",
      "tags": ["blog", "education", "anxiety", "depression", "bipolar", "ptsd", "adhd", "eating_disorders"],
@@ -1211,5 +1107,102 @@
     "link": "https://getmental.app/",
     "tags": ["ios", "free", "paid", "mood_tracking", "journaling"],
     "languages": ["en"]
+  },
+  {
+    "name": "Огледалото на ума (Mirror of the Mind)",
+    "link": "https://psihologzahariev.com/ogledaloto-na-uma/",
+    "tags": ["free", "anonymous", "education", "anxiety"],
+    "languages": ["bg"]
+  },
+  {
+    "name": "Национална телефонна линия за деца 116 111 (National Telephone Line for Children)",
+    "link": "https://116111.bg/",
+    "tags": ["twenty_four_seven", "free", "hotlines", "anonymous", "youth", "teen"],
+    "languages": ["bg"],
+    "locations": ["bg"]
+  },
+  {
+    "name": "Bulgarian Red Cross Psychosocial Support Line",
+    "link": "https://findahelpline.com/organizations/brc-hotline-for-psychosocial-support",
+    "tags": ["free", "hotlines", "anxiety", "depression", "stress", "grief"],
+    "languages": ["bg", "ru"],
+    "locations": ["bg"]
+  },
+  {
+    "name": "Animus Association National Hotline for Survivors of Violence",
+    "link": "https://animusassociation.org/goreshta-linia/",
+    "tags": ["twenty_four_seven", "free", "hotlines", "domestic_violence"],
+    "languages": ["bg"],
+    "locations": ["bg"]
+  },
+  {
+    "name": "Find A Helpline",
+    "link": "https://findahelpline.com/",
+    "tags": ["directory", "free", "hotlines", "crisis_prevention", "suicide_prevention"],
+    "languages": ["various_languages"],
+    "locations": ["intl"]
+  },
+  {
+    "name": "Befrienders Worldwide",
+    "link": "https://befrienders.org/",
+    "tags": ["directory", "free", "hotlines", "suicide_prevention"],
+    "languages": ["various_languages"],
+    "locations": ["intl"]
+  },
+  {
+    "name": "Child Helpline International",
+    "link": "https://childhelplineinternational.org/",
+    "tags": ["directory", "hotlines", "youth", "teen"],
+    "languages": ["various_languages"],
+    "locations": ["intl"]
+  },
+  {
+    "name": "Samaritans",
+    "link": "https://www.samaritans.org/",
+    "tags": ["twenty_four_seven", "free", "hotlines", "suicide_prevention", "crisis_prevention"],
+    "languages": ["en"],
+    "locations": ["uk", "ie"]
+  },
+  {
+    "name": "Shout",
+    "link": "https://giveusashout.org/",
+    "tags": ["twenty_four_seven", "free", "texting", "hotlines", "crisis_prevention"],
+    "languages": ["en"],
+    "locations": ["uk"]
+  },
+  {
+    "name": "Kids Help Phone",
+    "link": "https://kidshelpphone.ca/",
+    "tags": ["twenty_four_seven", "free", "hotlines", "texting", "youth", "teen"],
+    "languages": ["en", "fr"],
+    "locations": ["ca"]
+  },
+  {
+    "name": "Lifeline Australia",
+    "link": "https://www.lifeline.org.au/",
+    "tags": ["twenty_four_seven", "free", "hotlines", "texting", "crisis_prevention", "suicide_prevention"],
+    "languages": ["en"],
+    "locations": ["au"]
+  },
+  {
+    "name": "Beyond Blue",
+    "link": "https://www.beyondblue.org.au/",
+    "tags": ["twenty_four_seven", "free", "hotlines", "counseling", "forum", "anxiety", "depression", "suicide_prevention"],
+    "languages": ["en"],
+    "locations": ["au"]
+  },
+  {
+    "name": "Depression and Bipolar Support Alliance (DBSA)",
+    "link": "https://www.dbsalliance.org/",
+    "tags": ["free", "support_groups", "communities", "depression", "bipolar", "education"],
+    "languages": ["en"],
+    "locations": ["us"]
+  },
+  {
+    "name": "SMART Recovery",
+    "link": "https://smartrecovery.org/",
+    "tags": ["free", "support_groups", "communities", "addiction", "recovery"],
+    "languages": ["en"],
+    "locations": ["us"]
   }
 ]

@@ -838,6 +838,8 @@ tr:
         ca: Kanada
         ie: İrlanda
         nz: Yeni Zelanda
+        au: Avustralya
+        bg: Bulgaristan
   profile:
     index:
       title: Profil

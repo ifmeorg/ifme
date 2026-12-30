@@ -191,6 +191,33 @@ describe('Resources', () => {
     expect(screen.getByText(new RegExp(`${3} of ${3}`))).toBeInTheDocument();
   });
 
+  describe('scrolling to the tag search', () => {
+    let scrollMock;
+
+    beforeEach(() => {
+      scrollMock = jest.spyOn(window.Element.prototype, 'scrollIntoView');
+      scrollMock.mockClear();
+    });
+
+    afterEach(() => {
+      scrollMock.mockRestore();
+    });
+
+    it('scrolls once when arriving with a filter', async () => {
+      render(<Resources keywords={['ios']} resources={resourcesData} />);
+      expect(scrollMock).toHaveBeenCalledTimes(1);
+
+      await userEvent.click(screen.getByRole('button', { name: 'counseling' }));
+      expect(scrollMock).toHaveBeenCalledTimes(1);
+    });
+
+    it('does not scroll without a filter', async () => {
+      render(getComponent());
+      await userEvent.click(screen.getByRole('button', { name: 'counseling' }));
+      expect(scrollMock).not.toHaveBeenCalled();
+    });
+  });
+
   describe('when the component updates', () => {
     const history = { replace: () => null };
     let historyMock;

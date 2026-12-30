@@ -856,6 +856,8 @@ nb:
         ca: Canada
         ie: Irland
         nz: New Zealand
+        au: Australia
+        bg: Bulgaria
   profile:
     index:
       title: Profil

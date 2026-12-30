@@ -844,6 +844,8 @@ az:
         ca: Kanada
         ie: İrlandiya
         nz: Yeni Zelandiya
+        au: Avstraliya
+        bg: Bolqarıstan
   profile:
     index:
       title: Profil
