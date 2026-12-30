@@ -37,6 +37,12 @@ describe 'Comments', type: :request do
         end
       end
 
+      shared_examples_for 'a comment is forbidden' do
+        it { is_expected.to eq 403 }
+
+        it { expect { subject }.to change { Comment.count }.by(0) }
+      end
+
       context 'when creating a moment comment' do
         let(:comment_params) do
           attributes_for(
@@ -56,6 +62,26 @@ describe 'Comments', type: :request do
           let(:relational_args) { {} }
 
           it_behaves_like 'a comment is not created'
+        end
+
+        context 'when the moment belongs to another user' do
+          let(:other_user) { create(:user) }
+
+          context 'and the user is not an ally or viewer' do
+            let(:relational_args) { { commentable_id: create(:moment, user: other_user).id } }
+
+            it_behaves_like 'a comment is forbidden'
+          end
+
+          context 'and the user is an explicit viewer of a published moment' do
+            let(:relational_args) do
+              { commentable_id: create(
+                :moment, :with_published_at, user: other_user, viewers: [user.id]
+              ).id }
+            end
+
+            it_behaves_like 'a comment is succesfully created'
+          end
         end
       end
 
@@ -79,9 +105,20 @@ describe 'Comments', type: :request do
 
           it_behaves_like 'a comment is not created'
         end
+
+        context 'when the strategy belongs to another user' do
+          let(:other_user) { create(:user) }
+
+          context 'and the user is not an ally or viewer' do
+            let(:relational_args) { { commentable_id: create(:strategy, user: other_user).id } }
+
+            it_behaves_like 'a comment is forbidden'
+          end
+        end
       end
 
       context 'when creating a meeting comment' do
+        let(:meeting) { create(:meeting) }
         let(:comment_params) do
           attributes_for(
             :comment,
@@ -90,9 +127,10 @@ describe 'Comments', type: :request do
             comment_by: user.id
           ).merge(relational_args)
         end
+        let(:relational_args) { { commentable_id: meeting.id } }
 
         context 'when provided valid arguments' do
-          let(:relational_args) { { commentable_id: create(:meeting).id } }
+          before { create(:meeting_member, meeting:, user:) }
 
           it_behaves_like 'a comment is succesfully created'
         end
@@ -101,6 +139,10 @@ describe 'Comments', type: :request do
           let(:relational_args) { {} }
 
           it_behaves_like 'a comment is not created'
+        end
+
+        context 'when the user is not a member of the meeting' do
+          it_behaves_like 'a comment is forbidden'
         end
       end
     end
