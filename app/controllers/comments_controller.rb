@@ -1,6 +1,9 @@
 # frozen_string_literal: true
 class CommentsController < ApplicationController
   def create
+    return head(:forbidden) if params[:comment][:commentable_id].present? &&
+                               !can_comment?(params[:comment])
+
     response = {
       comment: generate_comments(
         Comment.where(id: handle_create(params[:comment]))
@@ -22,6 +25,12 @@ class CommentsController < ApplicationController
   end
 
   private
+
+  def can_comment?(comment_params)
+    CommentableAuthorizationService.commentable?(
+      comment_params[:commentable_type], comment_params[:commentable_id], current_user
+    )
+  end
 
   def remove_meeting_notification!(comment_id)
     CommentNotificationsService.remove(
