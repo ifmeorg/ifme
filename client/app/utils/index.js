@@ -28,9 +28,19 @@ const getPusher = (): Object | null => {
 
   if (!metaPusherKey || !metaPusherCluster) return null;
 
-  return new Pusher(metaPusherKey.getAttribute('content'), {
+  const options: Object = {
     cluster: metaPusherCluster.getAttribute('content'),
-  });
+  };
+
+  // Rails rejects the channel auth request without the CSRF token
+  const tokenDom = document.querySelector('meta[name=csrf-token]');
+  if (tokenDom) {
+    options.auth = {
+      headers: { 'X-CSRF-Token': tokenDom.getAttribute('content') },
+    };
+  }
+
+  return new Pusher(metaPusherKey.getAttribute('content'), options);
 };
 
 const renderContent = (content: string | any, attributes: Object = {}): any => {

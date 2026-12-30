@@ -100,6 +100,16 @@ describe('Utils', () => {
       const pusher = Utils.getPusher();
       expect(pusher.key).toBe('abc123');
       expect(pusher.cluster).toBe('mt1');
+      expect(pusher.auth).toBeUndefined();
+
+      const metaToken = document.createElement('meta');
+      metaToken.setAttribute('name', 'csrf-token');
+      metaToken.setAttribute('content', 'token123');
+      document.head.appendChild(metaToken);
+
+      expect(Utils.getPusher().auth).toEqual({
+        headers: { 'X-CSRF-Token': 'token123' },
+      });
     });
   });
 

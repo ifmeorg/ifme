@@ -35,7 +35,10 @@ class ProfilePicture
     private
 
     def cloudinary_src(path)
-      path&.include?('.cloudinary.com')
+      host = URI.parse(path.to_s).host
+      host.present? && host.downcase.end_with?('.cloudinary.com')
+    rescue URI::InvalidURIError
+      false
     end
 
     def get_cloudinary_image_id(path)

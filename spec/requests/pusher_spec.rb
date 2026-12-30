@@ -61,6 +61,38 @@ describe 'Pusher', type: :request do
       end
     end
 
+    context 'with forgery protection enabled' do
+      # It is off in the test environment, so switch it on for these examples
+      around do |example|
+        original = ActionController::Base.allow_forgery_protection
+        ActionController::Base.allow_forgery_protection = true
+        example.run
+      ensure
+        ActionController::Base.allow_forgery_protection = original
+      end
+
+      before { sign_in user }
+
+      let(:auth_params) { { channel_name: "private-#{user.id}", socket_id: '123.456' } }
+
+      it 'rejects a request without a CSRF token' do
+                post pusher_auth_path, params: auth_params
+
+        expect(response).to have_http_status(422)
+        expect(response.body).to include('InvalidAuthenticityToken')
+      end
+
+      it 'accepts a request with the CSRF token from the page' do
+        get root_path
+        token = Nokogiri::HTML(response.body).at('meta[name="csrf-token"]')['content']
+
+        post pusher_auth_path, params: auth_params, headers: { 'X-CSRF-Token' => token }
+
+        expect(response).to have_http_status(:ok)
+        expect(JSON.parse(response.body)['auth']).to_not be_nil
+      end
+    end
+
     context 'when the user is not logged in' do
 
       it 'returns a login redirect' do
