@@ -9,7 +9,7 @@ feature 'UserCreatesADraftStrategy', type: :feature, js: true do
     it 'is not successful' do
       login_as user
       visit new_strategy_path
-      find('#strategy_publishing_switch').click
+      toggle_switch('strategy_publishing_switch')
       find('#submit').click
       expect(page).to have_content('New Strategy')
       expect(page).to have_css('.labelError')
@@ -36,7 +36,7 @@ feature 'UserCreatesADraftStrategy', type: :feature, js: true do
       fill_in_textarea('A strategy description', '#strategy_description')
 
       within('#strategy_category_accordion') do
-        find('.accordion').click
+        toggle_accordion
         find('.tagAutocomplete').set('Test Category')
         page.find('.tagAutocomplete').native.send_keys(:return)
         find('.tagAutocomplete').set('Some New Category')
@@ -48,15 +48,15 @@ feature 'UserCreatesADraftStrategy', type: :feature, js: true do
       end
 
       within('#strategy_viewers_accordion') do
-        find('.accordion').click
+        toggle_accordion
         find('.tagAutocomplete').set('Ally 1')
         page.find('.tagAutocomplete').native.send_keys(:return)
-        find('.accordion').click
+        toggle_accordion
       end
 
-      find('#strategy_comment_switch').click
+      toggle_switch('strategy_comment_switch')
       find('#strategy_perform_strategy_reminder').click
-      find('#strategy_publishing_switch').click
+      toggle_switch('strategy_publishing_switch')
       find('#submit').click
 
       # VIEWING
@@ -80,20 +80,20 @@ feature 'UserCreatesADraftStrategy', type: :feature, js: true do
       within('#strategy_category_accordion') do
         expect(page).to have_content 'Test Category'
         expect(page).to have_content 'Some New Category'
-        find('.accordion').click
+        toggle_accordion
       end
 
       within('#strategy_viewers_accordion') do
-        find('.accordion').click
+        toggle_accordion
         expect(page).to have_content 'Ally 1'
-        find('.accordion').click
+        toggle_accordion
       end
 
       strategy_description_text = 'I am changing my strategy description'
       fill_in_textarea(strategy_description_text, '#strategy_description')
 
       # PUBLISH
-      find('#strategy_publishing_switch').click
+      toggle_switch('strategy_publishing_switch')
       find('#submit').click
 
       # VIEWING AFTER EDITING
@@ -103,8 +103,7 @@ feature 'UserCreatesADraftStrategy', type: :feature, js: true do
       expect(page).to have_css('#comments')
 
       # TRYING TO VIEW AS ALLY
-      login_as ally
-      visit back
+      visit_as(ally, back)
       expect(find('.pageTitle')).to have_content 'My New Strategy'
       expect(page).to have_content strategy_description_text
     end

@@ -11,7 +11,7 @@ feature 'UserCreatesADraftMoment', type: :feature, js: true do
     it 'is not successful' do
       login_as user
       visit new_moment_path
-      find('#moment_publishing_switch').click
+      toggle_switch('moment_publishing_switch')
       find('#submit').click
       expect(page).to have_content('New Moment')
       expect(page).to have_css('.labelError')
@@ -34,7 +34,7 @@ feature 'UserCreatesADraftMoment', type: :feature, js: true do
       fill_in_textarea('A moment why', '#moment_why')
 
       within('#moment_category_accordion') do
-        find('.accordion').click
+        toggle_accordion
         find('.tagAutocomplete').set('Test Category')
         page.find('.tagAutocomplete').native.send_keys(:return)
         find('.tagAutocomplete').set('Some New Category')
@@ -46,11 +46,11 @@ feature 'UserCreatesADraftMoment', type: :feature, js: true do
       end
 
       within('#moment_category_accordion') do
-        find('.accordion').click
+        toggle_accordion
       end
 
       within('#moment_mood_accordion') do
-        find('.accordion').click
+        toggle_accordion
         find('.tagAutocomplete').set('Test Mood')
         page.find('.tagAutocomplete').native.send_keys(:return)
         find('.tagAutocomplete').set('Some New Mood')
@@ -62,11 +62,11 @@ feature 'UserCreatesADraftMoment', type: :feature, js: true do
       end
 
       within('#moment_mood_accordion') do
-        find('.accordion').click
+        toggle_accordion
       end
 
       within('#moment_strategy_accordion') do
-        find('.accordion').click
+        toggle_accordion
         find('.tagAutocomplete').set('Test Strategy')
         page.find('.tagAutocomplete').native.send_keys(:return)
         find('.tagAutocomplete').set('Some New Strategy')
@@ -79,14 +79,14 @@ feature 'UserCreatesADraftMoment', type: :feature, js: true do
       end
 
       within('#moment_viewers_accordion') do
-        find('.accordion').click
+        toggle_accordion
         find('.tagAutocomplete').set('Ally 1')
         page.find('.tagAutocomplete').native.send_keys(:return)
-        find('.accordion').click
+        toggle_accordion
       end
 
-      find('#moment_comment_switch').click
-      find('#moment_publishing_switch').click
+      toggle_switch('moment_comment_switch')
+      toggle_switch('moment_publishing_switch')
       find('#submit').click
 
       # VIEWING AS OWNER
@@ -110,8 +110,7 @@ feature 'UserCreatesADraftMoment', type: :feature, js: true do
       visit back
       
       expect(find('.pageTitle')).not_to have_content 'My New Moment'
-      login_as user
-      visit back
+      visit_as(user, back)
 
       # EDITING
       find('.storyActionsEdit').click
@@ -120,32 +119,32 @@ feature 'UserCreatesADraftMoment', type: :feature, js: true do
       within('#moment_category_accordion') do
         expect(page).to have_content 'Test Category'
         expect(page).to have_content 'Some New Category'
-        find('.accordion').click
+        toggle_accordion
       end
 
       within('#moment_mood_accordion') do
         expect(page).to have_content 'Test Mood'
         expect(page).to have_content 'Some New Mood'
-        find('.accordion').click
+        toggle_accordion
       end
 
       within('#moment_strategy_accordion') do
         expect(page).to have_content 'Test Strategy'
         expect(page).to have_content 'Some New Strategy'
-        find('.accordion').click
+        toggle_accordion
       end
 
       within('#moment_viewers_accordion') do
-        find('.accordion').click
+        toggle_accordion
         expect(page).to have_content 'Ally 1'
-        find('.accordion').click
+        toggle_accordion
       end
 
       moment_why_text = 'I am changing my moment why. I am struggling a lot and sometimes think about dying.'
       fill_in_textarea(moment_why_text, '#moment_why')
 
       # PUBLISH
-      find('#moment_publishing_switch').click
+      toggle_switch('moment_publishing_switch')
       find('#submit').click
 
       # VIEWING AFTER EDITING
@@ -160,8 +159,7 @@ feature 'UserCreatesADraftMoment', type: :feature, js: true do
       expect(page).to have_css('#comments')
 
       # TRYING TO VIEW AS ALLY
-      login_as ally
-      visit back
+      visit_as(ally, back)
       expect(find('.pageTitle')).to have_content 'My New Moment'
       expect(page).to have_content moment_why_text
     end

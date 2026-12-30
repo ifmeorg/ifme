@@ -34,7 +34,7 @@ feature 'UserCreatesAPublishedStrategy', type: :feature, js: true do
       fill_in_textarea('A strategy description', '#strategy_description')
 
       within('#strategy_category_accordion') do
-        find('.accordion').click
+        toggle_accordion
         find('.tagAutocomplete').set('Test Category')
         page.find('.tagAutocomplete').native.send_keys(:return)
         find('.tagAutocomplete').set('Some New Category')
@@ -46,17 +46,17 @@ feature 'UserCreatesAPublishedStrategy', type: :feature, js: true do
       end
 
       within('#strategy_viewers_accordion') do
-        find('.accordion').click
+        toggle_accordion
         find('.tagAutocomplete').set('Ally 0')
         page.find('.tagAutocomplete').native.send_keys(:return)
         find('.tagAutocomplete').set('Ally 1')
         page.find('.tagAutocomplete').native.send_keys(:return)
         find('.tagAutocomplete').set('Ally 2')
         page.find('.tagAutocomplete').native.send_keys(:return)
-        find('.accordion').click
+        toggle_accordion
       end
 
-      find('#strategy_comment_switch').click
+      toggle_switch('strategy_comment_switch')
       find('#strategy_perform_strategy_reminder').click
       find('#submit').click
 
@@ -80,15 +80,15 @@ feature 'UserCreatesAPublishedStrategy', type: :feature, js: true do
       within('#strategy_category_accordion') do
         expect(page).to have_content 'Test Category'
         expect(page).to have_content 'Some New Category'
-        find('.accordion').click
+        toggle_accordion
       end
 
       within('#strategy_viewers_accordion') do
-        find('.accordion').click
+        toggle_accordion
         expect(page).to have_content 'Ally 0'
         expect(page).to have_content 'Ally 1'
         expect(page).to have_content 'Ally 2'
-        find('.accordion').click
+        toggle_accordion
       end
 
       strategy_description_text = 'I am changing my strategy description'
