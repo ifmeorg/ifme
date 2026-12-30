@@ -156,7 +156,7 @@ describe('QuickCreate', () => {
       await userEvent.click(screen.getByRole('button', { name: 'Submit' }));
       // when the dialog has been removed there was a successful submission
       await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
-      expect(fetchWrapperPostSpy).toBeCalledWith(
+      expect(fetchWrapperPostSpy).toHaveBeenCalledWith(
         'https://if-me.org/quick-create',
         {
           category: { name: 'new checkbox' },

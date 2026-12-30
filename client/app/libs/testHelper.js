@@ -30,21 +30,6 @@ Object.defineProperty(window, 'matchMedia', {
   }),
 });
 
-Object.defineProperty(window, 'location', {
-  writable: true,
-  value: () => {},
-});
-
-Object.defineProperty(window.location, 'reload', {
-  writable: true,
-  value: () => {},
-});
-
-Object.defineProperty(window.location, 'origin', {
-  writable: true,
-  value: 'https://if-me.org',
-});
-
 global.originalLogError = global.console.error;
 
 global.console.error = (...args) => {
