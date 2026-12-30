@@ -256,6 +256,24 @@ describe 'Strategy', type: :request do
     context 'when the user is logged in' do
       before { sign_in user }
 
+      context 'when the strategy does not belong to the current user' do
+        let(:another_user) { create(:user) }
+        let!(:other_strategy) { create(:strategy, user: another_user, description: 'original description') }
+        let(:redirect_path) { strategy_path(other_strategy) }
+
+        def perform_request(headers: {})
+          params = { strategy_id: other_strategy.id, strategy: valid_strategy_params }
+          put strategy_path(other_strategy), params: params, headers: headers
+        end
+
+        it 'does not update the record' do
+          perform_request
+          expect(other_strategy.reload.description).to eq('original description')
+        end
+
+        it_behaves_like :blocks_non_owner_write
+      end
+
       context 'when the params are valid' do
         it 'updates the strategy record' do
           put strategy_path(strategy), params: { strategy_id: strategy.id, strategy: valid_strategy_params }
@@ -293,6 +311,22 @@ describe 'Strategy', type: :request do
 
       context 'when the user is logged in' do
         before { sign_in user }
+
+        context 'when the strategy does not belong to the current user' do
+          let(:another_user) { create(:user) }
+          let!(:other_strategy) { create(:strategy, user: another_user) }
+          let(:redirect_path) { strategy_path(other_strategy) }
+
+          def perform_request(headers: {})
+            delete strategy_path(other_strategy), params: { id: other_strategy.id }, headers: headers
+          end
+
+          it 'does not destroy the strategy' do
+            expect { perform_request }.not_to change(Strategy, :count)
+          end
+
+          it_behaves_like :blocks_non_owner_write
+        end
 
         it 'destroys the strategy' do
           expect { delete strategy_path(strategy), params: { id: strategy.id } }.to(

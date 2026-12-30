@@ -11,6 +11,7 @@ class MomentsController < ApplicationController
   find_resource_by_slug :moment, redirect_to: :moments_path
   before_action :set_moment, only: %i[show edit update destroy picture acknowledge_crisis_prevention]
   before_action :load_viewers, only: %i[new edit create update picture]
+  redirect_unless_owner_for :moment
 
   # GET /moments
   # GET /moments.json
@@ -42,7 +43,6 @@ class MomentsController < ApplicationController
 
   # GET /moments/1/edit
   def edit
-    redirect_unless_owner!(@moment, moment_path(@moment))
     set_association_variables!
   end
 

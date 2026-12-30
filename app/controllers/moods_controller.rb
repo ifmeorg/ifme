@@ -7,6 +7,7 @@ class MoodsController < ApplicationController
   include TagsHelper
   find_resource_by_slug :mood, redirect_to: :moods_path
   before_action :set_mood, only: %i[show edit update destroy]
+  redirect_unless_owner_for :mood
 
   # GET /moods
   # GET /moods.json
@@ -29,9 +30,7 @@ class MoodsController < ApplicationController
   end
 
   # GET /moods/1/edit
-  def edit
-    redirect_unless_owner!(@mood, mood_path(@mood))
-  end
+  def edit; end
 
   # POST /moods
   # POST /moods.json
