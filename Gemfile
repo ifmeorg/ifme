@@ -16,20 +16,18 @@ gem 'devise-pwned_password', '~> 0.2.0'
 gem 'devise_uid'
 gem "pg", "~> 1.5"
 gem "recaptcha"
-gem 'resque', '2.6.0'
-gem 'resque-scheduler', '4.10.2'
-gem 'resque_mailer', '2.4.3'
 
 gem 'jbuilder', '~> 2.9.1'
 gem 'jquery-rails', '4.4.0'
 gem 'dartsass-sprockets'
 gem 'turbolinks', '~> 5.2.0'
 
-gem 'carrierwave', '~> 2.2.7'
+gem 'carrierwave', '~> 3.1.5'
 gem 'certified', '1.0.0'
 gem 'chronic', '0.10.2'
 gem 'cloudinary', '~> 1.25.0'
-gem 'image_processing', '~> 1.12.2'
+gem 'image_processing', '~> 2.0', '>= 2.0.3'
+gem 'ruby-vips', require: false
 gem 'google-api-client', '~> 0.53.0'
 gem 'kaminari', '1.2.1'
 gem 'omniauth', '~> 2.2'
@@ -95,7 +93,7 @@ group :test do
   gem 'database_cleaner'
   gem 'rails-controller-testing'
   gem 'shoulda-matchers', '~> 6.5.0'
-  gem 'simplecov', '~> 0.17.0'
+  gem 'simplecov', '~> 1.3'
 end
 
 group :production do
