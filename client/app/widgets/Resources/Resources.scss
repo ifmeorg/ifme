@@ -1,1 +1,9 @@
 @import "~styles/_global";
+
+.search {
+  scroll-margin-top: 170px;
+
+  @media screen and (max-width: $medium) {
+    scroll-margin-top: 0;
+  }
+}
