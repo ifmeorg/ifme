@@ -861,6 +861,8 @@ sv:
         ca: Kanada
         ie: Irland
         nz: Nya Zeeland
+        au: Australien
+        bg: Bulgarien
   profile:
     index:
       title: Profil

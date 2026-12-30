@@ -875,6 +875,8 @@ ca:
         ca: Canadà
         ie: Irlanda
         nz: Nova Zelanda
+        au: Austràlia
+        bg: Bulgària
   profile:
     index:
       title: Perfil

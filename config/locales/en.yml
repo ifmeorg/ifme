@@ -847,6 +847,8 @@ en:
         ca: Canada
         ie: Ireland
         nz: New Zealand
+        au: Australia
+        bg: Bulgaria
   profile:
     index:
       title: Profile
