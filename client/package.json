@@ -40,7 +40,7 @@
     "downshift": "^8.5.0",
     "font-awesome": "^4.7.0",
     "history": "^4.9.0",
-    "html-react-parser": "^5.1.18",
+    "html-react-parser": "^6.1.15",
     "js-cookie": "^3.0.8",
     "js-yaml": "^3.15.2",
     "jstimezonedetect": "^1.0.6",
@@ -137,8 +137,19 @@
     ],
     "testRegex": "./app/.*.spec\\.jsx?$",
     "transform": {
+      "/node_modules/(domhandler|domelementtype)/.+\\.js$": [
+        "babel-jest",
+        {
+          "plugins": [
+            "@babel/plugin-transform-modules-commonjs"
+          ]
+        }
+      ],
       "^.+\\.jsx?$": "babel-jest"
     },
+    "transformIgnorePatterns": [
+      "/node_modules/(?!(domhandler|domelementtype)/)"
+    ],
     "coverageReporters": [
       "json-summary",
       "text",
@@ -161,11 +172,15 @@
     "https-proxy-agent": "^2.2.3",
     "dot-prop": "^5.1.1",
     "elliptic": "6.6.1",
-    "serialize-javascript": "^7.0.5",
+    "serialize-javascript": "^7.1.3",
     "node-fetch": "2.7.0",
     "react-dom": "^17.0.2",
     "react": "^17.0.2",
     "webpack": "5.104.1",
+    "css-select": "^7.0.0",
+    "css-what": "^8.1.0",
+    "htmlparser2": "^12.0.0",
+    "webpack-dev-middleware": "^7.4.6",
     "**/fork-ts-checker-webpack-plugin/minimatch": "^11.0.31"
   },
   "browserslist": [
