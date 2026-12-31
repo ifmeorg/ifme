@@ -72,7 +72,7 @@ group :development, :test do
   gem 'pry-byebug'
   gem 'pry-rails'
   gem 'rack-mini-profiler'
-  gem 'capybara', '~> 3.39.2'
+  gem 'capybara', '~> 3.40'
   gem 'factory_bot_rails'
   gem 'rspec-collection_matchers', '~> 1.1.3'
   gem 'rspec-html-matchers', '~> 0.9.0'
