@@ -74,7 +74,7 @@ group :development, :test do
   gem 'rack-mini-profiler'
   gem 'capybara', '~> 3.40'
   gem 'factory_bot_rails'
-  gem 'rspec-collection_matchers', '~> 1.1.3'
+  gem 'rspec-collection_matchers', '~> 1.2.1'
   gem 'rspec-html-matchers', '~> 0.9.0'
   gem 'rspec-rails', '~> 7.1'
   gem 'letter_opener'
