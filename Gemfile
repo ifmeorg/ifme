@@ -61,7 +61,7 @@ gem "sprockets-rails"
 
 group :development, :test do
   gem 'bundler-audit'
-  gem 'dotenv-rails', '~> 2.7.2'
+  gem 'dotenv-rails', '~> 3.2'
   gem 'spring'
   gem 'annotate', '~> 3.2.0'
   gem 'railroady', '1.5.3'
