@@ -178,6 +178,9 @@ describe "Medications", type: :request do
         it 'updates a medication' do
           updated_name_slug = (valid_medication_params[:name]).parameterize
           put_update valid_medication_params
+
+          follow_redirect!
+
           expect(response.body).to include(updated_name_slug)
         end
 
