@@ -29,7 +29,7 @@ gem 'cloudinary', '~> 1.25.0'
 gem 'image_processing', '~> 2.0', '>= 2.0.3'
 gem 'ruby-vips', require: false
 gem 'google-api-client', '~> 0.53.0'
-gem 'kaminari', '1.2.1'
+gem 'pagy', '~> 43.8.17'
 gem 'omniauth', '~> 2.2'
 gem 'omniauth-facebook'
 gem 'omniauth-google-oauth2', '~> 1.2.0'
