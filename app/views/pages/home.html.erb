@@ -23,7 +23,7 @@
     container: 'StoryContainer',
     data: moments_or_strategy_props(@stories),
     fetchUrl: home_data_path,
-    lastPage: @stories.last_page?
+    lastPage: @pagy.last == @pagy.page
   }) %>
 <% else %>
   <%= render partial: 'signed_in_empty' %>

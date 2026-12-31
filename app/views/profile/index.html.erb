@@ -91,6 +91,6 @@
     container: 'StoryContainer',
     data: moments_or_strategy_props(@stories),
     fetchUrl: data_profile_index_path(uid: params[:uid]),
-    lastPage: @stories.last_page?,
+    lastPage: @pagy.last == @pagy.page,
   }) %>
 <% end %>

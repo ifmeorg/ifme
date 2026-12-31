@@ -18,7 +18,7 @@ module SharedBasicConcern
       format.json do
         render json: {
           data: categories_or_moods_props(elements),
-          lastPage: elements.last_page?
+          lastPage: @pagy.last == @pagy.page
         }
       end
       format.html

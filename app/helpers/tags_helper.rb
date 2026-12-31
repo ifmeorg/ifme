@@ -1,15 +1,16 @@
 # frozen_string_literal: true
 module TagsHelper
   include MomentsHelper
+  include Pagy::Method
 
   def tagged_moments_data_json
     { data: moments_or_strategy_props(@moments),
-      lastPage: @moments.last_page? }
+      lastPage: @pagy_moments.last == @pagy_moments.page }
   end
 
   def tagged_strategies_data_json
     { data: moments_or_strategy_props(@strategies),
-      lastPage: @strategies.last_page? }
+      lastPage: @pagy_strategies.last == @pagy_strategies.page }
   end
 
   def setup_stories
@@ -37,6 +38,7 @@ module TagsHelper
     return unless data
 
     @total_moments = data[:total]
+    @pagy_moments = data[:pagy]
     data[:posts]
   end
 
@@ -47,6 +49,7 @@ module TagsHelper
     return unless data
 
     @total_strategies = data[:total]
+    @pagy_strategies = data[:pagy]
     data[:posts]
   end
 
@@ -59,12 +62,7 @@ module TagsHelper
   end
 
   def get_total(result)
-    total = 0
-    total_pages = Kaminari.paginate_array(result).page(1).total_pages
-    total_pages.times do |i|
-      total += Kaminari.paginate_array(result).page(i + 1).count
-    end
-    total
+    result.size
   end
 
   def tagged_data_result(tag, data)
@@ -82,8 +80,8 @@ module TagsHelper
     return unless tag && data
 
     result = tagged_data_result(tag, data)
-    { total: get_total(result),
-      posts: Kaminari.paginate_array(result).page(params[:page]) }
+    pagy, posts = pagy(:offset, result)
+    { total: get_total(result), posts: posts, pagy: pagy }
   end
 
   def get_moods_from_data(data, mood)

@@ -24,10 +24,8 @@ module CollectionPageSetupConcern
 
   def setup_collection(collection, user, search, name)
     search_query = search.exists? && name.present? ? search : user.all
-    instance_variable_set(
-      collection.to_s,
-      search_query.order('created_at DESC').page(params[:page])
-    )
+    @pagy, records = pagy(:offset, search_query.order(created_at: :desc))
+    instance_variable_set(collection.to_s, records)
   end
 
   private

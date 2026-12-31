@@ -131,14 +131,9 @@ describe "Pages", type: :request do
       end
 
       it "has no stories" do
-        list = double
-        allow(Kaminari).to receive(:paginate_array).and_return(list)
-        allow(list).to receive(:page)
-
         get pages_home_path
 
-        expect(Kaminari).to have_received(:paginate_array)
-        expect(list).to have_received(:page)
+        expect(assigns(:stories)).to eq([])
       end
 
       it "has stories" do

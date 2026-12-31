@@ -25,7 +25,7 @@
     container: 'StoryContainer',
     data: moments_or_strategy_props(@moments),
     fetchUrl: moments_path,
-    lastPage: @moments.last_page?
+    lastPage: @pagy.last == @pagy.page
   }) %>
 <% else %>
   <%= raw t('moments.index.instructions') %>

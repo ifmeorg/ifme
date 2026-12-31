@@ -13,7 +13,7 @@
     container: 'StoryContainer',
     data: categories_or_moods_props(elements),
     fetchUrl: fetch_path,
-    lastPage: elements.last_page?
+    lastPage: @pagy.last == @pagy.page
   }) %>
 <% else %>
   <%= raw t("#{translation_prefix}.index.instructions") %>

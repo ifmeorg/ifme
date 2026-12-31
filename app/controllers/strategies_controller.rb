@@ -19,7 +19,7 @@ class StrategiesController < ApplicationController
     respond_to do |format|
       format.json do
         render json: { data: moments_or_strategy_props(@strategies),
-                       lastPage: @strategies.last_page? }
+                       lastPage: @pagy.last == @pagy.page }
       end
       format.html
     end
