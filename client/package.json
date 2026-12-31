@@ -97,7 +97,7 @@
     "file-loader": "^6.0.0",
     "flow-bin": "^0.309.0",
     "flow-typed": "^3.8.0",
-    "glob": "^14.0.6",
+    "glob": "^15.0.14",
     "globals": "^17.6.0",
     "identity-obj-proxy": "^3.0.0",
     "jest": "^30.5.2",
