@@ -82,8 +82,10 @@ group :development, :test do
 
   gem 'rubocop'
   gem 'rubocop-performance'
+  gem 'rubocop-capybara'
   gem 'rubocop-rails'
   gem 'rubocop-rspec'
+  gem 'rubocop-factory_bot'
 
   gem 'foreman'
   gem 'bullet'
