@@ -508,15 +508,15 @@ GEM
       rspec-mocks (~> 3.13.0)
     rspec-collection_matchers (1.2.1)
       rspec-expectations (>= 2.99.0.beta1)
-    rspec-core (3.13.7)
+    rspec-core (3.13.8)
       rspec-support (~> 3.13.0)
     rspec-expectations (3.13.7)
       diff-lcs (>= 1.2.0, < 2.0)
       rspec-support (~> 3.13.0)
-    rspec-html-matchers (0.9.4)
+    rspec-html-matchers (0.10.0)
       nokogiri (~> 1)
-      rspec (>= 3.0.0.a, < 4)
-    rspec-mocks (3.13.9)
+      rspec (>= 3.0.0.a)
+    rspec-mocks (3.13.10)
       diff-lcs (>= 1.2.0, < 2.0)
       rspec-support (~> 3.13.0)
     rspec-rails (7.1.1)
@@ -732,7 +732,7 @@ DEPENDENCIES
   react_on_rails (= 12.0.1)
   recaptcha
   rspec-collection_matchers (~> 1.2.1)
-  rspec-html-matchers (~> 0.9.0)
+  rspec-html-matchers (~> 0.10.0)
   rspec-rails (~> 7.1)
   rspec_junit_formatter
   rubocop
