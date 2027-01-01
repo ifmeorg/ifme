@@ -77,15 +77,6 @@ export function InputTag({
     );
   };
 
-  const labelExistsUnchecked = (label: string) => {
-    if (!label.length) return null;
-    const checkboxWithLabel = checkboxes.filter(
-      (checkbox: Checkbox) => checkbox.label.toLowerCase() === label.toLowerCase()
-        && !checkbox.checked,
-    );
-    return checkboxWithLabel.length && checkboxWithLabel[0].id;
-  };
-
   const suggestions = getSuggestions(inputValue);
 
   const {
@@ -126,11 +117,8 @@ export function InputTag({
       switch (type) {
         case useCombobox.stateChangeTypes.InputKeyDownEnter:
         case useCombobox.stateChangeTypes.ItemClick: {
-          if (!selectedItem) return;
-          const inputId = labelExistsUnchecked(selectedItem.label);
-          if (inputId) {
-            check(inputId, true);
-          }
+          // suggestions only hold unchecked items
+          if (selectedItem) check(selectedItem.id, true);
           break;
         }
         default:
