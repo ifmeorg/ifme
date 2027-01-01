@@ -35,4 +35,55 @@ describe('InputMultiSelect', () => {
     await userEvent.click(screen.getByRole('button', { value: label }));
     expect(screen.getByTestId('multiSelectCheckboxes')).toBeVisible();
   });
+
+  const setup = () => {
+    render(
+      <>
+        <InputMultiSelect id={id} label={label} checkboxes={checkboxes} />
+        <button type="button">outside</button>
+      </>,
+    );
+    return screen.getByRole('button', { name: new RegExp(label) });
+  };
+
+  it('tells assistive technology whether it is open', async () => {
+    const button = setup();
+    expect(button).toHaveAttribute('aria-expanded', 'false');
+    await userEvent.click(button);
+    expect(button).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('group', { name: new RegExp(label) })).toBeVisible();
+  });
+
+  it('closes on Escape and returns focus to the button', async () => {
+    const button = setup();
+    await userEvent.click(button);
+    await userEvent.tab();
+    await userEvent.keyboard('{Escape}');
+    expect(screen.getByTestId('multiSelectCheckboxes')).not.toBeVisible();
+    expect(button).toHaveFocus();
+  });
+
+  it('closes when focus leaves', async () => {
+    const button = setup();
+    await userEvent.click(button);
+    // two checkboxes, then the button outside
+    await userEvent.tab();
+    await userEvent.tab();
+    expect(screen.getByTestId('multiSelectCheckboxes')).toBeVisible();
+    await userEvent.tab();
+    expect(screen.getByTestId('multiSelectCheckboxes')).not.toBeVisible();
+  });
+
+  it('shows how many options are selected', async () => {
+    const button = setup();
+    expect(button).toHaveTextContent(`${label} (1)`);
+    await userEvent.click(button);
+    await userEvent.click(screen.getByText(checkboxes[1].label));
+    expect(button).toHaveTextContent(`${label} (2)`);
+  });
+
+  it('renders nothing without options', () => {
+    render(<InputMultiSelect id={id} label={label} checkboxes={[]} />);
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+  });
 });

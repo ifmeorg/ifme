@@ -25,6 +25,28 @@
     max-height: 200px;
     overflow: hidden auto;
 
+    // each option is a full-width, clickable row
+    > div {
+      border-radius: $size-4;
+
+      &:hover,
+      &:focus-within {
+        background: $light-grey;
+      }
+
+      > div:first-of-type {
+        flex: 1;
+      }
+    }
+
+    label {
+      @include setPadding($size-8, $size-8, $size-8, $size-8);
+
+      flex: 1;
+      color: $black;
+      cursor: pointer;
+    }
+
     &Wrapper {
       width: 100%;
       position: relative;

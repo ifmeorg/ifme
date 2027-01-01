@@ -269,7 +269,7 @@ const CheckboxGroupTemplate = (args) => (
   </>
 );
 
-export const CheckboxGroup = CheckboxTemplate.bind({});
+export const CheckboxGroup = CheckboxGroupTemplate.bind({});
 
 CheckboxGroup.storyName = 'CheckboxGroup';
 

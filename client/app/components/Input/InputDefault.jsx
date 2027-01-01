@@ -40,6 +40,7 @@ export type Props = {
   myRef?: any,
   label?: string,
   copyOnClick?: string,
+  error?: boolean,
 };
 
 const copyToClipBoard = (
@@ -88,6 +89,7 @@ export const InputDefault = (props: Props): Node => {
     myRef,
     label,
     copyOnClick,
+    error,
   } = props;
   if (!REQUIRES_DEFAULT.includes(type)) return null;
   return (
@@ -110,7 +112,7 @@ export const InputDefault = (props: Props): Node => {
       onBlur={(e: SyntheticEvent<HTMLInputElement>) => onBlur(e, required, hasError)}
       ref={myRef}
       aria-label={label}
-      aria-invalid={hasError}
+      aria-invalid={!!error}
       onClick={
         copyOnClick
           ? (e: SyntheticEvent<HTMLInputElement>) => {

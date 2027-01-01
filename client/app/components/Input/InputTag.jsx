@@ -12,6 +12,7 @@ export type Props = {
   id: string,
   name: string,
   placeholder?: string,
+  ariaLabel?: string,
   checkboxes: Checkbox[],
   onChange?: Function,
   onCheckboxChange?: Function,
@@ -21,12 +22,23 @@ export function InputTag({
   id,
   name,
   placeholder,
+  ariaLabel,
   checkboxes: defaultCheckboxes,
   onChange,
   onCheckboxChange,
 }: Props): Node {
   const [checkboxes, setCheckboxes] = useState<Checkbox[]>(defaultCheckboxes);
+  const [previousDefault, setPreviousDefault] = useState<Checkbox[]>(
+    defaultCheckboxes,
+  );
   const [inputValue, setInputValue] = useState<string>('');
+  const accessibleName = ariaLabel || placeholder;
+
+  // follow the parent when it passes in a new list
+  if (defaultCheckboxes !== previousDefault) {
+    setPreviousDefault(defaultCheckboxes);
+    setCheckboxes(defaultCheckboxes);
+  }
 
   const check = (inputId: string, checked: boolean) => {
     const newCheckboxes = checkboxes.map((checkbox: Checkbox) => {
@@ -56,8 +68,11 @@ export function InputTag({
 
   const getSuggestions = (label: string): Checkbox[] => {
     const value = label.trim().toLowerCase();
-    if (value.length === 0) return checkboxes;
-    return checkboxes.filter(
+    const unchecked = checkboxes.filter(
+      (checkbox: Checkbox) => !checkbox.checked,
+    );
+    if (value.length === 0) return unchecked;
+    return unchecked.filter(
       (checkbox: Checkbox) => checkbox.label.toLowerCase().indexOf(value) > -1,
     );
   };
@@ -126,7 +141,15 @@ export function InputTag({
 
   const onInputKeyDown = (e: SyntheticKeyboardEvent<HTMLInputElement>) => {
     // no suggestion to select: surface the typed value (e.g. to create a new tag)
-    if (e.key === 'Enter' && suggestions.length === 0 && onChange) {
+    if (e.key !== 'Enter' || suggestions.length > 0) return;
+    const value = inputValue.trim().toLowerCase();
+    // already selected (or nothing typed and nothing left): nothing to create
+    const nothingNew = value
+      ? checkboxes.some((checkbox) => checkbox.label.toLowerCase() === value)
+      : checkboxes.length > 0;
+    if (nothingNew) {
+      e.preventDefault();
+    } else if (onChange) {
       e.preventDefault();
       onChange({ label: inputValue, checkboxes });
     }
@@ -155,6 +178,9 @@ export function InputTag({
             id: `autosuggest-${id}`,
             className: `tagAutocomplete ${inputCss.tagAutocomplete}`,
             placeholder,
+            // there's no downshift label element to point to
+            'aria-labelledby': undefined,
+            'aria-label': accessibleName,
             onFocus: () => {
               if (!isOpen) openMenu();
             },
@@ -162,7 +188,10 @@ export function InputTag({
           })}
         />
         <ul
-          {...getMenuProps()}
+          {...getMenuProps({
+            'aria-labelledby': undefined,
+            'aria-label': accessibleName,
+          })}
           className={`${css.suggestionsList} ${
             isOpen && suggestions.length ? css.suggestionsContainerOpen : ''
           }`}

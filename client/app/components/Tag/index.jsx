@@ -54,7 +54,6 @@ export const Tag = ({
       <button
         type="button"
         onClick={() => onClick(label)}
-        onKeyDown={() => onClick(label)}
         className={labelClassNames({
           dark,
           normal,

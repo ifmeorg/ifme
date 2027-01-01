@@ -16,10 +16,36 @@ export type Props = {
 
 export function InputMultiSelect({ id, checkboxes, label }: Props): Node {
   const [opened, setOpened] = useState<boolean>(false);
+  const [checkedIds, setCheckedIds] = useState<string[]>(() => checkboxes
+    .filter((checkbox) => checkbox.checked)
+    .map((checkbox) => checkbox.id));
   const ref = useRef(null);
+  const buttonRef = useRef(null);
+  const panelId = `${id}-options`;
 
   const handleOnClick = () => {
     setOpened(!opened);
+  };
+
+  const handleChange = ({ checked, id: checkboxId }: Object) => {
+    setCheckedIds((ids) => (checked
+      ? [...ids, checkboxId]
+      : ids.filter((item) => item !== checkboxId)));
+  };
+
+  const handleKeyDown = (event: SyntheticKeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== 'Escape' || !opened) return;
+    event.preventDefault();
+    setOpened(false);
+    buttonRef.current?.focus();
+  };
+
+  // close when keyboard focus moves elsewhere; clicks outside are handled below
+  const handleBlur = (event: any) => {
+    const next = event.relatedTarget;
+    if (next && !event.currentTarget.contains(next)) {
+      setOpened(false);
+    }
   };
 
   useEffect(() => {
@@ -35,25 +61,35 @@ export function InputMultiSelect({ id, checkboxes, label }: Props): Node {
     };
   }, [ref]);
 
+  if (!checkboxes.length) return null;
+
   return (
-    <div ref={ref}>
+    // eslint-disable-next-line jsx-a11y/no-static-element-interactions
+    <div ref={ref} onKeyDown={handleKeyDown} onBlur={handleBlur}>
       <button
         className={`${css.buttonDarkL} ${css.multiSelectButton}`}
         type="button"
         onClick={handleOnClick}
         id={id}
+        ref={buttonRef}
+        aria-expanded={opened}
+        aria-controls={panelId}
       >
-        <div>{label}</div>
+        <div>
+          {label}
+          {checkedIds.length > 0 && ` (${checkedIds.length})`}
+        </div>
         <div>
           <FontAwesomeIcon icon={opened ? faCaretUp : faCaretDown} />
         </div>
       </button>
       <div
+        id={panelId}
         data-testid="multiSelectCheckboxes"
         aria-labelledby={id}
         className={css.multiSelectCheckboxesWrapper}
-        role="listbox"
-        style={{ display: opened ? 'block' : 'none ' }}
+        role="group"
+        style={{ display: opened ? 'block' : 'none' }}
       >
         <div className={css.multiSelectCheckboxes}>
           {checkboxes.map((checkbox) => (
@@ -65,6 +101,7 @@ export function InputMultiSelect({ id, checkboxes, label }: Props): Node {
               checked={checkbox.checked}
               uncheckedValue={checkbox.uncheckedValue}
               label={checkbox.label}
+              onChange={handleChange}
             />
           ))}
         </div>

@@ -117,7 +117,7 @@ describe('Resources', () => {
     expect(screen.getByText(new RegExp(`${3} of ${3}`))).toBeInTheDocument();
 
     // focuses the InputTag select
-    let input = screen.getByRole('combobox');
+    const input = screen.getByRole('combobox');
     await userEvent.click(input);
 
     // first tag selection
@@ -139,8 +139,6 @@ describe('Resources', () => {
     // test checkbox exists
     let checkbox = screen.queryByRole('checkbox', queryOptions);
     expect(checkbox).toBeInTheDocument();
-    // re-query input as its key prop has been refreshed
-    input = screen.getByRole('combobox');
     await userEvent.click(input);
 
     // check second tag selection
@@ -259,5 +257,28 @@ describe('Resources', () => {
         });
       });
     });
+  });
+
+  it('keeps focus and suggestions after selecting a tag', async () => {
+    render(getComponent());
+    const input = screen.getByRole('combobox', { name: 'Search by tags' });
+    await userEvent.type(input, 'texting{enter}');
+
+    expect(screen.getByRole('combobox')).toBe(input);
+    expect(input).toHaveFocus();
+    expect(screen.getAllByRole('option')).not.toHaveLength(0);
+  });
+
+  it('keeps selected tags in alphabetical order', async () => {
+    render(getComponent());
+    const input = screen.getByRole('combobox');
+    await userEvent.type(input, 'blog{enter}');
+    await userEvent.type(input, 'texting{enter}');
+    await userEvent.click(screen.getByRole('checkbox', { name: 'blog' }));
+    await userEvent.type(input, 'blog{enter}');
+
+    expect(
+      screen.getAllByRole('checkbox').map((checkbox) => checkbox.value),
+    ).toEqual(['blog', 'texting']);
   });
 });

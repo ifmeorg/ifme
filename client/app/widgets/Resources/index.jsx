@@ -4,7 +4,6 @@ import type { Node } from 'react';
 import { I18n } from 'libs/i18n';
 import { Resource } from 'components/Resource';
 import { Tag } from 'components/Tag';
-import { Utils } from 'utils';
 import type { Checkbox } from 'components/Input/utils';
 import { InputTag } from 'components/Input/InputTag';
 import { LoadMoreButton } from 'components/LoadMoreButton';
@@ -203,7 +202,7 @@ export const Resources = ({
 
   const checkboxChange = (box: Checkbox) => {
     setCheckboxes(
-      checkboxes.filter((checkbox) => checkbox.id !== box.id).concat(box),
+      checkboxes.map((checkbox) => (checkbox.id === box.id ? box : checkbox)),
     );
   };
 
@@ -264,13 +263,9 @@ export const Resources = ({
       {infoDescription}
       <div ref={searchRef} className={css.search}>
         <InputTag
-          // `InputTag` copies `checkboxes` into local state once at mount and
-          // never re-syncs it from props (see InputTag.jsx), so this key is
-          // required to force a remount when the available tags change here.
-          key={Utils.randomString()}
           id="resourceTags"
           name="resourceTags"
-          aria-label={I18n.t('search.search_by_tags')}
+          ariaLabel={I18n.t('search.search_by_tags')}
           placeholder={I18n.t('search.search_by_tags')}
           checkboxes={checkboxes}
           onCheckboxChange={(box) => checkboxChange(box)}

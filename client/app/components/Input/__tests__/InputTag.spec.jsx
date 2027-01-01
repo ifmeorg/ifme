@@ -33,7 +33,8 @@ describe('InputTag', () => {
     expect(screen.queryByRole('option')).not.toBeInTheDocument();
     // toggle options by focusing on input
     await user.click(input);
-    expect(screen.getAllByRole('option')).toHaveLength(2);
+    // the already selected option is not suggested
+    expect(screen.getAllByRole('option')).toHaveLength(1);
   });
 
   it('un-check existing value', async () => {
@@ -120,5 +121,29 @@ describe('InputTag', () => {
         label: 'Three',
       }),
     );
+  });
+
+  it('has an accessible name', () => {
+    render(component);
+    expect(
+      screen.getByRole('combobox', { name: inputTagProps.label }),
+    ).toBeInTheDocument();
+  });
+
+  it('does not create a tag that is already selected', async () => {
+    const onChange = jest.fn();
+    const { user } = setup(getComponent({ onChange }));
+    const input = screen.getByRole('combobox');
+
+    await user.type(input, `${checkboxes[0].label}{enter}`);
+    await user.clear(input);
+    // select the remaining option, then press enter with nothing left
+    await user.keyboard('{ArrowDown}');
+    await user.click(
+      screen.getByRole('option', { name: checkboxes[1].label }),
+    );
+    await user.keyboard('{Enter}');
+
+    expect(onChange).not.toHaveBeenCalled();
   });
 });
