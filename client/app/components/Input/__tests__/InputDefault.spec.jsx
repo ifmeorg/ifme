@@ -93,4 +93,15 @@ describe('InputDefault', () => {
       expect(window.alert).toHaveBeenCalledWith(copyOnClick);
     });
   });
+
+  it('marks the field invalid only when there is an error', () => {
+    render(
+      <>
+        <InputDefault id="ok" type="text" label="ok" />
+        <InputDefault id="bad" type="text" label="bad" error />
+      </>,
+    );
+    expect(screen.getByRole('textbox', { name: 'ok' })).toBeValid();
+    expect(screen.getByRole('textbox', { name: 'bad' })).toBeInvalid();
+  });
 });

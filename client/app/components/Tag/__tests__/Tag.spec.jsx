@@ -1,5 +1,6 @@
 // @flow
 import React from 'react';
+import userEvent from '@testing-library/user-event';
 import { render, screen } from '@testing-library/react';
 import { Tag } from 'components/Tag';
 
@@ -37,5 +38,15 @@ describe('Tooltip', () => {
     render(<Tag label={TEST_LABEL} secondary onClick />);
     expect(getByRole('button')).toBeInTheDocument();
     expect(getByText(TEST_LABEL)).toBeInTheDocument();
+  });
+  test('it only runs onClick when activated, not on any key', async () => {
+    const onClick = jest.fn();
+    render(<Tag label={TEST_LABEL} onClick={onClick} />);
+    await userEvent.tab();
+    await userEvent.tab();
+    expect(onClick).not.toHaveBeenCalled();
+    await userEvent.tab();
+    await userEvent.keyboard('{Enter}');
+    expect(onClick).toHaveBeenCalledTimes(1);
   });
 });

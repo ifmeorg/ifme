@@ -86,6 +86,7 @@ export const Input = ({
         myRef={myRef}
         label={label}
         copyOnClick={copyOnClick}
+        error={error}
       />
     );
   };
@@ -212,6 +213,7 @@ export const Input = ({
         <InputTag
           id={id}
           name={name}
+          ariaLabel={label || ariaLabel}
           checkboxes={checkboxes}
           placeholder={placeholder}
           onChange={onChange}
