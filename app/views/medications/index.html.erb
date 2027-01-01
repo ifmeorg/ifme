@@ -11,7 +11,7 @@
     container: 'StoryContainer',
     data: medications_props(@medications),
     fetchUrl: medications_path,
-    lastPage: @medications.last_page?
+    lastPage: @pagy.last == @pagy.page
   }) %>
 <% else %>
   <%= raw t('medications.index.instructions') %>

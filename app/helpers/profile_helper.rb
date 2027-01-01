@@ -8,7 +8,7 @@ module ProfileHelper
   def data_json
     {
       data: moments_or_strategy_props(@stories),
-      lastPage: @stories.last_page?
+      lastPage: @pagy.last == @pagy.page
     }
   end
 
@@ -22,7 +22,6 @@ module ProfileHelper
     return unless @profile == current_user ||
                   current_user.mutual_allies?(@profile)
 
-    @stories = Kaminari.paginate_array(get_stories(@profile))
-                       .page(params[:page])
+    @pagy, @stories = pagy(:offset, get_stories(@profile))
   end
 end

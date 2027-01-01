@@ -19,7 +19,7 @@ class MedicationsController < ApplicationController
       format.json do
         render json: {
           data: medications_props(@medications),
-          lastPage: @medications.last_page?
+          lastPage: @pagy.last == @pagy.page
         }
       end
       format.html

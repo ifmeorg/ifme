@@ -6,6 +6,12 @@ end
 describe CollectionPageSetupConcernTestController do
   let(:user) { create(:user) }
 
+  before do
+    allow(subject).to receive(:request).and_return(
+      double(base_url: 'http://example.com', path: '/', GET: {}, POST: {}, cookies: {})
+    )
+  end
+
   it 'should set up a page with a search param' do
     allow(subject).to receive(:current_user).and_return(user)
     allow(subject).to receive(:params).and_return(search: 'a value')

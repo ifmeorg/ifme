@@ -26,13 +26,13 @@ module PagesHelper
   def home_data_json
     {
       data: moments_or_strategy_props(@stories),
-      lastPage: @stories.last_page?
+      lastPage: @pagy.last == @pagy.page
     }
   end
 
   def setup_stories
-    @stories = Kaminari.paginate_array(get_stories(current_user, include_allies: true))
-                       .page(params[:page])
+    @pagy, @stories = pagy(:offset, get_stories(current_user, include_allies: true))
+
     @stories&.select! do |story|
       current_user.id == story.user_id ||
         (

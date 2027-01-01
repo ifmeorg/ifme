@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 class ApplicationController < ActionController::Base
+  include Pagy::Method
   include ActionView::Helpers::DateHelper
   include ActionView::Helpers::TextHelper
   include PageRedirectConcern

@@ -7,7 +7,7 @@ module MomentsHelper
   def moments_data_json
     {
       data: moments_or_strategy_props(@moments),
-      lastPage: @moments.last_page?
+      lastPage: @pagy.last == @pagy.page
     }
   end
 
