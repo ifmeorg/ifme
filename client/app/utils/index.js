@@ -52,7 +52,7 @@ const getPusher = (): Object | null => {
 
 const renderContent = (content: string | any, attributes: Object = {}): any => {
   if (typeof content === 'string') {
-    return parse(DOMPurify.sanitize(content));
+    return parse(DOMPurify.sanitize(content, { ADD_ATTR: ['target'] }));
   }
   if (React.isValidElement(content)) {
     return React.cloneElement(content, attributes);
