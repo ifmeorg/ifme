@@ -1,5 +1,7 @@
 // @flow
-import React, { useState, useEffect, useRef } from 'react';
+import React, {
+  useState, useEffect, useRef, useMemo,
+} from 'react';
 import type { Node } from 'react';
 import { I18n } from 'libs/i18n';
 import { Resource } from 'components/Resource';
@@ -107,18 +109,14 @@ const infoDescription = (
   </center>
 );
 
+const getResourceTags = (resource: ResourceProp): string[] => [
+  ...resource.tags,
+  ...resource.languages,
+  ...(resource.locations || []),
+];
+
 const createCheckboxes = (resources: ResourceProp[], keywords: string[]) => {
-  const tagsList = [
-    ...new Set(
-      resources
-        .map((resource: ResourceProp) => [
-          ...resource.tags,
-          ...resource.languages,
-          ...(resource.locations || []),
-        ])
-        .reduce((acc: string[], val: string[]) => acc.concat(val), []),
-    ),
-  ];
+  const tagsList = [...new Set(resources.flatMap(getResourceTags))];
   return sortAlpha(
     tagsList.map((tag: string) => ({
       id: tag,
@@ -139,13 +137,10 @@ const filterList = (
     (checkbox: Checkbox) => !!checkbox.checked,
   );
   return resources.filter((resource: ResourceProp) => {
+    const tags = getResourceTags(resource);
     const tagCheck = selectedCheckboxes.map((checkbox: Checkbox) =>
       // eslint-disable-next-line implicit-arrow-linebreak
-      [
-        ...resource.tags,
-        ...resource.languages,
-        ...(resource.locations || []),
-      ].includes(checkbox.id));
+      tags.includes(checkbox.id));
     return selectedCheckboxes.length > 0 ? tagCheck.includes(true) : true;
   });
 };
@@ -155,11 +150,12 @@ export const Resources = ({
   keywords,
   history = HistoryLib,
 }: Props): Node => {
-  const [checkboxes, setCheckboxes] = useState<Checkbox[]>(
-    createCheckboxes(resources, keywords),
-  );
-  const [filteredResources, setFilteredResources] = useState<ResourceProp[]>(
-    filterList(checkboxes, resources),
+  const [checkboxes, setCheckboxes] = useState<Checkbox[]>(() =>
+    // eslint-disable-next-line implicit-arrow-linebreak
+    createCheckboxes(resources, keywords));
+  const filteredResources = useMemo(
+    () => filterList(checkboxes, resources),
+    [checkboxes, resources],
   );
   const [resourcesDisplayed, setResourcesDisplayed] = useState<number>(
     Math.min(RESOURCES_PER_PAGE, filteredResources.length),
@@ -178,7 +174,6 @@ export const Resources = ({
   }, []);
 
   useEffect(() => {
-    setFilteredResources(filterList(checkboxes, resources));
     const checkedCheckboxes = checkboxes.filter((checkbox) => checkbox.checked);
 
     if (checkedCheckboxes.length > 0) {
@@ -191,7 +186,7 @@ export const Resources = ({
     } else {
       history.replace({ pathname: '/resources', search: '' });
     }
-  }, [history, resources, checkboxes]);
+  }, [history, checkboxes]);
 
   useEffect(() => {
     setLastPage(filteredResources.length <= RESOURCES_PER_PAGE);
@@ -240,11 +235,7 @@ export const Resources = ({
             >
               <Resource
                 tagged
-                tags={[
-                  ...resource.tags,
-                  ...resource.languages,
-                  ...(resource.locations || []),
-                ]}
+                tags={getResourceTags(resource)}
                 title={resource.name}
                 link={resource.link}
                 updateTagFilter={(tagLabel) => {
