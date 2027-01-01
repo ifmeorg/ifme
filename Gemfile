@@ -17,7 +17,6 @@ gem 'devise_uid'
 gem "pg", "~> 1.5"
 gem "recaptcha"
 
-gem 'jbuilder', '~> 2.9.1'
 gem 'jquery-rails', '4.4.0'
 gem 'dartsass-sprockets'
 gem 'turbolinks', '~> 5.2.0'
