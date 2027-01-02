@@ -55,7 +55,7 @@ class CommentViewersService
   end
 
   def commentable_owner?
-    if @comment.commentable_type == 'meeting'
+    if @comment.commentable_type == 'Meeting'
       meeting = Meeting.find_by(id: @comment.commentable_id)
       return meeting&.led_by?(current_user)
     end

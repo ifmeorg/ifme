@@ -59,9 +59,11 @@ class MeetingsController < ApplicationController
 
     if meeting.member?(current_user)
       redirect_to group_path(meeting.group_id)
-    else
-      meeting.join(current_user)
+    elsif meeting.join(current_user)
       redirect_to(meeting_path(meeting.id), notice: t('meetings.join_success'))
+    else
+      redirect_to(group_path(meeting.group_id),
+                  alert: t('shared.meeting_info.not_attending_no_spots_left'))
     end
   end
 

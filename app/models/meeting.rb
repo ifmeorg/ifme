@@ -45,11 +45,18 @@ class Meeting < ApplicationRecord
     Comment.comments_from(self)
   end
 
+  def full?
+    maxmembers.to_i.positive? && members.count >= maxmembers
+  end
+
   def join(user)
     return if member?(user)
 
-    meeting_members.create!(user_id: user.id, leader: false)
-    notify_leaders_of_join(user)
+    membership = with_lock do
+      meeting_members.create!(user_id: user.id, leader: false) unless full?
+    end
+    notify_leaders_of_join(user) if membership
+    membership
   end
 
   def notify_leaders_of_join(user)

@@ -308,6 +308,30 @@ describe "Meetings", type: :request do
     end
   end
 
+  describe 'GET #show with comments from others' do
+    it 'renders for the leader and for other members' do
+      leader = create(:user1)
+      member = create(:user2, email: 'commenter@example.com')
+      meeting = create(:meeting)
+      { leader => true, member => false }.each do |person, is_leader|
+        create(:group_member, group: meeting.group, user: person, leader: is_leader)
+        create(:meeting_member, meeting: meeting, user: person, leader: is_leader)
+      end
+      [leader, member].each do |person|
+        Comment.create!(commentable_type: 'Meeting', commentable_id: meeting.id, comment_by: person.id,
+                        comment: "note from #{person.id}", visibility: 'all')
+      end
+
+      [leader, member].each do |viewer|
+        sign_in viewer
+        get meeting_path(meeting.id)
+
+        expect(response).to have_http_status(:ok)
+        expect(response.body).to include("note from #{leader.id}", "note from #{member.id}")
+      end
+    end
+  end
+
   describe 'GET #join' do
     let(:user) { create(:user) }
     before { sign_in user }
@@ -315,6 +339,34 @@ describe "Meetings", type: :request do
     context 'when meeting is found' do
       let!(:meeting) { create(:meeting) }
       let!(:group_membership) { create(:group_member, group: meeting.group, user: user) }
+
+      it 'notifies the meeting leader and redirects to the meeting' do
+        meeting.update!(maxmembers: 0)
+        leader = create(:user2, email: 'join_leader@example.com')
+        create(:meeting_member, meeting: meeting, user: leader, leader: true)
+
+        get(join_meetings_path, params: { meeting_id: meeting.id })
+
+        expect(response).to redirect_to(meeting_path(meeting.id))
+        expect(Notification.where(user_id: leader.id, uniqueid: "join_meeting_#{user.id}")).to exist
+      end
+
+      it 'does not add user to a full meeting' do
+        meeting.update!(maxmembers: 1)
+        create(:meeting_member, meeting: meeting, user: create(:user2, email: 'first@example.com'))
+
+        expect { get(join_meetings_path, params: { meeting_id: meeting.id }) }
+          .not_to change(MeetingMember, :count)
+        expect(response).to redirect_to(group_path(meeting.group_id))
+      end
+
+      it 'adds user when there is no maximum' do
+        meeting.update!(maxmembers: 0)
+        create(:meeting_member, meeting: meeting, user: create(:user2, email: 'first@example.com'))
+
+        expect { get(join_meetings_path, params: { meeting_id: meeting.id }) }
+          .to change(MeetingMember, :count).by(1)
+      end
 
       it 'adds user to meeting members' do
         expect do
