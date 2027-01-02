@@ -22,7 +22,7 @@ Bundler.require(*Rails.groups)
 module Ifme
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.
-    config.load_defaults 7.0
+    config.load_defaults 7.1
 
     # Please, add to the `ignore` list any other `lib` subdirectories that do
     # not contain `.rb` files, or that should not be reloaded or eager loaded.
@@ -53,7 +53,6 @@ module Ifme
       'X-Frame-Options' => 'SAMEORIGIN',
       'X-XSS-Protection' => '1; mode=block',
       'X-Content-Type-Options' => 'nosniff',
-      'X-Download-Options' => 'noopen',
       'X-Permitted-Cross-Domain-Policies' => 'none',
       'Referrer-Policy' => 'strict-origin-when-cross-origin',
       'Strict-Transport-Security' => 'max-age=31536000'
@@ -73,5 +72,7 @@ module Ifme
     config.to_prepare do
       Devise::Mailer.layout 'mailer'
     end
+
+    config.active_support.cache_format_version = 7.1
   end
 end
