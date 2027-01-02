@@ -27,6 +27,8 @@ describe AllyshipCreator do
       before { described_class.perform(params) }
 
       it 'does not accept it for the recipient' do
+        expect(Allyships::AllianceNotifier).not_to receive(:perform)
+
         described_class.perform(params)
 
         expect(user.reload.allyships.first).to be_pending_from_ally
@@ -42,6 +44,13 @@ describe AllyshipCreator do
 
         expect(user.reload.allyships.first).to be_accepted
         expect(ally.reload.allyships.first).to be_accepted
+      end
+
+      it 'does not notify again once accepted' do
+        described_class.perform(current_user: ally, ally_id: user.id)
+        expect(Allyships::AllianceNotifier).not_to receive(:perform)
+
+        described_class.perform(params)
       end
     end
 
