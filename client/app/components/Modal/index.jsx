@@ -1,7 +1,7 @@
 /* eslint-disable react/jsx-props-no-spreading */
 // @flow
 import React, {
-  useState, useRef, type Node, useEffect,
+  useState, useRef, type Node, useEffect, useLayoutEffect,
 } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTimes } from '@fortawesome/free-solid-svg-icons/faTimes';
@@ -52,6 +52,8 @@ export const Modal = (props: Props): Node => {
   );
   const [modalHasFocus, setModalHasFocus] = useState(true);
   const modalEl = useRef(null);
+  const bodyEl = useRef<?HTMLDivElement>(null);
+  const [isOverflowing, setIsOverflowing] = useState(false);
 
   const toggleOpen = () => {
     const documentBody = ((document.body: any): HTMLBodyElement);
@@ -67,6 +69,33 @@ export const Modal = (props: Props): Node => {
   };
 
   useFocusTrap(modalEl, open);
+
+  // The box fits its content until the body has to scroll, then it takes up
+  // most of the screen. It stays that size while open so it can't flicker.
+  useLayoutEffect(() => {
+    const node = bodyEl.current;
+    if (!open || !node) return undefined;
+    setIsOverflowing(false);
+    const measure = () => {
+      if (node.scrollHeight > node.clientHeight) setIsOverflowing(true);
+    };
+    measure();
+    // content can arrive or grow later, e.g. forms and images
+    const observer = new MutationObserver(measure);
+    observer.observe(node, {
+      attributes: true,
+      characterData: true,
+      childList: true,
+      subtree: true,
+    });
+    node.addEventListener('load', measure, true);
+    window.addEventListener('resize', measure);
+    return () => {
+      observer.disconnect();
+      node.removeEventListener('load', measure, true);
+      window.removeEventListener('resize', measure);
+    };
+  }, [open, body]);
 
   useEffect(
     () => () => {
@@ -109,7 +138,7 @@ export const Modal = (props: Props): Node => {
   );
 
   const displayModalBody = () => (
-    <div id="modalDesc" className={css.modalBoxBody}>
+    <div id="modalDesc" className={css.modalBoxBody} ref={bodyEl}>
       {Utils.renderContent(body)}
     </div>
   );
@@ -128,7 +157,9 @@ export const Modal = (props: Props): Node => {
       role="button"
     >
       <div
-        className={`modal ${css.modalBox}`}
+        className={`modal ${css.modalBox} ${
+          isOverflowing ? css.modalBoxFull : ''
+        }`}
         role="dialog"
         aria-labelledby="modalTitle"
         aria-describedby="modalDesc"
