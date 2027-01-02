@@ -348,7 +348,7 @@ id:
       cancel_secret_share: Batalkan Berbagi Rahasia
       link_copied: Tautan Berbagi Rahasia disalin ke papan klip
       link_info: Tautan Berbagi Rahasia dibuat
-      info: Siapa pun yang memiliki tautan ini dapat melihat halaman ini
+      info: Siapa pun yang memiliki tautan ini dapat melihat halaman ini selama 24 jam, kecuali dibatalkan lebih awal
       info_public: >-
         Anda melihat ini melalui tautan pribadi. Tolong jangan bagikan halaman
         ini tanpa persetujuan penulis.

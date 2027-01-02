@@ -345,7 +345,7 @@ nb:
       cancel_secret_share: Avbryt Hemmelig deling
       link_copied: Hemmelig sharelink kopiert til utklippstavlen
       link_info: Link til hemmelig deling opprettet
-      info: Alle med denne lenken kan se denne siden
+      info: Alle med denne lenken kan se denne siden i 24 timer, med mindre delingen avbrytes før det
       info_public: >-
         Du ser på dette via en privat lenke. Ikke del denne siden uten
         forfatterens samtykke.
