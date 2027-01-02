@@ -36,6 +36,8 @@ class NotificationMailer < ApplicationMailer
 
   def notification_email(recipientid, data)
     data = ActiveSupport::HashWithIndifferentAccess.new(JSON.parse(data))
+    # Comment types carry the model name, e.g. comment_on_Moment
+    data[:type] = data[:type].to_s.downcase
     recipient = User.where(id: recipientid).first
 
     if can_comment_notify(data, recipient)

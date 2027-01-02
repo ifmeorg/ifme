@@ -249,7 +249,7 @@ describe 'NotificationMailer' do
           commentid: 2,
           comment: 'my_comment',
           cutoff: false,
-          type: 'comment_on_moment',
+          type: 'comment_on_Moment',
           uniqueid: 'some_unique_id'
         }.to_json
       end
@@ -297,7 +297,7 @@ describe 'NotificationMailer' do
       'update_meeting' => %w[about],
       'remove_meeting' => [],
       'join_meeting' => [],
-      'comment_on_moment' => []
+      'comment_on_Moment' => []
     }.each do |type, kept|
       it "keeps only description links in #{type}" do
         expect(linked_fields(type)).to eq(kept)
