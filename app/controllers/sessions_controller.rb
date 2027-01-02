@@ -12,12 +12,11 @@ class SessionsController < Devise::SessionsController
 
   private
 
+  # A language chosen while signed out follows the user into their account.
+  # With no usable choice, what the account already has stays.
   def set_user_locale
-    current_user.update(locale: cookies[:locale]) unless default_locale?
-  end
-
-  def default_locale?
-    cookies[:locale].eql?(I18n.default_locale)
+    chosen = cookies[:locale]
+    current_user.update(locale: chosen) if I18n.locale_available?(chosen)
   end
 
   def check_recaptcha
