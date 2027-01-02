@@ -174,4 +174,10 @@ describe('InputTag', () => {
     await user.click(screen.getByText(inputTagProps.label));
     expect(screen.getByRole('combobox')).toHaveFocus();
   });
+
+  it('does not focus the text box when its accordion header is clicked', async () => {
+    const { user } = setup(getComponent({ accordion: true }));
+    await user.click(screen.getByText(inputTagProps.label));
+    expect(screen.getByRole('combobox')).not.toHaveFocus();
+  });
 });
