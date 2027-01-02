@@ -44,12 +44,33 @@ describe 'SecretShares', type: :request do
 
   describe 'GET show' do
     context 'secret share is valid' do
-      let(:moment) { create(:moment, :with_user, :with_secret_share) }
+      let(:moment) do
+        create(:moment, :with_user, :with_secret_share, :with_published_at)
+      end
 
       it 'renders page' do
         get secret_share_path(id: moment.secret_share_identifier)
 
         expect(response).to be_successful
+      end
+    end
+
+    {
+      'the moment is a draft' => ->(m) { m.update_columns(published_at: nil) },
+      'the author is banned' => ->(m) { m.user.update_columns(banned: true) }
+    }.each do |state, change|
+      context "when #{state}" do
+        let(:moment) do
+          create(:moment, :with_user, :with_secret_share, :with_published_at)
+        end
+
+        it 'returns not found' do
+          change.call(moment)
+
+          get secret_share_path(id: moment.secret_share_identifier)
+
+          expect(response).to have_http_status(:not_found)
+        end
       end
     end
 

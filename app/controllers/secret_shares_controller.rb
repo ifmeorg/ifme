@@ -6,7 +6,8 @@ class SecretSharesController < ApplicationController
   def show
     @moment = Moment.find_secret_share!(params[:id])
     @page_author = User.find(@moment.user_id)
-    raise ActiveRecord::RecordNotFound if @page_author.paused?
+    hidden = !@moment.published? || @page_author.paused? || @page_author.banned
+    raise ActiveRecord::RecordNotFound if hidden
 
     render 'moments/show'
   end
