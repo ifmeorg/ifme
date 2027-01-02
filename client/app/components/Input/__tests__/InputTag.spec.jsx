@@ -146,4 +146,20 @@ describe('InputTag', () => {
 
     expect(onChange).not.toHaveBeenCalled();
   });
+
+  it('keeps focus nearby when a tag is removed by keyboard', async () => {
+    const { user } = setup(component);
+    const input = screen.getByRole('combobox');
+    // select the second option so there are two tags to remove
+    await user.click(input);
+    await user.click(screen.getByRole('option'));
+    await user.tab();
+    const [first, second] = screen.getAllByRole('checkbox');
+    expect(first).toHaveFocus();
+
+    await user.keyboard(' ');
+    expect(second).toHaveFocus();
+    await user.keyboard(' ');
+    expect(input).toHaveFocus();
+  });
 });
