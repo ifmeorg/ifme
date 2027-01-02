@@ -303,4 +303,49 @@ describe 'NotificationMailer' do
       end
     end
   end
+
+  describe 'accounts that get no notifications' do
+    let(:sender) { create(:user2) }
+
+    def emails_to(user)
+      medication = create(:medication, :with_daily_reminder, user_id: user.id)
+      strategy = create(:strategy, :with_daily_reminder, user_id: user.id)
+      data = { type: 'new_ally_request', user: sender.name, uid: sender.uid }
+      [
+        NotificationMailer.take_medication(medication.take_medication_reminder),
+        NotificationMailer.refill_medication(medication.take_medication_reminder),
+        NotificationMailer.perform_strategy(strategy.perform_strategy_reminder),
+        NotificationMailer.meeting_reminder(create(:meeting), user),
+        NotificationMailer.notification_email(user.id, data.to_json)
+      ].map(&:message).grep_v(ActionMailer::Base::NullMail)
+    end
+
+    it 'emails an active account' do
+      expect(emails_to(create(:user1)).size).to eq(5)
+    end
+
+    { 'banned' => { banned: true },
+      'paused' => { paused_at: Time.zone.now } }.each do |state, attributes|
+      it "emails nothing to a #{state} account" do
+        user = create(:user1)
+
+        user.update!(attributes)
+
+        expect(emails_to(user)).to be_empty
+      end
+    end
+
+    it 'keeps sending reminders after one for a deleted account' do
+      deleted = create(:user1)
+      active = create(:user2)
+      [deleted, active].each do |user|
+        create(:medication, :with_daily_reminder, user_id: user.id)
+      end
+      deleted.destroy!
+
+      MedicationReminders.new.send_take_medication_reminder_emails
+
+      expect(ActionMailer::Base.deliveries.map(&:to)).to eq([[active.email]])
+    end
+  end
 end

@@ -16,7 +16,7 @@ class MeetingNotificationsService
 
   def handle_members
     members.each do |member|
-      next if member.id == current_user.id
+      next if member.id == current_user.id || !member.notifiable?
 
       send_member_notification(member, notification_data)
     end

@@ -82,10 +82,12 @@ class Comment < ApplicationRecord
 
   # Notify MeetingMembers except for commenter that there is a new comment
   def handle_meeting(association, creator)
-    MeetingMember.joins(:user)
+    MeetingMember.includes(:user)
                  .where(meeting_id: commentable_id)
                  .where.not(user_id: creator.id)
                  .find_each do |member|
+      next unless member.user&.notifiable?
+
       data = notification_data(creator, association, type, unique_id(type))
       send_notification(data, notifications!(data, member.user_id),
                         member.user_id)
@@ -129,7 +131,7 @@ class Comment < ApplicationRecord
   end
 
   def send_notification!(creator, association, user_id)
-    return if User.find(user_id).nil?
+    return unless User.find_by(id: user_id)&.notifiable?
 
     data = notification_data(creator, association, type, unique_id(type))
     send_notification(data, notifications!(data, user_id), user_id)

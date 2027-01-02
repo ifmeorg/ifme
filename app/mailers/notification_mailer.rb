@@ -22,6 +22,8 @@ class NotificationMailer < ApplicationMailer
   end
 
   def meeting_reminder(meeting, member)
+    return unless member.notifiable?
+
     @meeting = meeting
     @member = member
 
@@ -39,6 +41,7 @@ class NotificationMailer < ApplicationMailer
     # Comment types arrive capitalized, e.g. comment_on_Moment
     data[:type] = data[:type].to_s.downcase
     recipient = User.where(id: recipientid).first
+    return unless recipient&.notifiable?
 
     if can_comment_notify(data, recipient)
       comment_notify(data, recipient)

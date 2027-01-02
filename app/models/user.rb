@@ -141,6 +141,10 @@ class User < ApplicationRecord
     paused_at.present?
   end
 
+  def notifiable?
+    !banned && !paused?
+  end
+
   def pause!
     return if paused?
 
@@ -272,6 +276,13 @@ class User < ApplicationRecord
       attrs[:refresh_token] = access_token.credentials.refresh_token
     end
     user.update!(attrs)
+  end
+
+  protected
+
+  # Paused accounts still get these, as they must sign in to resume
+  def send_devise_notification(notification, *args)
+    super unless banned
   end
 
   private

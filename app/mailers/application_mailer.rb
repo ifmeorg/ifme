@@ -13,6 +13,9 @@ class ApplicationMailer < ActionMailer::Base
   before_action :load_logo_inline
 
   def reminder_mailer(model, subject_text)
+    # A deleted account leaves its reminders behind
+    return unless model.user&.notifiable?
+
     @model = model
     @user = @model.user
     subject = I18n.t(subject_text, name: @model.name)
@@ -20,8 +23,7 @@ class ApplicationMailer < ActionMailer::Base
   end
 
   def can_comment_notify(data, recipient)
-    can_notify(recipient, 'comment_notify') && can_comment(data) &&
-      !recipient.banned && !recipient.paused?
+    can_notify(recipient, 'comment_notify') && can_comment(data)
   end
 
   def comment_notify(data, recipient)
