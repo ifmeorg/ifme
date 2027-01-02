@@ -4,7 +4,6 @@ import type { Node } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCheck } from '@fortawesome/free-solid-svg-icons/faCheck';
 import { faTimes } from '@fortawesome/free-solid-svg-icons/faTimes';
-import { I18n } from 'libs/i18n';
 import { Utils } from 'utils';
 import { InputCheckbox } from 'components/Input/InputCheckbox';
 import css from './InputSwitch.scss';
@@ -40,7 +39,8 @@ export function InputSwitch({
   };
 
   const onKeyDown = (e: SyntheticKeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Enter') {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
       toggleChecked();
     }
   };
@@ -75,7 +75,7 @@ export function InputSwitch({
       role="switch"
       aria-checked={checked}
       tabIndex={0}
-      aria-label={checked ? I18n.t('yes_text') : I18n.t('no_text')}
+      aria-label={label}
     >
       {displaySwitchIcon()}
     </div>

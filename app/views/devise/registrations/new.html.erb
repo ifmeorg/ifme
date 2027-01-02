@@ -38,6 +38,7 @@
     <div class="smallMarginTop">
       <%= react_component 'Input', props: {
         type: 'password',
+        autoComplete: 'new-password',
         name: 'user[password]',
         id: 'user_password',
         label: t('devise.password'),
@@ -49,6 +50,7 @@
     <div class="smallMarginTop">
       <%= react_component 'Input', props: {
         type: 'password',
+        autoComplete: 'new-password',
         name: 'user[password_confirmation]',
         id: 'user_password_confirmation',
         label: t('devise.registrations.placeholders.repeat_password'),

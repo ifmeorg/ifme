@@ -86,6 +86,7 @@ vi:
       remove: Gỡ bỏ
       report: Báo cáo
     form:
+      no_matches: 'Không có kết quả phù hợp'
       email: Email
       location: Vị trí
       description: Mô tả

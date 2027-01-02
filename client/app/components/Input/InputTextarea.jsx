@@ -71,6 +71,8 @@ export type Props = {
   hasError?: Function,
   myRef?: any,
   dark?: boolean,
+  label?: string,
+  error?: boolean,
 };
 
 type PellEditor = {
@@ -79,7 +81,7 @@ type PellEditor = {
 
 export function InputTextarea(props: Props): Node {
   const {
-    id, name, value: propValue, required, hasError, myRef, dark,
+    id, name, value: propValue, required, hasError, myRef, dark, label, error,
   } = props;
   const [value, setValue] = useState<string>(
     DOMPurify.sanitize(propValue) || '',
@@ -97,11 +99,15 @@ export function InputTextarea(props: Props): Node {
     }
   };
 
-  const onFocus = () => {
+  const onFocus = (e: SyntheticFocusEvent<HTMLElement>) => {
     if (required && hasError) {
       hasError(false);
     }
-    if (editorRef.current) {
+    // Only forward focus arriving from outside, otherwise the toolbar buttons
+    // and Shift+Tab can never leave the text area.
+    const fromInside = e.relatedTarget
+      && e.currentTarget.contains((e.relatedTarget: any));
+    if (e.target === e.currentTarget && !fromInside && editorRef.current) {
       editorRef.current.getElementsByClassName('editorContent')[0].focus();
     }
   };
@@ -159,6 +165,13 @@ export function InputTextarea(props: Props): Node {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  useEffect(() => {
+    const content = editorRef.current?.querySelector('.editorContent');
+    if (!content) return;
+    if (label) content.setAttribute('aria-label', label);
+    content.setAttribute('aria-invalid', String(!!error));
+  }, [label, error]);
+
   return (
     <div
       id={id}
@@ -168,6 +181,8 @@ export function InputTextarea(props: Props): Node {
       onPaste={onPaste}
       tabIndex={0}
       role="textbox"
+      aria-label={label}
+      aria-invalid={!!error}
       ref={editorRef}
     >
       <div className={`editor ${css.editor}`} />

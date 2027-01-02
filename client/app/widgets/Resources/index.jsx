@@ -46,7 +46,7 @@ const sortAlpha = (checkboxes: Checkbox[]): Checkbox[] =>
     return aLabel > bLabel ? 1 : 0;
   });
 
-const getPopularTags = () => {
+const getPopularTags = (onSelect: (label: string) => void) => {
   const tags = [
     'addiction',
     'android',
@@ -82,17 +82,12 @@ const getPopularTags = () => {
       normal
       label={I18n.t(`pages.resources.tags.${tag}`)}
       key={tag}
-      onClick={() => {
-        window.location.href = `/resources?filter[]=${tag.replace(
-          /_/g,
-          '%20',
-        )}`;
-      }}
+      onClick={() => onSelect(tag.replace(/_/g, ' '))}
     />
   ));
 };
 
-const infoDescription = (
+const infoDescription = (onSelect: (label: string) => void) => (
   <center className={css.marginBottom}>
     {I18n.t('pages.resources.description')}
     <p>
@@ -105,7 +100,7 @@ const infoDescription = (
     <div className={`${css.tinyTitle} ${css.smallMarginBottom}`}>
       {I18n.t('pages.resources.popular_tags')}
     </div>
-    <p>{getPopularTags()}</p>
+    <p>{getPopularTags(onSelect)}</p>
   </center>
 );
 
@@ -208,6 +203,17 @@ export const Resources = ({
     setCheckboxes(updatedBoxes);
   };
 
+  // a popular tag replaces the current filters
+  const showOnly = (tagLabel: string) => {
+    setCheckboxes(
+      checkboxes.map((box: Checkbox) => ({
+        ...box,
+        checked: box.label.toLowerCase() === tagLabel,
+      })),
+    );
+    searchRef.current?.scrollIntoView();
+  };
+
   const onClick = () => {
     const updatedResourcesDisplayed = Math.min(
       filteredResources.length - resourcesDisplayed,
@@ -251,7 +257,7 @@ export const Resources = ({
 
   return (
     <>
-      {infoDescription}
+      {infoDescription(showOnly)}
       <div ref={searchRef} className={css.search}>
         <InputTag
           id="resourceTags"

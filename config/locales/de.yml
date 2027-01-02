@@ -87,6 +87,7 @@ de:
       remove: Entfernen
       report: Melden
     form:
+      no_matches: 'Keine Treffer'
       email: E-Mail
       location: Ort
       description: Beschreibung

@@ -15,6 +15,7 @@
     <div class="smallMarginTop">
       <%= react_component 'Input', props: {
         type: 'password',
+        autoComplete: 'current-password',
         name: 'user[password]',
         id: 'user_password',
         label: t('devise.password'),

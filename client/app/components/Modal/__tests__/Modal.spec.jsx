@@ -503,4 +503,36 @@ describe('Modal', () => {
       expect(screen.getByRole('dialog')).toHaveClass('modalBoxFull');
     });
   });
+
+  describe('focus and keyboard', () => {
+    const setup = async () => {
+      render(
+        <Modal element="Hello" body={<input aria-label="field" />} title={title} />,
+      );
+      const trigger = screen.getByRole('button', { name: 'Hello' });
+      trigger.focus();
+      await userEvent.keyboard('{Enter}');
+      return trigger;
+    };
+
+    it('moves focus into a modal dialog', async () => {
+      await setup();
+      const dialog = screen.getByRole('dialog');
+      expect(dialog).toHaveAttribute('aria-modal', 'true');
+      expect(dialog).toHaveFocus();
+    });
+
+    it('keeps Shift+Tab inside the dialog', async () => {
+      await setup();
+      await userEvent.tab({ shift: true });
+      expect(screen.getByRole('textbox', { name: 'field' })).toHaveFocus();
+    });
+
+    it('closes on Escape and returns focus to the trigger', async () => {
+      const trigger = await setup();
+      fireEvent.keyDown(document.body, { key: 'Escape' });
+      expect(screen.queryByRole('dialog')).toBeNull();
+      expect(trigger).toHaveFocus();
+    });
+  });
 });

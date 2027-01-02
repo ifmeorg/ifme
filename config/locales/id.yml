@@ -86,6 +86,7 @@ id:
       remove: Hapus
       report: Laporkan
     form:
+      no_matches: 'Tidak ada yang cocok'
       email: Email
       location: Lokasi
       description: Deskripsi

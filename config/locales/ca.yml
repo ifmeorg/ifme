@@ -86,6 +86,7 @@ ca:
       remove: Elimina
       report: Denuncia
     form:
+      no_matches: 'Cap coincidència'
       email: Correu electrònic
       location: Ubicació
       description: Descripció

@@ -8,19 +8,21 @@ export type Props = {
   name?: string,
   options: Option[],
   value?: any,
+  ariaLabel?: string,
 };
 
 export function InputRadioGroup({
   name,
   options,
   value: propValue,
+  ariaLabel,
 }: Props): Node {
   return (
-    <div role="radiogroup" className={css.wrapper}>
+    <div role="radiogroup" aria-label={ariaLabel} className={css.wrapper}>
       {options.map((option: Option) => (
         <div key={option.value} className={css.content}>
           <label className={css.label} htmlFor={option.id}>
-            {option.value}
+            {option.label}
             <input
               type="radio"
               id={option.id}

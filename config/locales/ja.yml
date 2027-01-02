@@ -86,6 +86,7 @@ ja:
       remove: '外す'
       report: '報告'
     form:
+      no_matches: '一致する項目はありません'
       email: 'メールアドレス'
       location: '場所'
       description: '説明'

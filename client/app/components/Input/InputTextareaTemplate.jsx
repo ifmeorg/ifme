@@ -20,6 +20,8 @@ export type Props = {
   dark?: boolean,
   options?: Option[],
   myRef?: any,
+  label?: string,
+  error?: boolean,
 };
 
 export const InputTextareaTemplate = ({
@@ -31,6 +33,8 @@ export const InputTextareaTemplate = ({
   dark,
   options: optionsProp,
   myRef,
+  label,
+  error,
 }: Props): Node => {
   const selectedOption = optionsProp && optionsProp.find((opt) => opt.selected);
   const [value, setValue] = useState<string | void>(
@@ -90,6 +94,8 @@ export const InputTextareaTemplate = ({
         hasError={hasError}
         myRef={mergeRefs(textareaRef, myRef)}
         dark={dark}
+        label={label}
+        error={error}
       />
     </>
   );

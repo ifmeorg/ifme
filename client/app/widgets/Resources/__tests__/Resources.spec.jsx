@@ -281,4 +281,30 @@ describe('Resources', () => {
       screen.getAllByRole('checkbox').map((checkbox) => checkbox.value),
     ).toEqual(['blog', 'texting']);
   });
+
+  it('filters in place when a popular tag is chosen', async () => {
+    const history = { replace: jest.fn() };
+    render(
+      <Resources
+        keywords={['blog']}
+        resources={[
+          ...resourcesData,
+          {
+            name: 'Therapy list',
+            link: 'https://example.com',
+            tags: ['therapy'],
+            languages: ['en'],
+          },
+        ]}
+        history={history}
+      />,
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'therapy' }));
+
+    expect(screen.getAllByRole('article')).toHaveLength(1);
+    expect(history.replace).toHaveBeenLastCalledWith({
+      pathname: '/resources',
+      search: '?filter[]=therapy',
+    });
+  });
 });

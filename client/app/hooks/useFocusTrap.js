@@ -24,7 +24,13 @@ export const useFocusTrap = (
         return;
       }
 
-      if (e.shiftKey && document.activeElement === firstFocusableElement) {
+      if (!firstFocusableElement) return;
+
+      if (
+        e.shiftKey
+        && (document.activeElement === firstFocusableElement
+          || document.activeElement === element)
+      ) {
         lastFocusableElement.focus();
         e.preventDefault();
       } else if (

@@ -103,7 +103,7 @@ export type Props = {
   uncheckedValue?: any,
   min?: number,
   max?: number,
-  autoComplete?: 'on' | 'off',
+  autoComplete?: 'on' | 'off' | 'current-password' | 'new-password',
   options?: Option[],
   checkboxes?: Checkbox[],
   onError?: Function,

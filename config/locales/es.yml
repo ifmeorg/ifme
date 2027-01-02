@@ -86,6 +86,7 @@ es:
       remove: Remover
       report: Informe
     form:
+      no_matches: 'Sin coincidencias'
       email: Correo electrónico
       location: Ubicación
       description: Descripción

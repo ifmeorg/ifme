@@ -86,6 +86,7 @@ it:
       remove: Rimuovi
       report: Rapporto
     form:
+      no_matches: 'Nessun risultato'
       email: EMail
       location: Luogo
       description: Descrizione

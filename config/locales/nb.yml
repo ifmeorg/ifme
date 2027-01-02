@@ -86,6 +86,7 @@ nb:
       remove: Fjern
       report: Rapportere
     form:
+      no_matches: 'Ingen treff'
       email: E-post
       location: Plassering
       description: Beskrivelse

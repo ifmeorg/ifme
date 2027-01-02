@@ -86,6 +86,7 @@ tr:
       remove: Kaldırın
       report: Şikâyet edin
     form:
+      no_matches: 'Eşleşme yok'
       email: E-posta
       location: Konum
       description: Açıklama
