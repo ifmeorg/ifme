@@ -4,6 +4,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { InputMocks } from 'mocks/InputMocks';
 import { InputPassword } from 'components/Input/InputPassword';
+import DefaultInput from 'components/Input';
 
 const { id, name, label } = InputMocks.inputPasswordProps;
 
@@ -138,5 +139,22 @@ describe('InputPassword', () => {
     const input = screen.getByLabelText(label);
     expect(input).toHaveAttribute('autocomplete', 'new-password');
     expect(input).toHaveAttribute('aria-invalid', 'true');
+  });
+
+  // the Rails views render the default export, not InputPassword
+  it('passes autoComplete through the default Input export', () => {
+    render(
+      <DefaultInput
+        type="password"
+        id="password"
+        name="password"
+        label="Password"
+        autoComplete="new-password"
+      />,
+    );
+    expect(screen.getByLabelText('Password')).toHaveAttribute(
+      'autocomplete',
+      'new-password',
+    );
   });
 });

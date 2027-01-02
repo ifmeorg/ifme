@@ -447,9 +447,8 @@ describe('Modal', () => {
         const { container } = render(component);
         expect(container.querySelector('.modalBackdrop')).toBeInTheDocument();
         expect(screen.getByRole('dialog')).toBeInTheDocument();
-        await userEvent.hover(screen.getByRole('dialog'));
 
-        await userEvent.click(container.querySelector('.modalBackdrop'));
+        await userEvent.click(screen.getByRole('dialog'));
         expect(container.querySelector('.modalBackdrop')).toBeInTheDocument();
         expect(screen.getByRole('dialog')).toBeInTheDocument();
       });
@@ -534,5 +533,23 @@ describe('Modal', () => {
       expect(screen.queryByRole('dialog')).toBeNull();
       expect(trigger).toHaveFocus();
     });
+  });
+
+  it('closes on the first click outside, without the mouse entering it', async () => {
+    const { container } = render(<Modal element="Hello" body="Hi" open />);
+    await userEvent.click(container.querySelector('.modalBackdrop'));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('stays open when a drag from inside ends outside', async () => {
+    const { container } = render(<Modal element="Hello" body="Hi" open />);
+    await userEvent.pointer([
+      { keys: '[MouseLeft>]', target: screen.getByText('Hi') },
+      { target: container.querySelector('.modalBackdrop') },
+      { keys: '[/MouseLeft]' },
+    ]);
+    // browsers send the click to the backdrop, the two points' shared parent
+    fireEvent.click(container.querySelector('.modalBackdrop'));
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
   });
 });

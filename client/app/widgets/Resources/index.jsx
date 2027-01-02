@@ -77,14 +77,11 @@ const getPopularTags = (onSelect: (label: string) => void) => {
     'women_of_colour',
   ];
 
-  return tags.map((tag) => (
-    <Tag
-      normal
-      label={I18n.t(`pages.resources.tags.${tag}`)}
-      key={tag}
-      onClick={() => onSelect(tag.replace(/_/g, ' '))}
-    />
-  ));
+  // resources carry translated tags, so select by what the tag says
+  return tags.map((tag) => {
+    const label = I18n.t(`pages.resources.tags.${tag}`);
+    return <Tag normal label={label} key={tag} onClick={() => onSelect(label)} />;
+  });
 };
 
 const infoDescription = (onSelect: (label: string) => void) => (
@@ -208,7 +205,7 @@ export const Resources = ({
     setCheckboxes(
       checkboxes.map((box: Checkbox) => ({
         ...box,
-        checked: box.label.toLowerCase() === tagLabel,
+        checked: box.label.toLowerCase() === tagLabel.toLowerCase(),
       })),
     );
     searchRef.current?.scrollIntoView();
