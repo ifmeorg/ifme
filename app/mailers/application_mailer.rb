@@ -20,7 +20,8 @@ class ApplicationMailer < ActionMailer::Base
   end
 
   def can_comment_notify(data, recipient)
-    can_notify(recipient, 'comment_notify') && can_comment(data)
+    can_notify(recipient, 'comment_notify') && can_comment(data) &&
+      !recipient.banned && !recipient.paused?
   end
 
   def comment_notify(data, recipient)

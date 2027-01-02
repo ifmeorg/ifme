@@ -433,11 +433,33 @@ describe 'Comments', type: :request do
       expect_email_to_owner("/meetings/#{meeting.id}", 'commented:')
     end
 
-    it 'is not sent to someone who turned comment emails off' do
-      owner.update!(comment_notify: false)
+    {
+      'who turned comment emails off' => { comment_notify: false },
+      'who is banned' => { banned: true },
+      'whose account is paused' => { paused_at: Time.zone.now }
+    }.each do |description, attributes|
+      it "is not sent to a meeting member #{description}" do
+        meeting = create(:meeting)
+        [author, owner].each do |person|
+          create(:meeting_member, meeting:, user: person)
+        end
+        owner.update!(attributes)
 
-      comment_on(create(:moment, :with_published_at, user: owner,
-                                                     viewers: [author.id]))
+        comment_on(meeting)
+
+        expect(response).to have_http_status(:ok)
+        expect(ActionMailer::Base.deliveries).to be_empty
+      end
+    end
+
+    it 'skips a meeting member whose account was deleted' do
+      meeting = create(:meeting)
+      [author, owner].each do |person|
+        create(:meeting_member, meeting:, user: person)
+      end
+      owner.destroy!
+
+      comment_on(meeting)
 
       expect(response).to have_http_status(:ok)
       expect(ActionMailer::Base.deliveries).to be_empty
