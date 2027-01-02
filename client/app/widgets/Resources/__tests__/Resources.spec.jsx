@@ -307,4 +307,29 @@ describe('Resources', () => {
       search: '?filter[]=therapy',
     });
   });
+
+  // the server sends translated tags, e.g. 'self-care' for self_care
+  it('filters by a popular tag whose translation differs from its key', async () => {
+    render(
+      <Resources
+        keywords={[]}
+        resources={[
+          ...resourcesData,
+          {
+            name: 'Self care list',
+            link: 'https://example.com',
+            tags: ['self-care'],
+            languages: ['en'],
+          },
+        ]}
+      />,
+    );
+    // popular tags come before the ones listed under each resource
+    await userEvent.click(
+      screen.getAllByRole('button', { name: 'self-care' })[0],
+    );
+
+    expect(screen.getAllByRole('article')).toHaveLength(1);
+    expect(screen.getByRole('checkbox', { name: 'self-care' })).toBeChecked();
+  });
 });

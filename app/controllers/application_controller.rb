@@ -29,10 +29,16 @@ class ApplicationController < ActionController::Base
     Time.use_zone(timezone, &)
   end
 
+  # The cookie's locale, or the default if it names one we don't have.
+  def browser_locale
+    cookie = cookies[:locale]
+    I18n.locale_available?(cookie) ? cookie : I18n.default_locale
+  end
+
   # The locale known without loading the user. It also restores the previous
   # locale afterwards, so one request's choice can't reach the next.
   def with_request_locale(&)
-    I18n.with_locale(cookies[:locale].presence || I18n.default_locale, &)
+    I18n.with_locale(browser_locale, &)
   end
 
   def set_locale
@@ -54,7 +60,7 @@ class ApplicationController < ActionController::Base
   end
 
   def locale
-    current_user&.locale || cookies[:locale] || I18n.default_locale
+    current_user&.locale || browser_locale
   end
 
   def configure_for_account_update(common)

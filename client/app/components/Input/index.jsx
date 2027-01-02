@@ -1,4 +1,5 @@
 // @flow
+/* eslint-disable react/jsx-props-no-spreading */
 import React, { useState } from 'react';
 import type { Node } from 'react';
 import { InputTextarea } from 'components/Input/InputTextarea';
@@ -349,72 +350,4 @@ export const Input = ({
   );
 };
 
-export default ({
-  id,
-  type,
-  name,
-  info,
-  value,
-  label,
-  ariaLabel,
-  placeholder,
-  readOnly,
-  disabled,
-  required,
-  minLength,
-  maxLength,
-  options,
-  min,
-  max,
-  myRef,
-  dark,
-  large,
-  small,
-  checked,
-  checkboxes,
-  uncheckedValue,
-  formNoValidate,
-  accordion,
-  accordionOpen,
-  googleAPIKey,
-  onClick,
-  onChange,
-  onError,
-  copyOnClick,
-  error,
-}: Props): Node => (
-  <Input
-    id={id}
-    type={type}
-    name={name}
-    info={info}
-    value={value}
-    label={label}
-    ariaLabel={ariaLabel}
-    placeholder={placeholder}
-    readOnly={readOnly}
-    disabled={disabled}
-    required={required}
-    minLength={minLength}
-    maxLength={maxLength}
-    options={options}
-    min={min}
-    max={max}
-    myRef={myRef}
-    dark={dark}
-    large={large}
-    small={small}
-    checked={checked}
-    checkboxes={checkboxes}
-    uncheckedValue={uncheckedValue}
-    formNoValidate={formNoValidate}
-    accordion={accordion}
-    accordionOpen={accordionOpen}
-    googleAPIKey={googleAPIKey}
-    onClick={onClick}
-    onChange={onChange}
-    onError={onError}
-    copyOnClick={copyOnClick}
-    error={error}
-  />
-);
+export default (props: Props): Node => <Input {...props} />;

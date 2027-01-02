@@ -32,7 +32,6 @@ type ModalPropsExtended = Props & {
 
 export type State = {
   open: boolean,
-  modalHasFocus: boolean,
 };
 
 export const Modal = (props: Props): Node => {
@@ -50,9 +49,9 @@ export const Modal = (props: Props): Node => {
   const [isInteractive, setIsInteractive] = useState(
     !!(element && typeof element === 'object' && element.type === 'button'),
   );
-  const [modalHasFocus, setModalHasFocus] = useState(true);
   const modalEl = useRef(null);
   const bodyEl = useRef<?HTMLDivElement>(null);
+  const pressedBackdrop = useRef(false);
   const [isOverflowing, setIsOverflowing] = useState(false);
 
   const toggleOpen = () => {
@@ -165,9 +164,16 @@ export const Modal = (props: Props): Node => {
     </div>
   );
 
-  const handleClick = () => {
-    if (modalHasFocus) return;
-    toggleOpen();
+  // close only when the press and the release are both outside the dialog, so
+  // that dragging a text selection out of it doesn't
+  const handleMouseDown = (event: SyntheticMouseEvent<HTMLDivElement>) => {
+    pressedBackdrop.current = event.target === event.currentTarget;
+  };
+
+  const handleClick = (event: SyntheticMouseEvent<HTMLDivElement>) => {
+    if (pressedBackdrop.current && event.target === event.currentTarget) {
+      toggleOpen();
+    }
   };
 
   const displayModalBox = () => (
@@ -175,6 +181,7 @@ export const Modal = (props: Props): Node => {
     // eslint-disable-next-line jsx-a11y/click-events-have-key-events
     <div
       className={`modalBackdrop ${css.modalBackdrop}`}
+      onMouseDown={handleMouseDown}
       onClick={handleClick}
       tabIndex={-1}
       role="button"
@@ -188,9 +195,6 @@ export const Modal = (props: Props): Node => {
         aria-labelledby={title ? 'modalTitle' : undefined}
         tabIndex={-1}
         aria-describedby="modalDesc"
-        onMouseOver={() => setModalHasFocus(true)}
-        onMouseLeave={() => setModalHasFocus(false)}
-        onFocus={() => setModalHasFocus(true)}
         ref={modalEl}
       >
         {displayModalHeader()}
