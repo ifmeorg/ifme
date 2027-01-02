@@ -68,7 +68,7 @@ class MeetingNotificationsService
 
   def notification_data
     return remove_meeting_data if type == 'remove_meeting'
-    return unless %w[update_meeting new_meeting].include?(type)
+    return unless %w[update_meeting new_meeting join_meeting].include?(type)
 
     new_or_update_meeting_data
   end
