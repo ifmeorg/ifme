@@ -36,13 +36,13 @@ module Meetings
 
     def set_meeting
       @meeting = Meeting.friendly.find(params[:meeting_id])
-      @meeting_member = @meeting.meeting_member(current_user)
     rescue ActiveRecord::RecordNotFound
       redirect_to_path(groups_path)
     end
 
     def set_meeting_member
       @meeting_member = @meeting.meeting_member(current_user)
+      redirect_to_path(groups_path) unless @meeting_member
     end
 
     def create_event

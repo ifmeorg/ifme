@@ -275,11 +275,36 @@ describe "Meetings", type: :request do
       end
     end
 
+    context 'when a leader sends another group id' do
+      it 'does not move the meeting' do
+        leader = create(:user2, email: 'mover@example.com')
+        meeting = create(:meeting)
+        create(:group_member, group: meeting.group, user: leader, leader: true)
+        other_group = create(:group, name: 'other group')
+        sign_in leader
+
+        patch meeting_path(meeting.id), params: { meeting: { group_id: other_group.id } }
+
+        expect(meeting.reload.group_id).not_to eq(other_group.id)
+      end
+    end
+
     context 'when meeting is not found' do
       it 'redirecs to groups page' do
         patch(meeting_path('inexistent_id'), params: { id: 'inexistent_id' })
         expect(response).to redirect_to groups_path
       end
+    end
+  end
+
+  describe 'POST google_calendar_event' do
+    it 'does not upload a meeting the user has not joined' do
+      sign_in create(:user_oauth)
+      expect(CalendarUploader).not_to receive(:new)
+
+      post meeting_google_calendar_event_path(meeting_id: create(:meeting).id)
+
+      expect(response).to redirect_to(groups_path)
     end
   end
 

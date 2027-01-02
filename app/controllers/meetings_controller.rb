@@ -41,7 +41,7 @@ class MeetingsController < ApplicationController
   def update
     redirect_unless_leader_for(@meeting.group) && return
 
-    if @meeting.update(meeting_params)
+    if @meeting.update(meeting_params.except(:group_id))
       send_notification(@meeting, @meeting.members, 'update_meeting')
       flash[:autosave_clear_key] = autosave_key_for_path(meetings_path)
       redirect_to meeting_path(@meeting.slug)
