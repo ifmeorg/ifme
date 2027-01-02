@@ -257,7 +257,9 @@ export const Input = ({
           required={REQUIRED_POSSIBLE.includes(type) && required}
           info={info}
           error={error}
-          htmlFor={type === 'tag' ? `autosuggest-${id}` : id}
+          // inside an accordion the label is part of its header, where
+          // pointing at the field would steal focus on every open and close
+          htmlFor={type === 'tag' && !accordion ? `autosuggest-${id}` : id}
         />
       );
     }
