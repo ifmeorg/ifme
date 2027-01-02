@@ -20,7 +20,10 @@ class GroupsController < ApplicationController
   # GET /groups/1
   # GET /groups/1.json
   def show
-    @meetings = @group.meetings.includes(:leaders) if @group.members.include? current_user
+    is_member = @group.member?(current_user)
+    return redirect_to_path(groups_path) unless is_member || current_user.can_join_group?(@group)
+
+    @meetings = @group.meetings.includes(:leaders) if is_member
 
     @page_new = t('meetings.new') if @group.led_by?(current_user)
   end

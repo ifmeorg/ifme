@@ -19,6 +19,10 @@ module AllyConcern
     ally_groups.order(order) - groups
   end
 
+  def can_join_group?(group)
+    ally_groups.exists?(group.id)
+  end
+
   def mutual_allies?(user)
     ally?(user) && user.ally?(self)
   end

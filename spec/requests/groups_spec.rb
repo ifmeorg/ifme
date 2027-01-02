@@ -38,11 +38,28 @@ describe 'Groups', type: :request do
       context 'when the group exists' do
         let(:group) { create :group, name: 'test group name' }
 
-        it 'renders page with group' do
-          get group_path(id: group.id)
+        context 'when an accepted ally is a member of the group' do
+          it 'renders page with group' do
+            ally = create :user2
+            create :allyships_accepted, user_id: user.id, ally_id: ally.id
+            create :group_member, user_id: ally.id, group: group
 
-          expect(response).to have_http_status(:success)
-          expect(response.body).to include(group.name)
+            get group_path(id: group.id)
+
+            expect(response).to have_http_status(:success)
+            expect(response.body).to include(group.name)
+          end
+        end
+
+        context 'when no member of the group is an accepted ally' do
+          it 'redirects to the index without showing the group' do
+            create :group_member, user_id: create(:user2).id, group: group
+
+            get group_path(id: group.id)
+
+            expect(response).to redirect_to(groups_path)
+            expect(response.body).not_to include(group.description)
+          end
         end
 
         context 'when user is member of the group' do

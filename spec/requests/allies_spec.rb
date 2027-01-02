@@ -58,8 +58,9 @@ describe AlliesController do
       context 'with an existing ally request' do
         let!(:allyship) do
           Allyship.create(
-            user_id: user.id, ally_id: ally.id, status: :pending_from_ally
+            user_id: ally.id, ally_id: user.id, status: :pending_from_ally
           )
+          Allyship.find_by(user_id: user.id, ally_id: ally.id)
         end
 
         let!(:notification) do

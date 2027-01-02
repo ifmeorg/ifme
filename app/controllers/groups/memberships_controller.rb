@@ -6,29 +6,27 @@ module Groups
 
     # POST /groups/:group_id/membership
     def create
-      @group_member = GroupMember.create!(group_member_params)
-      @group = @group_member.group
-      GroupNotifier.new(@group, 'new_group_member', current_user)
-                   .send_notifications_to(@group.leaders)
+      @group = Group.find_by(id: params[:group_id])
+      return reject_join unless @group
+      return redirect_to_group if @group.member?(current_user)
+      return reject_join unless current_user.can_join_group?(@group)
 
-      flash[:notice] = t('groups.join.success')
-      redirect_to_group
+      join_group
     rescue StandardError
-      flash[:alert] = t('groups.join.group_not_exists')
-      redirect_to groups_path
+      reject_join
     end
 
     # DELETE /groups/:group_id/membership/
     def destroy
       my_id = current_user.id
       @group = Group.find_by(id: params[:group_id])
-      @group_member = find_group_member(my_id)
+      return redirect_to groups_path unless memberships_for(my_id).exists?
+
       # Cannot leave When you are the only leader
       if @group.leader_ids == [my_id]
         flash[:alert] = t('groups.leave.error')
       else
-        @group_member.destroy
-        flash[:notice] = notice_destroy(my_id)
+        flash[:notice] = notice_destroy(my_id, memberships_for(my_id).destroy_all)
       end
       redirect_to groups_path
     end
@@ -37,11 +35,9 @@ module Groups
     def kick
       member_id = params[:member_id]
       @group = Group.find_by(id: params[:group_id])
-      @group_member = find_group_member(member_id)
       # Cannot kick if you are not a leader (hacker prevention)
       if @group.leader_ids.include?(current_user.id)
-        @group_member.destroy
-        flash[:notice] = notice_destroy(member_id)
+        flash[:notice] = notice_destroy(member_id, memberships_for(member_id).destroy_all)
       else
         flash[:alert] = t('groups.leave.remove_member_error')
       end
@@ -50,8 +46,18 @@ module Groups
 
     private
 
-    def group_member_params
-      params.permit(:group_id).merge(user_id: current_user.id, leader: false)
+    def join_group
+      @group.group_members.create!(user: current_user, leader: false)
+      GroupNotifier.new(@group, 'new_group_member', current_user)
+                   .send_notifications_to(@group.leaders)
+
+      flash[:notice] = t('groups.join.success')
+      redirect_to_group
+    end
+
+    def reject_join
+      flash[:alert] = t('groups.join.group_not_exists')
+      redirect_to groups_path
     end
 
     def redirect_to_group
@@ -61,23 +67,20 @@ module Groups
       end
     end
 
-    def notice_destroy(id)
+    def notice_destroy(id, removed)
       if id == current_user.id
         t('groups.leave.success', group: @group.name)
       else
         t(
           'groups.leave.remove_member_success',
-          user: @group_member.user.name,
+          user: removed.first.user.name,
           group: @group.name
         )
       end
     end
 
-    def find_group_member(id)
-      GroupMember.find_by(
-        user_id: id,
-        group: @group
-      )
+    def memberships_for(id)
+      GroupMember.where(user_id: id, group: @group)
     end
   end
 end
