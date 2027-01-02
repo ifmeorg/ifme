@@ -119,6 +119,25 @@ describe 'Notification', type: :request do
     end
   end
 
+  describe '#fetch_notifications' do
+    let(:user) { create(:user1) }
+
+    before { sign_in user }
+
+    %w[Moment Moment_private Strategy Strategy_private Meeting].each do |kind|
+      it "links to the page with the new comment for comment_on_#{kind}" do
+        data = { type: "comment_on_#{kind}", typeid: 1, comment: 'hi' }
+        create(:notification, user:, data: data.to_json)
+
+        get fetch_notifications_notifications_path
+
+        path = "/#{kind.split('_').first.downcase.pluralize}/1"
+        expect(response.parsed_body['fetch_notifications'].first)
+          .to include(%(href="#{path}"))
+      end
+    end
+  end
+
   describe '#clear' do
     let(:user) { FactoryBot.create(:user1) }
     let(:other_user) { FactoryBot.create(:user2) }

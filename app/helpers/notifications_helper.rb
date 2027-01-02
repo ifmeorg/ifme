@@ -84,13 +84,7 @@ module NotificationsHelper
   end
 
   def comment_for_type(data)
-    if data[:type].include? 'moment'
-      comment_object('moment', data)
-    elsif data[:type].include? 'strategy'
-      comment_object('strategy', data)
-    elsif data[:type].include? 'meeting'
-      comment_object('meeting', data)
-    end
+    comment_object(data[:type].downcase[/moment|strategy|meeting/], data)
   end
 
   def notification_link(uniqueid, link, notification)
