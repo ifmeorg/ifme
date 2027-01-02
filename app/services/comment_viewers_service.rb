@@ -25,7 +25,7 @@ class CommentViewersService
   end
 
   def viewers
-    return unless @comment.visibility == 'private' && viewable?
+    return unless @owner && @comment.visibility == 'private' && viewable?
 
     I18n.t('shared.comments.visible_only_between_you_and',
            name: other_person.name)

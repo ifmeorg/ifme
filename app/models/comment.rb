@@ -33,8 +33,9 @@ class Comment < ApplicationRecord
 
   class << self
     def create_from!(params)
-      viewers = params[:viewers].blank? ? [] : [params[:viewers].to_i]
-      params[:visibility] = 'all' if params[:visibility].blank?
+      for_meeting = params[:commentable_type] == 'Meeting'
+      viewers = for_meeting || params[:viewers].blank? ? [] : [params[:viewers].to_i]
+      params[:visibility] = 'all' if for_meeting || params[:visibility].blank?
       Comment.create!(
         commentable_type: params[:commentable_type],
         commentable_id: params[:commentable_id],
