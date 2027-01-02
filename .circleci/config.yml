@@ -76,7 +76,7 @@ jobs:
           paths:
             - vendor/bundle
       - save_cache:
-          key: v3-yarn-{{ checksum "client/yarn.lock" }}
+          key: v3-yarn-{{ arch }}-{{ checksum "yarn.lock" }}-{{ checksum "client/yarn.lock" }}
           paths:
             - ~/.cache/yarn
             - client/node_modules
