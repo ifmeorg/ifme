@@ -17,7 +17,7 @@ const { BundleAnalyzerPlugin } = require('webpack-bundle-analyzer');
 const configPath = resolve('..', 'config');
 const devOrTestMode = process.env.NODE_ENV === 'development' || process.env.NODE_ENV === 'test';
 const { output } = webpackConfigLoader(configPath);
-const outputFilename = `[name]${devOrTestMode ? '-[contenthash]' : ''}`;
+const outputFilename = '[name]-[contenthash]';
 
 const cssLoaderWithModules = {
   loader: 'css-loader',
