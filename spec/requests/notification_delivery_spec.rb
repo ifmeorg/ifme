@@ -17,6 +17,18 @@ describe 'Notification email delivery', type: :request do
     expect { perform_enqueued_jobs }.to raise_error(Net::SMTPFatalError)
   end
 
+  it 'keeps email contents out of the job log' do
+    log = StringIO.new
+    allow(ActiveJob::Base).to receive(:logger)
+      .and_return(ActiveSupport::Logger.new(log))
+
+    NotificationMailer.notification_email(ally.id, 'private words')
+                      .deliver_later
+
+    expect(log.string).to include('Enqueued')
+    expect(log.string).not_to include('private words')
+  end
+
   it 'does not fail posting a comment' do
     moment = create(:moment, :with_published_at, user: ally, viewers: [user.id])
 
