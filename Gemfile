@@ -52,10 +52,6 @@ gem 'webpacker'
 gem 'selenium-webdriver', '~> 4.40.0'
 gem 'rubyzip', '~> 3.9'
 
-gem 'sidekiq', '6.5.10'
-gem 'sidekiq-middleware'
-gem 'sidekiq-failures'
-gem "sidekiq-cron", "~> 2.4"
 gem 'net-smtp', require: false
 gem "sprockets-rails"
 
