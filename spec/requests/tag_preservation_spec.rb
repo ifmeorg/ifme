@@ -53,6 +53,18 @@ describe 'Tag preservation', type: :request do
     it_behaves_like 'keeps the moment tags'
   end
 
+  context 'when editing a moment with a different tag selected' do
+    it 'saves the tags that were sent' do
+      new_mood = create(:mood, user: user)
+
+      patch moment_path(moment),
+            params: { moment: { category: [category.id], mood: [new_mood.id] },
+                      publishing: '1' }
+
+      expect(tags).to eq([[category], [new_mood], []])
+    end
+  end
+
   context 'when editing a moment with every tag deselected' do
     it 'removes the tags' do
       patch moment_path(moment),
