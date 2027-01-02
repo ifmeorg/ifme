@@ -3,6 +3,8 @@ class ReportMailer < ApplicationMailer
   default from: ENV.fetch('SMTP_FROM', nil)
 
   def reported_email(recipient, reportee)
+    return unless recipient.notifiable?
+
     @recipient = recipient
     @reportee = reportee
     mail(
@@ -12,6 +14,8 @@ class ReportMailer < ApplicationMailer
   end
 
   def reportee_email(recipient)
+    return unless recipient.notifiable?
+
     @recipient = recipient
     mail(
       to: @recipient.email,

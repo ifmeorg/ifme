@@ -249,7 +249,7 @@ describe 'NotificationMailer' do
           commentid: 2,
           comment: 'my_comment',
           cutoff: false,
-          type: 'comment_on_moment',
+          type: 'comment_on_Moment',
           uniqueid: 'some_unique_id'
         }.to_json
       end
@@ -260,6 +260,92 @@ describe 'NotificationMailer' do
       it { expect(email.body.encoded).to match(phrase_ally) }
       it { expect(email.body.encoded).to match(comment) }
       it { expect(email.body.encoded).to match(link) }
+    end
+  end
+
+  describe 'links in user-supplied fields' do
+    def link(field)
+      %(<a href="https://evil.example/#{field}">O'Brien & #{field}</a>)
+    end
+
+    let(:recipient) { create(:user) }
+    let(:group) { create(:group, name: link('group'), description: link('description')) }
+    let(:meeting) do
+      create(:meeting, group:, name: link('meeting'), description: link('about'),
+                       location: link('location'), date: link('date'), time: link('time'))
+    end
+
+    def email(type)
+      data = { type:, user: link('user'), group: group.name, group_id: group.id,
+               typename: meeting.name, typeid: meeting.id, comment: link('comment') }
+      NotificationMailer.notification_email(recipient.id, data.to_json)
+    end
+
+    def linked_fields(type)
+      html = Nokogiri::HTML(email(type).html_part.body.decoded)
+      html.css('a[href^="https://evil.example"]').map { |a| a['href'].split('/').last }
+    end
+
+    {
+      'accepted_ally_request' => [],
+      'new_group' => %w[description],
+      'new_group_member' => [],
+      'add_group_leader' => [],
+      'remove_group_leader' => [],
+      'new_meeting' => %w[about],
+      'update_meeting' => %w[about],
+      'remove_meeting' => [],
+      'join_meeting' => [],
+      'comment_on_Moment' => []
+    }.each do |type, kept|
+      it "keeps only description links in #{type}" do
+        expect(linked_fields(type)).to eq(kept)
+      end
+    end
+  end
+
+  describe 'accounts that get no notifications' do
+    let(:sender) { create(:user2) }
+
+    def emails_to(user)
+      medication = create(:medication, :with_daily_reminder, user_id: user.id)
+      strategy = create(:strategy, :with_daily_reminder, user_id: user.id)
+      data = { type: 'new_ally_request', user: sender.name, uid: sender.uid }
+      [
+        NotificationMailer.take_medication(medication.take_medication_reminder),
+        NotificationMailer.refill_medication(medication.take_medication_reminder),
+        NotificationMailer.perform_strategy(strategy.perform_strategy_reminder),
+        NotificationMailer.meeting_reminder(create(:meeting), user),
+        NotificationMailer.notification_email(user.id, data.to_json)
+      ].map(&:message).grep_v(ActionMailer::Base::NullMail)
+    end
+
+    it 'emails an active account' do
+      expect(emails_to(create(:user1)).size).to eq(5)
+    end
+
+    { 'banned' => { banned: true },
+      'paused' => { paused_at: Time.zone.now } }.each do |state, attributes|
+      it "emails nothing to a #{state} account" do
+        user = create(:user1)
+
+        user.update!(attributes)
+
+        expect(emails_to(user)).to be_empty
+      end
+    end
+
+    it 'keeps sending reminders after one for a deleted account' do
+      deleted = create(:user1)
+      active = create(:user2)
+      [deleted, active].each do |user|
+        create(:medication, :with_daily_reminder, user_id: user.id)
+      end
+      deleted.destroy!
+
+      MedicationReminders.new.send_take_medication_reminder_emails
+
+      expect(ActionMailer::Base.deliveries.map(&:to)).to eq([[active.email]])
     end
   end
 end

@@ -378,4 +378,91 @@ describe 'Comments', type: :request do
       end
     end
   end
+
+  describe 'emails about a new comment' do
+    let(:author) { create(:user1) }
+    let(:owner) { create(:user2) }
+
+    before do
+      make_mutual_allies(author, owner)
+      sign_in author
+    end
+
+    def comment_on(record, visibility: 'all')
+      post comments_path, params: { comment: {
+        commentable_type: record.class.name, commentable_id: record.id,
+        comment: 'kind words', visibility:
+      } }
+    end
+
+    def expect_email_to_owner(path, body)
+      expect(response).to have_http_status(:ok)
+      expect(ActionMailer::Base.deliveries.map(&:to)).to eq([[owner.email]])
+      html = ActionMailer::Base.deliveries.first.html_part.body.decoded
+      expect(html).to include(body, 'kind words', path)
+    end
+
+    %i[moment strategy].each do |kind|
+      let(kind) do
+        create(kind, :with_published_at, user: owner, viewers: [author.id])
+      end
+
+      it "is sent for a #{kind}" do
+        comment_on(send(kind))
+
+        expect_email_to_owner("/#{kind.to_s.pluralize}/#{send(kind).id}",
+                              'commented:')
+      end
+
+      it "is sent for a private comment on a #{kind}" do
+        comment_on(send(kind), visibility: 'private')
+
+        expect_email_to_owner("/#{kind.to_s.pluralize}/#{send(kind).id}",
+                              'commented privately:')
+      end
+    end
+
+    it 'is sent to the other members of a meeting' do
+      meeting = create(:meeting)
+      [author, owner].each do |person|
+        create(:meeting_member, meeting:, user: person)
+      end
+
+      comment_on(meeting)
+
+      expect_email_to_owner("/meetings/#{meeting.id}", 'commented:')
+    end
+
+    {
+      'who turned comment emails off' => { comment_notify: false },
+      'who is banned' => { banned: true },
+      'whose account is paused' => { paused_at: Time.zone.now }
+    }.each do |description, attributes|
+      it "is not sent to a meeting member #{description}" do
+        meeting = create(:meeting)
+        [author, owner].each do |person|
+          create(:meeting_member, meeting:, user: person)
+        end
+        owner.update!(attributes)
+
+        comment_on(meeting)
+
+        expect(response).to have_http_status(:ok)
+        expect(ActionMailer::Base.deliveries).to be_empty
+      end
+    end
+
+    it 'skips a meeting member whose account was deleted' do
+      meeting = create(:meeting)
+      [author, owner].each do |person|
+        create(:meeting_member, meeting:, user: person)
+      end
+      owner.destroy!
+
+      comment_on(meeting)
+
+      expect(response).to have_http_status(:ok)
+      expect(ActionMailer::Base.deliveries).to be_empty
+    end
+  end
 end

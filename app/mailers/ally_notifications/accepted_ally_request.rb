@@ -17,7 +17,8 @@ module AllyNotifications
     end
 
     def message
-      I18n.t('mailers.accepted_ally_request.message', ally_name: @data[:user])
+      I18n.t('mailers.accepted_ally_request.message',
+             ally_name: ERB::Util.html_escape(@data[:user]))
     end
   end
 end

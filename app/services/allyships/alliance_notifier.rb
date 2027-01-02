@@ -15,6 +15,8 @@ module Allyships
     end
 
     def perform
+      return unless User.find_by(id: ally_id)&.notifiable?
+
       create_notification
       trigger_pusher
       send_notification_mailer

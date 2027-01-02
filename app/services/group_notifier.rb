@@ -8,7 +8,7 @@ class GroupNotifier
   end
 
   def send_notifications_to(recipients)
-    recipients.each do |recipient|
+    recipients.select(&:notifiable?).each do |recipient|
       create_notification(recipient)
       push_notifications(recipient)
       send_email_notification(recipient)

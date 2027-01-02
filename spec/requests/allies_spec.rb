@@ -105,6 +105,21 @@ describe AlliesController do
         end
       end
 
+      context 'with a request that the user sent' do
+        let!(:allyship) do
+          Allyship.create(
+            user_id: user.id, ally_id: ally.id, status: :pending_from_ally
+          )
+        end
+
+        it 'does not accept it or notify anyone' do
+          expect { subject }.not_to change(Notification, :count)
+          expect(allyship.reload).to be_pending_from_ally
+          expect(allyship.inverses.first).to be_pending_from_user
+          expect(response).to redirect_to allies_path
+        end
+      end
+
       context 'with no existing allyship request' do
         let(:notification_type) { 'new_ally_request' }
 
