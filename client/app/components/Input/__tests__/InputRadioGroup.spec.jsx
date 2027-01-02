@@ -15,8 +15,21 @@ describe('InputRadioGroup', () => {
     );
     const radioGroup = screen.getByRole('radiogroup');
     expect(radioGroup).toBeInTheDocument();
-    const defaultOption = screen.getByRole('radio', { name: `${value}` });
+    const defaultOption = screen.getByRole('radio', { name: options[0].label });
     expect(defaultOption).toBeInTheDocument();
     expect(defaultOption.defaultChecked).toEqual(true);
+  });
+
+  it('names the group and shows option labels', () => {
+    render(
+      <InputRadioGroup
+        id={id}
+        name={name}
+        ariaLabel="Units"
+        options={[{ id: 'a', value: 'mg', label: 'Milligrams' }]}
+      />,
+    );
+    expect(screen.getByRole('radiogroup', { name: 'Units' })).toBeInTheDocument();
+    expect(screen.getByRole('radio', { name: 'Milligrams' })).toBeInTheDocument();
   });
 });

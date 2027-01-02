@@ -15,6 +15,8 @@ export type Props = {
   required?: boolean,
   label?: string,
   hasError?: Function,
+  autoComplete?: string,
+  error?: boolean,
 };
 
 export type State = {
@@ -45,6 +47,8 @@ export function InputPassword({
   required,
   label,
   hasError,
+  autoComplete,
+  error,
 }: Props): Node {
   const [showText, setShowText] = useState<boolean>(false);
 
@@ -61,7 +65,8 @@ export function InputPassword({
         placeholder={placeholder}
         required={required}
         aria-label={label}
-        autoComplete="off"
+        autoComplete={autoComplete}
+        aria-invalid={!!error}
         className={inputCss.password}
         onFocus={() => onFocus(required, hasError)}
         onBlur={(e: SyntheticEvent<HTMLInputElement>) => onBlur(e, required, hasError)}

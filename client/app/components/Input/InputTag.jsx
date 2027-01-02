@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import type { Node } from 'react';
 import { useCombobox } from 'downshift';
+import { I18n } from 'libs/i18n';
 import { InputCheckbox } from 'components/Input/InputCheckbox';
 import type { Checkbox } from './utils';
 import inputCss from './Input.scss';
@@ -222,6 +223,13 @@ export function InputTag({
               </li>
             ))}
         </ul>
+        <div role="status">
+          {isOpen && inputValue.trim() && !suggestions.length ? (
+            <div className={css.noMatches}>
+              {I18n.t('common.form.no_matches')}
+            </div>
+          ) : null}
+        </div>
       </div>
       {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions */}
       <div

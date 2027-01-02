@@ -86,6 +86,7 @@ bg:
       remove: Премахни
       report: Докладвай
     form:
+      no_matches: 'Няма съвпадения'
       email: Имейл
       location: Местоположение
       description: Описание

@@ -86,6 +86,7 @@ pt-BR:
       remove: Remover
       report: Relatório
     form:
+      no_matches: 'Nenhum resultado'
       email: E-mail
       location: Localização
       description: Descrição

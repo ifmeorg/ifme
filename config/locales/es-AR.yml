@@ -87,6 +87,7 @@ es-AR:
       remove: Quitar
       report: Reportar
     form:
+      no_matches: 'Sin coincidencias'
       email: Correo electrónico
       location: Ubicación
       description: Descripción

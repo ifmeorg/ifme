@@ -162,4 +162,16 @@ describe('InputTag', () => {
     await user.keyboard(' ');
     expect(input).toHaveFocus();
   });
+
+  it('says when nothing matches', async () => {
+    const { user } = setup(component);
+    await user.type(screen.getByRole('combobox'), 'zzz');
+    expect(screen.getByText('No matches')).toBeInTheDocument();
+  });
+
+  it('focuses the text box when its label is clicked', async () => {
+    const { user } = setup(component);
+    await user.click(screen.getByText(inputTagProps.label));
+    expect(screen.getByRole('combobox')).toHaveFocus();
+  });
 });

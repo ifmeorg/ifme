@@ -86,6 +86,7 @@ ko:
       remove: 삭제
       report: 신고
     form:
+      no_matches: '일치하는 항목이 없습니다'
       email: Email
       location: 위치
       description: 설명

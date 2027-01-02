@@ -70,6 +70,28 @@ export const Modal = (props: Props): Node => {
 
   useFocusTrap(modalEl, open);
 
+  // move focus into the dialog, and give it back when the dialog goes away
+  useEffect(() => {
+    if (!open) return undefined;
+    const previous: any = document.activeElement;
+    const dialog: any = modalEl.current;
+    if (dialog && !dialog.contains(previous)) {
+      dialog.focus({ preventScroll: true });
+    }
+    return () => previous?.focus?.({ preventScroll: true });
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      // an open menu inside the dialog handles its own Escape first
+      if (event.key !== 'Escape' || event.defaultPrevented) return;
+      toggleOpen();
+    };
+    document.addEventListener('keydown', closeOnEscape);
+    return () => document.removeEventListener('keydown', closeOnEscape);
+  });
+
   // The box fits its content until the body has to scroll, then it takes up
   // most of the screen. It stays that size while open so it can't flicker.
   useLayoutEffect(() => {
@@ -149,10 +171,11 @@ export const Modal = (props: Props): Node => {
   };
 
   const displayModalBox = () => (
+    // Escape is handled on the document, wherever focus is
+    // eslint-disable-next-line jsx-a11y/click-events-have-key-events
     <div
       className={`modalBackdrop ${css.modalBackdrop}`}
       onClick={handleClick}
-      onKeyDown={(event) => handleKeyPress(event, 'Escape')}
       tabIndex={-1}
       role="button"
     >
@@ -161,12 +184,13 @@ export const Modal = (props: Props): Node => {
           isOverflowing ? css.modalBoxFull : ''
         }`}
         role="dialog"
-        aria-labelledby="modalTitle"
+        aria-modal="true"
+        aria-labelledby={title ? 'modalTitle' : undefined}
+        tabIndex={-1}
         aria-describedby="modalDesc"
         onMouseOver={() => setModalHasFocus(true)}
         onMouseLeave={() => setModalHasFocus(false)}
         onFocus={() => setModalHasFocus(true)}
-        onBlur={() => setModalHasFocus(false)}
         ref={modalEl}
       >
         {displayModalHeader()}

@@ -86,6 +86,7 @@ en:
       remove: Remove
       report: Report
     form:
+      no_matches: 'No matches'
       email: Email
       location: Location
       description: Description

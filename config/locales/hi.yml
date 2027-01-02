@@ -86,6 +86,7 @@ hi:
       remove: हटाना
       report: रिपोर्ट
     form:
+      no_matches: 'कोई मिलान नहीं'
       email: ईमेल
       location: स्थान
       description: विवरण

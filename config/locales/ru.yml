@@ -86,6 +86,7 @@ ru:
       remove: 'Убрать'
       report: 'Пожаловаться'
     form:
+      no_matches: 'Совпадений нет'
       email: 'Электронная почта'
       location: 'Место'
       description: 'Описание'

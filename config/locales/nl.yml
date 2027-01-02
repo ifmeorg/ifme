@@ -86,6 +86,7 @@ nl:
       remove: Verwijderen
       report: Verslag doen van
     form:
+      no_matches: 'Geen resultaten'
       email: E-mail
       location: Locatie
       description: Omschrijving

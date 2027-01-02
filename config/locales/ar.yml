@@ -86,6 +86,7 @@ ar:
       remove: إزالة
       report: إبلاغ
     form:
+      no_matches: 'لا توجد نتائج مطابقة'
       email: البريد الإلكتروني
       location: الموقع
       description: الوصف

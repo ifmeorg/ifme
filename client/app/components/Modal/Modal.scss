@@ -38,6 +38,10 @@
     max-height: 90vh;
     z-index: $z-index-front;
 
+    &:focus {
+      outline: none;
+    }
+
     &Full {
       width: 90vw;
       height: 90vh;

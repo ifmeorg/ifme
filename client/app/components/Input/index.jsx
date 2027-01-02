@@ -121,6 +121,8 @@ export const Input = ({
         hasError={(errorPresent: boolean) => hasError(errorPresent)}
         myRef={myRef}
         dark={dark}
+        label={label}
+        error={error}
       />
     );
   };
@@ -137,6 +139,8 @@ export const Input = ({
         dark={dark}
         options={options}
         myRef={myRef}
+        label={label}
+        error={error}
       />
     );
   };
@@ -201,7 +205,13 @@ export const Input = ({
   const displayRadio = () => {
     if (type === 'radio' && options) {
       return (
-        <InputRadioGroup name={name} id={id} value={value} options={options} />
+        <InputRadioGroup
+          name={name}
+          id={id}
+          value={value}
+          options={options}
+          ariaLabel={label || ariaLabel}
+        />
       );
     }
     return null;
@@ -247,7 +257,7 @@ export const Input = ({
           required={REQUIRED_POSSIBLE.includes(type) && required}
           info={info}
           error={error}
-          htmlFor={id}
+          htmlFor={type === 'tag' ? `autosuggest-${id}` : id}
         />
       );
     }
@@ -278,6 +288,8 @@ export const Input = ({
           placeholder={placeholder}
           required={required}
           label={label}
+          autoComplete={autoComplete}
+          error={error}
           hasError={(errorPresent: boolean) => hasError(errorPresent)}
         />
       );

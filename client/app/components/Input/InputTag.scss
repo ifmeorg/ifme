@@ -39,3 +39,12 @@
   border-radius: $size-4;
   font-weight: bold;
 }
+
+.noMatches {
+  @include setPadding($size-10, $size-10, $size-10, $size-10);
+
+  color: $black;
+  background: $white;
+  border-radius: $size-4;
+  box-shadow: $size-0 $size-2 $size-10 $black-10;
+}

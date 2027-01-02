@@ -130,4 +130,13 @@ describe('InputPassword', () => {
       });
     });
   });
+
+  it('passes on autocomplete and error state', () => {
+    render(
+      <InputPassword id={id} label={label} autoComplete="new-password" error />,
+    );
+    const input = screen.getByLabelText(label);
+    expect(input).toHaveAttribute('autocomplete', 'new-password');
+    expect(input).toHaveAttribute('aria-invalid', 'true');
+  });
 });

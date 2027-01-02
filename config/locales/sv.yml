@@ -86,6 +86,7 @@ sv:
       remove: Ta bort
       report: Rapportera
     form:
+      no_matches: 'Inga träffar'
       email: E-post
       location: Plats
       description: Beskrivning

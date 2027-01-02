@@ -45,4 +45,14 @@ describe('InputSwitch', () => {
       expect(screen.getByRole('checkbox')).not.toBeChecked();
     });
   });
+
+  it('is named after its setting and toggles with Space', async () => {
+    render(component);
+    const inputSwitch = screen.getByRole('switch', {
+      name: InputMocks.inputSwitchProps.label,
+    });
+    await userEvent.tab();
+    await userEvent.keyboard(' ');
+    expect(inputSwitch).toHaveAttribute('aria-checked', 'true');
+  });
 });

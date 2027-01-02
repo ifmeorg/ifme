@@ -27,6 +27,28 @@ describe('InputTextarea', () => {
     expect(editor).toBeInTheDocument();
   });
 
+  it('names the editor after its label', () => {
+    const { container } = render(
+      InputMocks.createInput(InputMocks.inputTextareaProps),
+    );
+    const { label } = InputMocks.inputTextareaProps;
+    expect(screen.getByRole('textbox', { name: label })).toBeInTheDocument();
+    expect(container.querySelector('.editorContent')).toHaveAttribute(
+      'aria-label',
+      label,
+    );
+  });
+
+  it('lets focus stay on the toolbar', () => {
+    const { container } = render(
+      InputMocks.createInput(InputMocks.inputTextareaProps),
+    );
+    const bold = screen.getByTitle('Bold');
+    bold.focus();
+    expect(bold).toHaveFocus();
+    expect(container.querySelector('.editorContent')).not.toHaveFocus();
+  });
+
   describe('editor', () => {
     it('initializes on mount', () => {
       const component = InputMocks.createInput(InputMocks.inputTextareaProps);
