@@ -11,6 +11,9 @@ class ApplicationController < ActionController::Base
   include TagsHelper
   include MostFocusHelper
 
+  # Wraps every other callback: checking who is signed in can time the session
+  # out, and Devise words that message in whatever locale is current.
+  prepend_around_action :with_request_locale
   protect_from_forgery with: :exception
   before_action :configure_permitted_parameters, if: :devise_controller?
   before_action :if_not_signed_in, unless: :devise_controller?
@@ -24,6 +27,12 @@ class ApplicationController < ActionController::Base
   def with_timezone(&)
     timezone = Time.find_zone(cookies[:timezone])
     Time.use_zone(timezone, &)
+  end
+
+  # The locale known without loading the user. It also restores the previous
+  # locale afterwards, so one request's choice can't reach the next.
+  def with_request_locale(&)
+    I18n.with_locale(cookies[:locale].presence || I18n.default_locale, &)
   end
 
   def set_locale
