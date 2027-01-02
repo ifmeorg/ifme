@@ -6,7 +6,6 @@ describe GroupNotifier do
   let(:type) { 'notifier' }
   let(:recipient) { build(:user) }
   let(:recipients) { [recipient] }
-  let(:new_notifications) { [build(:notification)] }
   let(:client) { double('client') }
   let(:mailer) { double('mailer') }
   let(:data) do
@@ -28,20 +27,18 @@ describe GroupNotifier do
   it 'creates push notifications' do
     allow(subject).to receive(:create_notification)
     allow(subject).to receive(:send_email_notification)
-    allow(Notification).to receive_message_chain(:where, :order).and_return(new_notifications)
-    allow(Pusher).to receive(:[]).with("private-#{recipient.id}").and_return(client)
-    expect(client).to receive(:trigger).with('new_notification', notifications: new_notifications)
+    expect(NotificationPush).to receive(:perform).with(recipient.id)
   end
 
   it 'sends email notifications' do
-    allow(subject).to receive(:push_notifications)
+    allow(NotificationPush).to receive(:perform)
     allow(subject).to receive(:create_notification)
     expect(NotificationMailer).to receive(:notification_email).with(recipient.id, data).and_return(mailer)
     expect(mailer).to receive(:deliver_now)
   end
 
   it 'creates notifications' do
-    allow(subject).to receive(:push_notifications)
+    allow(NotificationPush).to receive(:perform)
     allow(subject).to receive(:send_email_notification)
     expect(Notification).to receive(:create).with(user_id: recipient.id, uniqueid: "notifier_#{current_user.id}", data: data)
   end

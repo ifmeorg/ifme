@@ -10,7 +10,7 @@ class GroupNotifier
   def send_notifications_to(recipients)
     recipients.select(&:notifiable?).each do |recipient|
       create_notification(recipient)
-      push_notifications(recipient)
+      NotificationPush.perform(recipient.id)
       send_email_notification(recipient)
     end
   end
@@ -19,13 +19,6 @@ class GroupNotifier
 
   def send_email_notification(recipient)
     NotificationMailer.notification_email(recipient.id, data).deliver_now
-  end
-
-  def push_notifications(recipient)
-    notifications = Notification.where(user_id: recipient.id)
-                                .order('created_at ASC')
-    Pusher["private-#{recipient.id}"]
-      .trigger('new_notification', notifications:)
   end
 
   def create_notification(recipient)

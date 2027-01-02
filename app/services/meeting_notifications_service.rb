@@ -24,21 +24,9 @@ class MeetingNotificationsService
 
   private
 
-  def get_notifications(member, data)
-    Notification.create!(
-      user_id: member.id,
-      uniqueid:,
-      data:
-    )
-    Notification.where(user_id: member.id)
-                .order('created_at ASC').all
-  end
-
   def send_member_notification(member, data)
-    Pusher["private-#{member.id}"].trigger(
-      'new_notification',
-      notifications: get_notifications(member, data)
-    )
+    Notification.create!(user_id: member.id, uniqueid:, data:)
+    NotificationPush.perform(member.id)
     NotificationMailer.notification_email(member.id, data).deliver_now
   end
 
