@@ -34,10 +34,23 @@ export function InputMultiSelect({ id, checkboxes, label }: Props): Node {
   };
 
   const handleKeyDown = (event: SyntheticKeyboardEvent<HTMLDivElement>) => {
-    if (event.key !== 'Escape' || !opened) return;
-    event.preventDefault();
-    setOpened(false);
-    buttonRef.current?.focus();
+    if (!opened) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      setOpened(false);
+      buttonRef.current?.focus();
+    } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      const boxes = Array.from(
+        event.currentTarget.querySelectorAll('input[type="checkbox"]'),
+      );
+      const current = boxes.indexOf(document.activeElement);
+      const down = event.key === 'ArrowDown';
+      // wraps around; from the button, Up starts at the last option
+      let next = down ? current + 1 : current - 1;
+      if (current === -1 && !down) next = boxes.length - 1;
+      boxes[(next + boxes.length) % boxes.length].focus();
+    }
   };
 
   // close when keyboard focus moves elsewhere; clicks outside are handled below

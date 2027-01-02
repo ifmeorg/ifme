@@ -1,6 +1,6 @@
 // @flow
 /* eslint-disable react/jsx-props-no-spreading */
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import type { Node } from 'react';
 import { useCombobox } from 'downshift';
 import { InputCheckbox } from 'components/Input/InputCheckbox';
@@ -33,6 +33,10 @@ export function InputTag({
   );
   const [inputValue, setInputValue] = useState<string>('');
   const accessibleName = ariaLabel || placeholder;
+  const containerRef = useRef(null);
+  const selectedRef = useRef(null);
+  // position of a tag being removed by keyboard
+  const removedIndex = useRef<number>(-1);
 
   // follow the parent when it passes in a new list
   if (defaultCheckboxes !== previousDefault) {
@@ -53,6 +57,27 @@ export function InputTag({
     });
 
     setCheckboxes(newCheckboxes);
+  };
+
+  // removing a tag unmounts its checkbox, so hand focus to a neighbour
+  useEffect(() => {
+    const index = removedIndex.current;
+    if (index < 0) return;
+    removedIndex.current = -1;
+    const boxes = selectedRef.current?.querySelectorAll(
+      'input[type="checkbox"]',
+    );
+    const next = boxes?.[index]
+      || boxes?.[index - 1]
+      || containerRef.current?.querySelector('[role="combobox"]');
+    next?.focus();
+  }, [checkboxes]);
+
+  const onSelectedKeyDown = (e: SyntheticKeyboardEvent<HTMLDivElement>) => {
+    if (e.key !== ' ') return;
+    removedIndex.current = Array.from(
+      e.currentTarget.querySelectorAll('input[type="checkbox"]'),
+    ).indexOf(e.target);
   };
 
   const checkboxChange = (checkbox: { checked: boolean, id: string }) => {
@@ -159,7 +184,7 @@ export function InputTag({
   };
 
   return (
-    <div id={id}>
+    <div id={id} ref={containerRef}>
       <div className={`tagMenu ${css.tagMenu}`}>
         <input
           {...getInputProps({
@@ -198,7 +223,12 @@ export function InputTag({
             ))}
         </ul>
       </div>
-      <div className={css.tagCheckboxes}>
+      {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions */}
+      <div
+        className={css.tagCheckboxes}
+        ref={selectedRef}
+        onKeyDown={onSelectedKeyDown}
+      >
         {checkboxes.map((checkbox: Checkbox) => displayCheckbox(checkbox))}
       </div>
     </div>

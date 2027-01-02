@@ -86,4 +86,18 @@ describe('InputMultiSelect', () => {
     render(<InputMultiSelect id={id} label={label} checkboxes={[]} />);
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
   });
+
+  it('moves between options with the arrow keys', async () => {
+    const button = setup();
+    await userEvent.click(button);
+    const [first, second] = screen.getAllByRole('checkbox');
+    await userEvent.keyboard('{ArrowDown}');
+    expect(first).toHaveFocus();
+    await userEvent.keyboard('{ArrowDown}');
+    expect(second).toHaveFocus();
+    await userEvent.keyboard('{ArrowDown}');
+    expect(first).toHaveFocus();
+    await userEvent.keyboard('{ArrowUp}');
+    expect(second).toHaveFocus();
+  });
 });
