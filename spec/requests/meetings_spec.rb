@@ -332,6 +332,43 @@ describe "Meetings", type: :request do
     end
   end
 
+  describe 'private comments on a meeting' do
+    let(:author) { create(:user1) }
+    let(:reader) { create(:user2, email: 'reader@example.com') }
+    let(:meeting) { create(:meeting) }
+    let(:params) do
+      { commentable_type: 'Meeting', commentable_id: meeting.id, comment: 'aimed note',
+        visibility: 'private', viewers: reader.id }
+    end
+
+    before do
+      [author, reader].each do |person|
+        create(:group_member, group: meeting.group, user: person)
+        create(:meeting_member, meeting: meeting, user: person)
+      end
+    end
+
+    it 'saves a new one as visible to everyone' do
+      sign_in author
+
+      post comments_path, params: { comment: params }
+
+      expect(response).to have_http_status(:ok)
+      expect(Comment.last).to have_attributes(visibility: 'all', viewers: [])
+    end
+
+    it 'renders the page when one is already stored' do
+      Comment.create!(params.merge(comment_by: author.id, viewers: [reader.id]))
+
+      [author, reader].each do |person|
+        sign_in person
+        get meeting_path(meeting.id)
+
+        expect(response).to have_http_status(:ok)
+      end
+    end
+  end
+
   describe 'GET #join' do
     let(:user) { create(:user) }
     before { sign_in user }
