@@ -107,7 +107,19 @@ class Moment < ApplicationRecord
     Comment.comments_from(self)
   end
 
+  def strategies_visible_to(viewer)
+    shared_ids = strategies.viewable_by(viewer).map(&:id)
+    strategies.select { |s| s.user_id == user_id || shared_ids.include?(s.id) }
+  end
+
   private
+
+  def assignable_elements(klass, ids)
+    return super unless klass == Strategy
+
+    hidden = strategies.to_a - strategies.viewable_by(user)
+    Strategy.where(id: ids).viewable_by(user) | hidden
+  end
 
   def reset_crisis_prevention_if_significant_change
     return unless crisis_prevention_acknowledged?

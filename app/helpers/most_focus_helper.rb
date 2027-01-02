@@ -6,13 +6,13 @@ module MostFocusHelper
     data = get_data(data_type, user)
     return unless data.any?
 
-    filter_visible_data(data, data_type)
+    filter_visible_data(data, data_type, user)
   end
 
   private
 
-  def filter_visible_data(data, data_type)
-    visible_data = get_visible_data_for(data, data_type).map(&:id)
+  def filter_visible_data(data, data_type, user)
+    visible_data = get_visible_data_for(data, data_type, user).map(&:id)
     data = data.select { |h| visible_data.include? h }
 
     return unless data.any?
@@ -20,14 +20,14 @@ module MostFocusHelper
     top_three_focus(data)
   end
 
-  def get_visible_data_for(data, data_type)
+  def get_visible_data_for(data, data_type, user)
     case data_type
     when 'moods'
       Mood.where(id: data.uniq, visible: true)
     when 'categories'
       Category.where(id: data.uniq, visible: true)
     when 'strategies'
-      Strategy.where(id: data.uniq, visible: true)
+      Strategy.where(id: data.uniq, visible: true, user_id: user.id)
     end
   end
 

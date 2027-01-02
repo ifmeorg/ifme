@@ -41,20 +41,13 @@ class StrategiesController < ApplicationController
 
   # GET /strategies/new
   def new
-    @viewers = current_user.allies_by_status(:accepted)
     @strategy = Strategy.new
-    @categories = current_user.categories.is_visible.order('created_at DESC')
-    @category = Category.new
-    @strategy.build_perform_strategy_reminder
+    prepare_form
   end
 
   # GET /strategies/1/edit
   def edit
-    @viewers = current_user.allies_by_status(:accepted)
-    @categories = current_user.categories.is_visible
-                              .or(Category.where(id: @strategy.category_ids))
-                              .order('created_at DESC')
-    @category = Category.new
+    prepare_form
     PerformStrategyReminder.find_or_initialize_by(strategy_id: @strategy.id)
   end
 
@@ -62,8 +55,6 @@ class StrategiesController < ApplicationController
   # POST /strategies.json
   def create
     @strategy = Strategy.new(strategy_params.merge(user_id: current_user.id))
-    @viewers = current_user.allies_by_status(:accepted)
-    @category = Category.new
     @strategy.published_at = Time.zone.now if publishing?
     shared_create(@strategy)
   end
@@ -86,8 +77,6 @@ class StrategiesController < ApplicationController
   # PATCH/PUT /strategies/1
   # PATCH/PUT /strategies/1.json
   def update
-    @viewers = current_user.allies_by_status(:accepted)
-    @category = Category.new
     if publishing? && !@strategy.published?
       @strategy.published_at = Time.zone.now
     elsif saving_as_draft?
@@ -115,6 +104,17 @@ class StrategiesController < ApplicationController
   end
 
   private
+
+  def prepare_form
+    @viewers = current_user.allies_by_status(:accepted)
+    @categories = current_user.categories.is_visible
+                              .or(Category.where(id: @strategy.category_ids))
+                              .order(created_at: :desc)
+    @category = Category.new
+    return if @strategy.perform_strategy_reminder
+
+    @strategy.build_perform_strategy_reminder
+  end
 
   def quick_create_params(viewers)
     { user_id: current_user.id, comment: true, viewers:, visible: true,

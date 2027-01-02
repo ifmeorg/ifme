@@ -38,12 +38,12 @@ class MomentsController < ApplicationController
   # GET /moments/new
   def new
     @moment = Moment.new
-    set_association_variables!
+    prepare_form
   end
 
   # GET /moments/1/edit
   def edit
-    set_association_variables!
+    prepare_form
   end
 
   # POST /moments
@@ -129,7 +129,7 @@ class MomentsController < ApplicationController
                                    strategy: [])
   end
 
-  def set_association_variables!
+  def prepare_form
     visible_categories = current_user.categories.is_visible
     extra_categories = Category.where(id: @moment.category_ids)
 
@@ -157,13 +157,9 @@ class MomentsController < ApplicationController
   end
 
   def associated_strategies
-    # current_user's strategies and all viewable strategies from allies
-    strategy_ids = current_user.strategy_ids
-    Strategy.where(user: @viewers).find_each do |strategy|
-      strategy_ids << strategy.id if strategy.viewer?(current_user)
-    end
-    Strategy.is_visible.where(id: strategy_ids)
-            .or(Strategy.where(id: @moment.strategy_ids))
+    offered = Strategy.is_visible.viewable_by(current_user)
+    attached = @moment.strategies.viewable_by(current_user)
+    Strategy.where(id: (offered | attached).map(&:id))
             .order(created_at: :desc)
   end
 end

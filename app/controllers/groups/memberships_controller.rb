@@ -63,7 +63,7 @@ module Groups
     def redirect_to_group
       respond_to do |format|
         format.html { redirect_to group_path(@group) }
-        format.json { render :show, status: :created, location: @group }
+        format.json { head :created, location: group_path(@group) }
       end
     end
 

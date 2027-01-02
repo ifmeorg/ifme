@@ -113,7 +113,7 @@ class GroupsController < ApplicationController
         flash[:autosave_clear_key] = autosave_key_for_path(groups_path)
         redirect_to group_path(@group)
       end
-      format.json { render :show, status: :created, location: @group }
+      format.json { head :created, location: group_path(@group) }
     end
   end
 
