@@ -262,4 +262,46 @@ describe 'NotificationMailer' do
       it { expect(email.body.encoded).to match(link) }
     end
   end
+
+  describe 'links in user-supplied fields' do
+    def link(field)
+      %(<a href="https://evil.example/#{field}">O'Brien & #{field}</a>)
+    end
+
+    let(:recipient) { create(:user) }
+    let(:group) { create(:group, name: link('group'), description: link('description')) }
+    let(:meeting) do
+      create(:meeting, group:, name: link('meeting'), description: link('about'),
+                       location: link('location'), date: link('date'), time: link('time'))
+    end
+
+    def email(type)
+      data = { type:, user: link('user'), group: group.name, group_id: group.id,
+               typename: meeting.name, typeid: meeting.id, comment: link('comment') }
+      NotificationMailer.notification_email(recipient.id, data.to_json)
+    end
+
+    def linked_fields(type)
+      html = Nokogiri::HTML(email(type).html_part.body.decoded)
+      html.css('a[href^="https://evil.example"]').map { |a| a['href'].split('/').last }
+    end
+
+    # Descriptions are formatted text, so their links stay
+    {
+      'accepted_ally_request' => [],
+      'new_group' => %w[description],
+      'new_group_member' => [],
+      'add_group_leader' => [],
+      'remove_group_leader' => [],
+      'new_meeting' => %w[about],
+      'update_meeting' => %w[about],
+      'remove_meeting' => [],
+      'join_meeting' => [],
+      'comment_on_moment' => []
+    }.each do |type, kept|
+      it "keeps only description links in #{type}" do
+        expect(linked_fields(type)).to eq(kept)
+      end
+    end
+  end
 end

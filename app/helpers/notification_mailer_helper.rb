@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 module NotificationMailerHelper
+  include ERB::Util
+
   def comment_on_moment_subject(data)
     I18n.t(
       val('comment_on_moment_subject'),
@@ -28,11 +30,13 @@ module NotificationMailerHelper
   end
 
   def comment_body(data, key)
-    I18n.t(key, user: data['user'].to_s)
+    I18n.t(key, user: h(data['user']))
   end
 
   def comment_text(data, key)
-    I18n.t(key, comment: data['comment'].to_s)
+    # Comments are rich text, so escaping them would show their tags
+    comment = ActionController::Base.helpers.strip_tags(data['comment'].to_s)
+    I18n.t(key, comment:)
   end
 
   def comment_link(link)
@@ -47,8 +51,8 @@ module NotificationMailerHelper
     link_name = I18n.t('click_here')
     I18n.t(
       val('new_group_body'),
-      user: data['user'].to_s,
-      group: data['group'].to_s,
+      user: h(data['user']),
+      group: h(data['group']),
       description: Group.find_by(id: data['group_id']).description,
       link: link_to(link_name, group_url(data['group_id'])),
       code_of_conduct_link: link_to(t('navigation.code_of_conduct'),
@@ -76,7 +80,7 @@ module NotificationMailerHelper
     link_name = I18n.t('click_here')
     link = link_to(link_name, group_url(data['group_id']))
     I18n.t(val('add_remove_group_leader_body'),
-           group: data['group'].to_s,
+           group: h(data['group']),
            link:)
   end
 
@@ -100,11 +104,11 @@ module NotificationMailerHelper
     meeting = Meeting.find(data['typeid'])
     I18n.t(
       val('meeting_body'),
-      subject: new_meeting_subject(data),
+      subject: h(new_meeting_subject(data)),
       description: meeting.description,
-      location: meeting.location,
-      date: meeting.date,
-      time: meeting.time
+      location: h(meeting.location),
+      date: h(meeting.date),
+      time: h(meeting.time)
     )
   end
 
@@ -129,7 +133,7 @@ module NotificationMailerHelper
 
   def join_meeting_body(data)
     link = body_link(meeting_url(data['typeid']))
-    I18n.t(val('join_meeting_body'), meeting: data['typename'].to_s, link:)
+    I18n.t(val('join_meeting_body'), meeting: h(data['typename']), link:)
   end
 
   def val(key)
