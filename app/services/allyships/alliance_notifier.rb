@@ -18,7 +18,7 @@ module Allyships
       return unless User.find_by(id: ally_id)&.notifiable?
 
       create_notification
-      trigger_pusher
+      NotificationPush.perform(ally_id)
       send_notification_mailer
     end
 
@@ -26,19 +26,10 @@ module Allyships
       "#{pusher_type}_#{current_user.id}"
     end
 
-    def notifications
-      @notifications ||= Notification.where(user_id: ally_id).order(:created_at)
-    end
-
     def send_notification_mailer
       NotificationMailer
         .notification_email(ally_id, notification_data)
         .deliver_now
-    end
-
-    def trigger_pusher
-      Pusher["private-#{ally_id}"]
-        .trigger('new_notification', notifications:)
     end
 
     def create_notification

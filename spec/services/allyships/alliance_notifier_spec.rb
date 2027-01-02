@@ -31,22 +31,13 @@ describe Allyships::AllianceNotifier do
     let(:pusher_type) do
       'new_ally_request'
     end
-    let(:notifications) do
-      {
-        notifications: Notification.where(user_id: ally.id).order(:created_at)
-      }
-    end
-
     it 'creates the notification' do
       expect { subject }.to change(Notification, :count).by(1)
     end
 
     it 'triggers Pusher' do
-      mock_client = double('client')
-      Pusher.stub(:[]).with("private-#{ally.id}").and_return(mock_client)
-
-      expect(mock_client).to receive(:trigger)
-        .with('new_notification', notifications)
+      expect(Pusher).to receive(:trigger)
+        .with("private-#{ally.id}", 'new_notification', {})
         .once
 
       subject

@@ -89,8 +89,7 @@ class Comment < ApplicationRecord
       next unless member.user&.notifiable?
 
       data = notification_data(creator, association, type, unique_id(type))
-      send_notification(data, notifications!(data, member.user_id),
-                        member.user_id)
+      send_notification(data, member.user_id)
     end
   end
 
@@ -108,25 +107,15 @@ class Comment < ApplicationRecord
     }.to_json
   end
 
-  def notifications!(data, user_id)
-    Notification.create!(
-      user_id:,
-      uniqueid: unique_id(type),
-      data:
-    )
-    model_data = Notification.where(user_id:)
-    model_data.order('created_at')
-  end
-
   def notify_of_creation?(association)
     association.user_id != comment_by && association.viewers.include?(
       comment_by
     )
   end
 
-  def send_notification(data, notifications, user_id)
-    Pusher["private-#{user_id}"]
-      .trigger('new_notification', notifications:)
+  def send_notification(data, user_id)
+    Notification.create!(user_id:, uniqueid: unique_id(type), data:)
+    NotificationPush.perform(user_id)
     NotificationMailer.notification_email(user_id, data).deliver_now
   end
 
@@ -134,7 +123,7 @@ class Comment < ApplicationRecord
     return unless User.find_by(id: user_id)&.notifiable?
 
     data = notification_data(creator, association, type, unique_id(type))
-    send_notification(data, notifications!(data, user_id), user_id)
+    send_notification(data, user_id)
   end
 
   def type

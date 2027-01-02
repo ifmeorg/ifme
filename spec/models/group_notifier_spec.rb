@@ -33,15 +33,7 @@ describe GroupNotifier, '#send_notifications_to' do
   it 'pushes notifications' do
     stub_notification_mailer
 
-    notifications = double('notifications')
-    expect(Notification).to receive(:where)
-      .with(user_id: single_recipient.id) { notifications }
-    allow(notifications).to receive(:order) { notifications }
-    pusher = double('pusher')
-    expect(Pusher).to receive(:[])
-      .with("private-#{single_recipient.id}") { pusher }
-    expect(pusher).to receive(:trigger)
-      .with('new_notification', notifications: notifications)
+    expect(NotificationPush).to receive(:perform).with(single_recipient.id)
 
     notifier.send_notifications_to([single_recipient])
   end
