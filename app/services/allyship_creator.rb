@@ -32,7 +32,7 @@ class AllyshipCreator
   end
 
   def valid?
-    ally_id && current_user
+    ally_id && current_user && (allyship.nil? || allyship.pending_from_user?)
   end
 
   def pusher_type

@@ -23,6 +23,28 @@ describe AllyshipCreator do
       }
     end
 
+    context 'when the sender repeats their own request' do
+      before { described_class.perform(params) }
+
+      it 'does not accept it for the recipient' do
+        described_class.perform(params)
+
+        expect(user.reload.allyships.first).to be_pending_from_ally
+        expect(ally.reload.allyships.first).to be_pending_from_user
+      end
+    end
+
+    context 'when the recipient adds the sender' do
+      before { described_class.perform(params) }
+
+      it 'accepts both allyships' do
+        described_class.perform(current_user: ally, ally_id: user.id)
+
+        expect(user.reload.allyships.first).to be_accepted
+        expect(ally.reload.allyships.first).to be_accepted
+      end
+    end
+
     context 'when new request' do
       context 'when valid' do
         it 'creates 2 allyships' do

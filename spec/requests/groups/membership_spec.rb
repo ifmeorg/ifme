@@ -10,6 +10,7 @@ describe 'Membership', type: :request do
       it 'adds new member' do
         # Arrange
         leader_user = create :user2
+        create :allyships_accepted, user_id: current_user.id, ally_id: leader_user.id
         group_leader = create :group_member, user_id: leader_user.id, leader: true
         group = group_leader.group
 
@@ -21,6 +22,39 @@ describe 'Membership', type: :request do
         expect(flash[:notice]).to eq(
           'You have joined this group.'
         )
+      end
+    end
+
+    context 'when no member of the group is an accepted ally' do
+      let(:leader_user) { create :user2 }
+      let(:group) { create(:group_member, user_id: leader_user.id, leader: true).group }
+
+      it 'does not add a member' do
+        group
+
+        expect { post group_membership_path(group_id: group.id) }
+          .not_to change(GroupMember, :count)
+        expect(response).to redirect_to(groups_path)
+      end
+
+      it 'does not add a member while the ally request is pending' do
+        post add_allies_path, params: { ally_id: leader_user.id }
+        post add_allies_path, params: { ally_id: leader_user.id }
+
+        group
+
+        expect { post group_membership_path(group_id: group.id) }
+          .not_to change(GroupMember, :count)
+      end
+    end
+
+    context 'when already a member' do
+      it 'does not add a second membership' do
+        group = create(:group_member, user_id: current_user.id).group
+
+        expect { post group_membership_path(group_id: group.id) }
+          .not_to change(GroupMember, :count)
+        expect(response).to redirect_to(group_path(group))
       end
     end
 
@@ -58,6 +92,18 @@ describe 'Membership', type: :request do
       end
     end
 
+    context 'when the member has duplicate memberships' do
+      it 'removes all of them' do
+        group = create(:group_member, user_id: current_user.id, leader: true).group
+        another_user = create :user2
+        create_list :group_member, 2, user_id: another_user.id, leader: false, group: group
+
+        delete kick_group_membership_path(group_id: group.id, member_id: another_user.id)
+
+        expect(group.member?(another_user)).to be false
+      end
+    end
+
     context 'when current_user is not a leader' do
       it 'cannot kick another group member out' do
         # Arrange
@@ -79,6 +125,17 @@ describe 'Membership', type: :request do
   end
 
   describe '#leave' do
+    context 'when current_user is not a member' do
+      it 'redirects without claiming they left' do
+        group = create(:group_member, user_id: create(:user2).id, leader: true).group
+
+        delete group_membership_path(group_id: group.id)
+
+        expect(response).to redirect_to(groups_path)
+        expect(flash[:notice]).to be_nil
+      end
+    end
+
     context 'when current_user is not a leader' do
       it 'can leave group' do
         # Arrange
