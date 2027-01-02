@@ -39,7 +39,7 @@ class MeetingNotificationsService
       'new_notification',
       notifications: get_notifications(member, data)
     )
-    NotificationMailer.notification_email(member.id, data).deliver_now
+    NotificationMailer.notification_email(member.id, data).deliver_later
   end
 
   def remove_meeting_data

@@ -18,7 +18,7 @@ class GroupNotifier
   private
 
   def send_email_notification(recipient)
-    NotificationMailer.notification_email(recipient.id, data).deliver_now
+    NotificationMailer.notification_email(recipient.id, data).deliver_later
   end
 
   def push_notifications(recipient)

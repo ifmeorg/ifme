@@ -33,7 +33,7 @@ module Allyships
     def send_notification_mailer
       NotificationMailer
         .notification_email(ally_id, notification_data)
-        .deliver_now
+        .deliver_later
     end
 
     def trigger_pusher

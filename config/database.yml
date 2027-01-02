@@ -2,7 +2,8 @@ default: &default
   adapter: postgresql
   allow_concurrency: true
   encoding: unicode
-  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  # One more than the request threads, for the background job thread
+  pool: <%= Integer(ENV.fetch("RAILS_MAX_THREADS") { 5 }) + 1 %>
 development:
   <<: *default
   host: <%= ENV['PSQL_HOST'] || 'localhost' %>

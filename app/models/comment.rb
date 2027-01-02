@@ -127,7 +127,7 @@ class Comment < ApplicationRecord
   def send_notification(data, notifications, user_id)
     Pusher["private-#{user_id}"]
       .trigger('new_notification', notifications:)
-    NotificationMailer.notification_email(user_id, data).deliver_now
+    NotificationMailer.notification_email(user_id, data).deliver_later
   end
 
   def send_notification!(creator, association, user_id)

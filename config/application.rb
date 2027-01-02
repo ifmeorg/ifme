@@ -24,6 +24,10 @@ module Ifme
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 7.1
 
+    # No worker process is deployed, so jobs run on a thread in the web process
+    config.active_job.queue_adapter =
+      ActiveJob::QueueAdapters::AsyncAdapter.new(max_threads: 1)
+
     # Please, add to the `ignore` list any other `lib` subdirectories that do
     # not contain `.rb` files, or that should not be reloaded or eager loaded.
     # Common ones are `templates`, `generators`, or `middleware`, for example.

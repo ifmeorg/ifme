@@ -99,9 +99,9 @@ describe AlliesController do
             ally.id.to_s,
             data
           ).and_return(notification)
-          allow(notification).to receive(:deliver_now)
+          allow(notification).to receive(:deliver_later)
           subject
-          expect(notification).to have_received(:deliver_now)
+          expect(notification).to have_received(:deliver_later)
         end
       end
 

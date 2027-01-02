@@ -50,7 +50,7 @@ describe GroupNotifier, '#send_notifications_to' do
     email = double('email')
     expect(NotificationMailer).to receive(:notification_email)
       .with(single_recipient.id, expected_data) { email }
-    expect(email).to receive(:deliver_now)
+    expect(email).to receive(:deliver_later)
 
     notifier.send_notifications_to([single_recipient])
   end
@@ -58,7 +58,7 @@ describe GroupNotifier, '#send_notifications_to' do
   def stub_notification_mailer
     notification_email = double('notification_email')
     allow(NotificationMailer).to receive(:notification_email) { notification_email }
-    allow(notification_email).to receive(:deliver_now)
+    allow(notification_email).to receive(:deliver_later)
   end
 
   def expected_data

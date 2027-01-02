@@ -37,7 +37,7 @@ describe GroupNotifier do
     allow(subject).to receive(:push_notifications)
     allow(subject).to receive(:create_notification)
     expect(NotificationMailer).to receive(:notification_email).with(recipient.id, data).and_return(mailer)
-    expect(mailer).to receive(:deliver_now)
+    expect(mailer).to receive(:deliver_later)
   end
 
   it 'creates notifications' do

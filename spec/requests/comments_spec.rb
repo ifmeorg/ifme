@@ -389,10 +389,12 @@ describe 'Comments', type: :request do
     end
 
     def comment_on(record, visibility: 'all')
-      post comments_path, params: { comment: {
-        commentable_type: record.class.name, commentable_id: record.id,
-        comment: 'kind words', visibility:
-      } }
+      perform_enqueued_jobs do
+        post comments_path, params: { comment: {
+          commentable_type: record.class.name, commentable_id: record.id,
+          comment: 'kind words', visibility:
+        } }
+      end
     end
 
     def expect_email_to_owner(path, body)
