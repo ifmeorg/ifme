@@ -480,4 +480,27 @@ describe('Modal', () => {
       });
     });
   });
+
+  describe('sizing', () => {
+    const mockHeights = (scrollHeight: number, clientHeight: number) => {
+      jest
+        .spyOn(window.HTMLElement.prototype, 'scrollHeight', 'get')
+        .mockReturnValue(scrollHeight);
+      jest
+        .spyOn(window.HTMLElement.prototype, 'clientHeight', 'get')
+        .mockReturnValue(clientHeight);
+    };
+
+    it('fits its content when nothing scrolls', () => {
+      mockHeights(100, 100);
+      render(<Modal body={bodyText} title={title} open />);
+      expect(screen.getByRole('dialog')).not.toHaveClass('modalBoxFull');
+    });
+
+    it('fills the screen when the body overflows', () => {
+      mockHeights(200, 100);
+      render(<Modal body={bodyText} title={title} open />);
+      expect(screen.getByRole('dialog')).toHaveClass('modalBoxFull');
+    });
+  });
 });
