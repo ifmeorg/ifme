@@ -77,11 +77,14 @@ class Moment < ApplicationRecord
 
   attr_accessor :mood, :category, :strategy
 
+  def self.active_secret_share_condition
+    ['secret_share_identifier IS NOT NULL AND secret_share_expires_at > ?',
+     Time.current]
+  end
+
   def self.find_secret_share!(identifier)
-    find_by!(
-      # 'secret_share_expires_at > NOW()', TODO: Turn off temporarily
-      secret_share_identifier: identifier
-    )
+    where(active_secret_share_condition)
+      .find_by!(secret_share_identifier: identifier)
   end
 
   def viewers_array_data
@@ -97,8 +100,7 @@ class Moment < ApplicationRecord
   end
 
   def shared?
-    secret_share_identifier?
-    # && Time.zone.now < secret_share_expires_at TODO: Turn off temporarily
+    secret_share_identifier? && secret_share_expires_at&.future?
   end
 
   def comments

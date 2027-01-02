@@ -148,14 +148,14 @@ module MomentsHelper
   end
 
   def get_share_link_info(is_strategy, element)
-    return if is_strategy || element.secret_share_identifier.blank?
+    return if is_strategy || !element.shared?
 
     t('moments.secret_share.link_info')
   end
 
   def multiselect_filters
     {
-      'secret_share' => 'secret_share_identifier IS NOT NULL',
+      'secret_share' => Moment.active_secret_share_condition,
       'no_viewers' => { viewers: [] },
       'one_viewer' => 'length(viewers) > 0',
       'comments_enabled' => { comment: true },

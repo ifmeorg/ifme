@@ -493,6 +493,8 @@ describe MomentsHelper, type: :controller do
   end
 
   describe '#multiselect_hash' do
+    include ActiveSupport::Testing::TimeHelpers
+
     subject { controller.multiselect_hash }
 
     context 'when there are no moments and no filter params' do
@@ -538,6 +540,7 @@ describe MomentsHelper, type: :controller do
     end
 
     it 'contains the correct filters' do
+      freeze_time
       allow(controller).to receive(:current_user).and_return(user)
       expect(subject[:filters]).to eq({
         "comments_enabled" => { comment: true },
@@ -545,7 +548,7 @@ describe MomentsHelper, type: :controller do
         "no_viewers" => { viewers: [] },
         "one_viewer" => "length(viewers) > 0",
         "published" => "published_at IS NOT NULL",
-        "secret_share" => "secret_share_identifier IS NOT NULL",
+        "secret_share" => Moment.active_secret_share_condition,
       })
     end
   end

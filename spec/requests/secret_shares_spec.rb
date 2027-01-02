@@ -61,15 +61,68 @@ describe 'SecretShares', type: :request do
       end
     end
 
-    # TODO: temporarily disable
-    # context 'when secret share has expired' do
-    #   let(:moment) { create(:moment, :with_user, :with_expired_secret_share) }
-    #   it 'returns not found' do
-    #     get secret_share_path(id: moment.secret_share_identifier)
+    context 'when secret share has expired' do
+      let(:moment) { create(:moment, :with_user, :with_expired_secret_share) }
 
-    #     expect(response).to have_http_status(:not_found)
-    #   end
-    # end
+      it 'returns not found' do
+        get secret_share_path(id: moment.secret_share_identifier)
+
+        expect(response).to have_http_status(:not_found)
+      end
+    end
+  end
+
+  describe 'owner view' do
+    let(:user) { create(:user) }
+    let(:cancel_form) { %(action="#{secret_share_path(id: moment.id)}") }
+    let(:create_form) do
+      %(action="#{secret_shares_path(moment: moment.id)}")
+    end
+    let(:badge) do
+      %("share_link_info":"#{I18n.t('moments.secret_share.link_info')}")
+    end
+
+    before { sign_in user }
+
+    context 'with an active secret share' do
+      let!(:moment) do
+        create(:moment, :with_secret_share, :with_published_at, user: user)
+      end
+
+      it 'offers to cancel the link' do
+        get moment_path(moment)
+
+        expect(response.body).to include(cancel_form)
+        expect(response.body).not_to include(create_form)
+      end
+
+      it 'lists the moment as shared' do
+        get moments_path
+
+        expect(response.body).to include(badge)
+      end
+    end
+
+    context 'with an expired secret share' do
+      let!(:moment) do
+        create(:moment, :with_expired_secret_share, :with_published_at,
+               user: user)
+      end
+
+      it 'offers a new link instead of the expired one' do
+        get moment_path(moment)
+
+        expect(response.body).not_to include(moment.secret_share_identifier)
+        expect(response.body).not_to include(cancel_form)
+        expect(response.body).to include(create_form)
+      end
+
+      it 'does not list the moment as shared' do
+        get moments_path
+
+        expect(response.body).not_to include(badge)
+      end
+    end
   end
 
   describe 'DELETE' do
