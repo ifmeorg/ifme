@@ -23,7 +23,7 @@ module Groups
       return redirect_to groups_path unless memberships_for(my_id).exists?
 
       # Cannot leave When you are the only leader
-      if @group.leader_ids == [my_id]
+      if @group.leader_ids.uniq == [my_id]
         flash[:alert] = t('groups.leave.error')
       else
         flash[:notice] = notice_destroy(my_id, memberships_for(my_id).destroy_all)

@@ -174,6 +174,15 @@ describe 'Membership', type: :request do
         )
       end
 
+      it 'cannot leave when the only leader has duplicate memberships' do
+        group = group_member.group
+        create :group_member, user_id: current_user.id, leader: true, group: group
+
+        delete group_membership_path(group_id: group.id)
+
+        expect(group.reload.leaders).to include(current_user)
+      end
+
       it 'cannot leave the group when user is the only leader' do
         # Act
         delete group_membership_path(group_id: group_member.group.id)
