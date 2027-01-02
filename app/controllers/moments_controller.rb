@@ -61,8 +61,8 @@ class MomentsController < ApplicationController
       @moment.published_at = !saving_as_draft? && Time.zone.now
     end
     viewers = @moment.viewers_keeping_paused(moment_params[:viewers])
-    empty_array_for :mood, :strategy, :category
-    shared_update(@moment, moment_params.merge(viewers:))
+    tags = moment_params.reverse_merge(category: [], mood: [], strategy: [])
+    shared_update(@moment, tags.merge(viewers:))
   end
 
   # DELETE /moments/1

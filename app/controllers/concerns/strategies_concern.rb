@@ -4,7 +4,7 @@ module StrategiesConcern
 
   included do
     helper_method :publishing?, :saving_as_draft,
-                  :render_errors, :empty_array_for,
+                  :render_errors,
                   :premade_strategy
   end
 
@@ -18,12 +18,6 @@ module StrategiesConcern
 
   def render_errors(strategy)
     render json: strategy.errors, status: :unprocessable_entity
-  end
-
-  def empty_array_for(*symbols)
-    symbols.each do |symbol|
-      @strategy[symbol] = [] if strategy_params[symbol].nil? && @strategy.has_attribute?(symbol)
-    end
   end
 
   def premade_strategy

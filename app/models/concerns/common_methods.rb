@@ -16,15 +16,12 @@ module CommonMethods
 
   def elements_array_data(elements)
     elements.each do |element|
-      associated_elements = element.pluralize
+      values = send(element)
+      next if values.nil?
+
       klass = element.capitalize.constantize
-      if send(element).is_a?(Array)
-        element_ids = send(element).collect(&:to_i)
-        send("#{associated_elements}=",
-             klass.where(user_id:, id: element_ids))
-      else
-        send("#{associated_elements}=", klass.none)
-      end
+      element_ids = Array(values).map(&:to_i)
+      send("#{element.pluralize}=", klass.where(user_id:, id: element_ids))
     end
   end
 

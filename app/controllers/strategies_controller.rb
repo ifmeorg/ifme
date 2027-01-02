@@ -94,8 +94,8 @@ class StrategiesController < ApplicationController
       @strategy.published_at = nil
     end
     viewers = @strategy.viewers_keeping_paused(strategy_params[:viewers])
-    empty_array_for :category
-    shared_update(@strategy, strategy_params.merge(viewers:))
+    tags = strategy_params.reverse_merge(category: [])
+    shared_update(@strategy, tags.merge(viewers:))
   end
 
   # DELETE /strategies/1

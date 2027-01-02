@@ -169,4 +169,26 @@ describe Moment do
       end
     end
   end
+
+  describe 'saving categories' do
+    let(:user) { create(:user) }
+    let(:category) { create(:category, user: user) }
+    let(:record) do
+      create(:moment, user: user, category: [category.id])
+    end
+
+    let(:saved) { Moment.find(record.id) }
+
+    it 'keeps them when none are given' do
+      saved.save!
+
+      expect(saved.reload.categories).to eq([category])
+    end
+
+    it 'removes them when given an empty list' do
+      saved.update!(category: [])
+
+      expect(saved.reload.categories).to be_empty
+    end
+  end
 end
