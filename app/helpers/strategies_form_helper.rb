@@ -63,8 +63,7 @@ module StrategiesFormHelper
   end
 
   def build_strategy_publishing(strategy, edit)
-    checked = strategy.published?
-    checked = !strategy.published? if edit
+    checked = edit ? !strategy.published? : params[:publishing] == '0'
     checked = false if params[:bookmarked]
 
     build_switch_input('0', checked, '1')
@@ -105,8 +104,10 @@ module StrategiesFormHelper
 
   def category_checkboxes
     checkboxes = []
+    selected = nil
     @categories.each do |item|
-      checked = @strategy.categories.include?(item)
+      selected ||= @strategy.selected_ids('category')
+      checked = selected.include?(item.id)
 
       checked = item.slug == params[:category] if params[:category].present? && @strategy.new_record? && !checked
 

@@ -335,7 +335,7 @@ zh-TW:
       cancel_secret_share: 取消私密分享
       link_copied: 私密分享連結已複製到剪貼簿
       link_info: 已建立私密分享連結
-      info: 任何擁有此連結的人都可以看到此頁面
+      info: 任何擁有此連結的人都可以在 24 小時內查看此頁面，除非連結被提前取消
       info_public: >-
         您正透過私密連結檢視此內容。未經作者同意，請勿分享此頁面。
     form:

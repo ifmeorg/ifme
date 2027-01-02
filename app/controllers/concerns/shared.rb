@@ -42,6 +42,8 @@ module Shared
 
   private
 
+  def prepare_form; end
+
   def remove_model_objects(model_object)
     return if [Mood, Category, Strategy].include?(model_object.class)
 
@@ -95,11 +97,14 @@ module Shared
       redirect_to path
     end
     status = is_update ? :ok : :created
-    format.json { render :show, status:, location: model_object }
+    format.json { head status, location: path }
   end
 
   def format_failure(format, model_object, is_update)
-    format.html { render is_update ? :edit : :new }
+    format.html do
+      prepare_form
+      render is_update ? :edit : :new
+    end
     format.json do
       render json: model_object.errors,
              status: :unprocessable_entity

@@ -69,15 +69,8 @@ describe Moment do
       it { is_expected.to eq(moment) }
     end
 
-    # TODO: Skipped temporarily
-    xcontext 'when a secret share moment has expired' do
-      let(:moment) do
-        m = build(:moment, :with_user, :with_secret_share)
-        m.secret_share_expires_at = 1.day.ago
-        m.save!
-        m
-      end
-
+    context 'when a secret share moment has expired' do
+      let(:moment) { create(:moment, :with_user, :with_expired_secret_share) }
       subject { Moment.find_secret_share!(moment.secret_share_identifier) }
       specify { expect { subject }.to raise_error(ActiveRecord::RecordNotFound) }
     end
@@ -85,6 +78,46 @@ describe Moment do
     context 'when there is no secret share moment' do
       subject { Moment.find_secret_share!('foobar') }
       specify { expect { subject }.to raise_error(ActiveRecord::RecordNotFound) }
+    end
+  end
+
+  describe '#shared?' do
+    include ActiveSupport::Testing::TimeHelpers
+
+    before { freeze_time }
+
+    let(:identifier) { SecureRandom.uuid }
+    let(:expires_at) { 1.second.from_now }
+    let(:moment) do
+      create(:moment, :with_user, secret_share_identifier: identifier,
+                                  secret_share_expires_at: expires_at)
+    end
+    let(:found) { Moment.where(Moment.active_secret_share_condition) }
+
+    context 'before the expiry time' do
+      it { expect(moment).to be_shared }
+      it { expect(found).to include(moment) }
+    end
+
+    context 'at the expiry time' do
+      let(:expires_at) { Time.current }
+
+      it { expect(moment).not_to be_shared }
+      it { expect(found).not_to include(moment) }
+    end
+
+    context 'without an expiry time' do
+      before { moment.update_columns(secret_share_expires_at: nil) }
+
+      it { expect(moment).not_to be_shared }
+      it { expect(found).not_to include(moment) }
+    end
+
+    context 'without an identifier' do
+      let(:identifier) { nil }
+
+      it { expect(moment).not_to be_shared }
+      it { expect(found).not_to include(moment) }
     end
   end
 
@@ -167,6 +200,28 @@ describe Moment do
         moment.update!(why: 'Completely different content about something else entirely now.')
         expect(moment.reload.crisis_prevention_acknowledged).to be false
       end
+    end
+  end
+
+  describe 'saving categories' do
+    let(:user) { create(:user) }
+    let(:category) { create(:category, user: user) }
+    let(:record) do
+      create(:moment, user: user, category: [category.id])
+    end
+
+    let(:saved) { Moment.find(record.id) }
+
+    it 'keeps them when none are given' do
+      saved.save!
+
+      expect(saved.reload.categories).to eq([category])
+    end
+
+    it 'removes them when given an empty list' do
+      saved.update!(category: [])
+
+      expect(saved.reload.categories).to be_empty
     end
   end
 end

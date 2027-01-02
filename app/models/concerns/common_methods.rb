@@ -14,21 +14,29 @@ module CommonMethods
     names_and_slugs_hash(categories.pluck(:name, :slug), 'categories')
   end
 
+  def selected_ids(element)
+    values = public_send(element)
+    return Array(values).map(&:to_i) if values
+
+    public_send(element.pluralize).pluck(:id)
+  end
+
   def elements_array_data(elements)
     elements.each do |element|
-      associated_elements = element.pluralize
+      values = send(element)
+      next if values.nil?
+
       klass = element.capitalize.constantize
-      if send(element).is_a?(Array)
-        element_ids = send(element).collect(&:to_i)
-        send("#{associated_elements}=",
-             klass.where(user_id:, id: element_ids))
-      else
-        send("#{associated_elements}=", klass.none)
-      end
+      elements = assignable_elements(klass, Array(values).map(&:to_i))
+      send("#{element.pluralize}=", elements)
     end
   end
 
   private
+
+  def assignable_elements(klass, ids)
+    klass.where(user_id:, id: ids)
+  end
 
   def names_and_slugs_hash(data, model_name)
     data.map { |name, slug| { name:, slug: "/#{model_name}/#{slug}" } }

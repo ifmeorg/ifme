@@ -355,7 +355,7 @@ ca:
       cancel_secret_share: Cancel·la el compartir en secret
       link_copied: L’enllaç secret s’ha copiat al porta-retalls
       link_info: S’ha creat un enllaç per compartir en secret
-      info: Qualsevol amb aquest enllaç pot veure aquesta pàgina
+      info: Qualsevol amb aquest enllaç pot veure aquesta pàgina durant 24 hores, tret que es cancel·li abans
       info_public: >-
         Estàs veient això a través d’un enllaç privat. No comparteixis aquesta
         pàgina sense el consentiment de l’autor.

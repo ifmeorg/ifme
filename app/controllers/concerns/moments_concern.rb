@@ -3,8 +3,7 @@ module MomentsConcern
   extend ActiveSupport::Concern
 
   included do
-    helper_method :publishing?, :saving_as_draft?,
-                  :empty_array_for
+    helper_method :publishing?, :saving_as_draft?
   end
 
   def publishing?
@@ -13,11 +12,5 @@ module MomentsConcern
 
   def saving_as_draft?
     !publishing?
-  end
-
-  def empty_array_for(*symbols)
-    symbols.each do |symbol|
-      @moment[symbol] = [] if moment_params[symbol].nil? && @moment.has_attribute?(symbol)
-    end
   end
 end

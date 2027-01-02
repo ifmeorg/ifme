@@ -371,7 +371,7 @@ de:
       cancel_secret_share: Geheime Freigabe beenden
       link_copied: Link zur geheimen Freigabe in die Zwischenablage kopiert
       link_info: Geheimer Freigabelink erstellt
-      info: Jeder mit diesem Link kann diese Seite sehen
+      info: Jeder mit diesem Link kann diese Seite 24 Stunden lang sehen, sofern der Link nicht früher deaktiviert wird
       info_public: >-
         Du siest dies über einen privaten Link. Bitte teile diese Seite nicht
         ohne die Zustimmung des Autors.

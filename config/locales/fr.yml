@@ -369,7 +369,7 @@ fr:
       cancel_secret_share: Annuler le partage de secret
       link_copied: Lien de partage secret copié dans le Presse-papiers
       link_info: Lien de partage secret créé
-      info: Toute personne disposant de ce lien peut voir cette page
+      info: Toute personne disposant de ce lien peut voir cette page pendant 24 heures, sauf si le partage est annulé avant
       info_public: >-
         Vous le visualisez via un lien privé. Merci de ne pas partager cette
         page sans l'accord de l'auteur.

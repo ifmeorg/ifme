@@ -353,7 +353,7 @@ es-AR:
       cancel_secret_share: Cancelar compartir en privado
       link_copied: Enlace privado copiado al portapapeles
       link_info: Enlace privado creado
-      info: Cualquier persona con este enlace puede ver esta página
+      info: Cualquier persona con este enlace puede ver esta página durante 24 horas, a menos que se cancele antes
       info_public: >-
         Estás viendo esto a través de un enlace privado. No lo compartás sin
         el consentimiento de quien lo escribió.

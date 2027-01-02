@@ -66,6 +66,14 @@ class Strategy < ApplicationRecord
 
   attr_accessor :category
 
+  def self.viewable_by(user)
+    return [] unless user
+
+    ally_ids = user.allies_by_status(:accepted).map(&:id)
+    shared = published.where(user_id: ally_ids).select { |s| s.viewer?(user) }
+    where(user_id: user.id).to_a + shared
+  end
+
   def active_reminders
     [perform_strategy_reminder].select(&:active?) if perform_strategy_reminder
   end

@@ -358,7 +358,7 @@ pt-BR:
       cancel_secret_share: Cancelar compartilhar segredo
       link_copied: Link de compartilhamento secreto copiado para a área de transferência
       link_info: Link de compartilhamento secreto criado
-      info: Qualquer pessoa com este link pode ver esta página
+      info: Qualquer pessoa com este link pode ver esta página por 24 horas, a menos que o link seja cancelado antes
       info_public: >-
         Você está vendo isso através de um link privado. Por favor, não
         compartilhe esta página sem o consentimento do autor.

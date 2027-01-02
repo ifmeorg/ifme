@@ -99,7 +99,7 @@ module MomentsFormHelper
                        name: 'publishing',
                        value: '0',
                        unchecked_value: '1',
-                       checked: edit ? !@moment.published? : @moment.published?)
+                       checked: edit ? !@moment.published? : params[:publishing] == '0')
   end
 
   def moment_bookmarked
@@ -138,19 +138,13 @@ module MomentsFormHelper
   end
 
   def data_for(item)
-    case item.class.name
-    when 'Category'
-      ids = @moment.categories.pluck(:id)
-      if params[:category].present? && ids.empty?
-        category = Category.friendly.find_by(slug: params[:category])
-        ids << category.id if category
-      end
-      ids
-    when 'Mood'
-      @moment.moods.pluck(:id)
-    when 'Strategy'
-      @moment.strategies.pluck(:id)
+    element = item.class.name.downcase
+    ids = @moment.selected_ids(element)
+    if element == 'category' && params[:category].present? && ids.empty?
+      category = Category.friendly.find_by(slug: params[:category])
+      ids << category.id if category
     end
+    ids
   end
 
   def options_for_templates(data)

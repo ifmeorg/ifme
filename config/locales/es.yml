@@ -356,7 +356,7 @@ es:
       cancel_secret_share: Cancelar Compartir en Secreto
       link_copied: Secreto Compartir enlace copiado al portapapeles
       link_info: Se ha creado un vínculo para compartir secretos
-      info: Cualquiera con este enlace puede ver esta página
+      info: Cualquiera con este enlace puede ver esta página durante 24 horas, a menos que se cancele antes
       info_public: >-
         Estás viendo esto a través de un enlace privado. No comparta esta página
         sin el consentimiento del autor.

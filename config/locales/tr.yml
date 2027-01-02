@@ -340,7 +340,7 @@ tr:
       cancel_secret_share: Özel bağlantıyla paylaşımı iptal edin
       link_copied: Özel bağlantıyla paylaşım bağlantısı panoya kopyalandı
       link_info: Özel bağlantıyla paylaşım bağlantısı oluşturuldu
-      info: Bu bağlantıya sahip olan herkes bu sayfayı görebilir
+      info: Bu bağlantıya sahip olan herkes, daha önce iptal edilmediği sürece bu sayfayı 24 saat boyunca görebilir
       info_public: >-
         Bu sayfayı özel bir bağlantı aracılığıyla görüntülüyorsunuz. Lütfen yazarının
         izni olmadan bu sayfayı paylaşmayın.

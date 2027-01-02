@@ -26,6 +26,7 @@ describe CollectionPageSetupConcernTestController do
     it 'should set up a page with a filters params with results' do
       moment_secret = create(:moment, :with_secret_share, name: 'Secret shared enabled', user: user)
       moment = create(:moment, name: 'Moment without secret', user: user)
+      create(:moment, :with_expired_secret_share, user: user)
       allow_any_instance_of(MomentsHelper).to receive(:current_user).and_return(user)
       allow_any_instance_of(MomentsHelper).to receive(:params).and_return({ filters: ['secret_share'] })
       page_collection = subject.page_collection('@moments', 'moment', multiselect_hash)

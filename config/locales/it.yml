@@ -354,7 +354,7 @@ it:
       cancel_secret_share: Annulla Condivisione Segreta
       link_copied: Link Condividi segreta copiato negli appunti
       link_info: Collegamento di condivisione segreta creato
-      info: Chiunque abbia questo link può vedere questa pagina
+      info: Chiunque abbia questo link può vedere questa pagina per 24 ore, a meno che non venga annullato prima
       info_public: >-
         Lo stai visualizzando tramite un link privato. Si prega di non
         condividere questa pagina senza il consenso dell'autore.

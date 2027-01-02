@@ -341,7 +341,7 @@ az:
       cancel_secret_share: Məxfi paylaşımı ləğv et
       link_copied: Məxfi paylaşım keçidi mübadilə buferinə köçürüldü
       link_info: Məxfi paylaşım keçidi yaradıldı
-      info: Bu keçidi olan hər kəs bu səhifəni görə bilər
+      info: Bu keçidi olan hər kəs bu səhifəni 24 saat ərzində görə bilər, keçid daha əvvəl ləğv edilməzsə
       info_public: >-
         Bu səhifəyə məxfi keçid vasitəsilə baxırsan. Zəhmət olmasa,
         müəllifin razılığı olmadan bu səhifəni paylaşma.

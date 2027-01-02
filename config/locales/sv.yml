@@ -352,7 +352,7 @@ sv:
       cancel_secret_share: Annullera Hemlig Andel
       link_copied: Secret Share länk kopieras till Urklipp
       link_info: Hemlig delningslänk skapad
-      info: Alla som har den här länken kan se den här sidan
+      info: Alla som har den här länken kan se den här sidan i 24 timmar, om inte delningen avbryts tidigare
       info_public: >-
         Du tittar på detta via en privat länk. Dela inte den här sidan utan
         författarens medgivande.
