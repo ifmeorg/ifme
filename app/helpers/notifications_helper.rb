@@ -1,7 +1,8 @@
 # frozen_string_literal: true
-require 'cgi'
 
 module NotificationsHelper
+  include ERB::Util
+
   def comment_link(uniqueid, data)
     comment = comment_for_type(data)
     i18n_key = data[:cutoff] ? 'truncated' : 'full'
@@ -9,7 +10,7 @@ module NotificationsHelper
       "notifications.comment.#{i18n_key}",
       name: name_or_email(data),
       comment: strip_tags(data[:comment]),
-      typename: data[:typename]
+      typename: h(data[:typename])
     )
     notification_link(uniqueid, comment[:path], notification)
   end
@@ -25,17 +26,16 @@ module NotificationsHelper
 
   def new_ally_request_link(uniqueid, data)
     link = "/profile?uid=#{data[:uid]}"
-    link_html = "<a href=\"#{link}\">#{name_or_email(data)}</a>"
-    # rubocop:disable Layout/LineLength
-    CGI.unescapeHTML("<div id=\"#{uniqueid}\"><div>#{t('notifications.ally.sent_html', link_to_user: link_html)}</div>#{request_actions(data[:user_id])}</div>")
-    # rubocop:enable Layout/LineLength
+    link_html = "<a href=\"#{link}\">#{name_or_email(data)}</a>".html_safe
+    sent = t('notifications.ally.sent_html', link_to_user: link_html)
+    "<div id=\"#{uniqueid}\"><div>#{sent}</div>#{request_actions(data[:user_id])}</div>"
   end
 
   def group_link(uniqueid, data)
     notification = t(
       "notifications.group.#{data[:type]}",
       name: name_or_email(data),
-      group_name: data[:group]
+      group_name: h(data[:group])
     )
     link = "/groups/#{data[:group_id]}"
     notification_link(uniqueid, link, notification)
@@ -45,8 +45,8 @@ module NotificationsHelper
     notification = t(
       "notifications.meeting.#{data[:type]}",
       name: name_or_email(data),
-      group_name: data[:group],
-      meeting_name: data[:typename]
+      group_name: h(data[:group]),
+      meeting_name: h(data[:typename])
     )
     link = specific_meeting_link(data[:type], data[:typeid], data[:group_id])
     notification_link(uniqueid, link, notification)
@@ -91,7 +91,8 @@ module NotificationsHelper
     "<a id=\"#{uniqueid}\" href=\"#{link}\">#{notification}</a>"
   end
 
+  # Falls back to the email if the name is only unsafe markup
   def name_or_email(data)
-    sanitize(data[:user]).presence || data[:email]
+    h(sanitize(data[:user]).present? ? data[:user] : data[:email])
   end
 end

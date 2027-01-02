@@ -138,6 +138,33 @@ describe 'Notification', type: :request do
     end
   end
 
+  describe '#fetch_notifications with markup in names' do
+    let(:user) { create(:user1) }
+    let(:other_user) { create(:user2) }
+    let(:name) { %(<a href="https://evil.example">O'Brien & co</a>) }
+
+    before { sign_in user }
+
+    %w[
+      comment_on_Moment accepted_ally_request new_ally_request new_group
+      new_meeting remove_meeting
+    ].each do |type|
+      it "shows them as text for #{type}" do
+        data = { type:, user: name, typename: name, group: name, typeid: 1,
+                 group_id: 1, comment: 'hi', user_id: other_user.id }
+        create(:notification, user:, data: data.to_json)
+
+        get fetch_notifications_notifications_path
+
+        html = Nokogiri::HTML.fragment(
+          response.parsed_body['fetch_notifications'].first
+        )
+        expect(html.css('a[href*="evil"]')).to be_empty
+        expect(html.text).to include(name)
+      end
+    end
+  end
+
   describe '#clear' do
     let(:user) { FactoryBot.create(:user1) }
     let(:other_user) { FactoryBot.create(:user2) }
