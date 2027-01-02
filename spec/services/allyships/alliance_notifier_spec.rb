@@ -36,11 +36,8 @@ describe Allyships::AllianceNotifier do
     end
 
     it 'triggers Pusher' do
-      mock_client = double('client')
-      Pusher.stub(:[]).with("private-#{ally.id}").and_return(mock_client)
-
-      expect(mock_client).to receive(:trigger)
-        .with('new_notification', {})
+      expect(Pusher).to receive(:trigger)
+        .with("private-#{ally.id}", 'new_notification', {})
         .once
 
       subject

@@ -107,7 +107,6 @@ class Comment < ApplicationRecord
     }.to_json
   end
 
-
   def notify_of_creation?(association)
     association.user_id != comment_by && association.viewers.include?(
       comment_by

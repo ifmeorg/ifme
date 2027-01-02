@@ -4,7 +4,8 @@
 class NotificationPush
   def self.perform(user_id)
     # No payload: the browser ignores it, and Pusher rejects anything over 10KB
-    Pusher["private-#{user_id}"].trigger('new_notification', {})
+    # Pusher[channel].trigger would swallow errors before they reach Sentry
+    Pusher.trigger("private-#{user_id}", 'new_notification', {})
   rescue StandardError => e
     # A failed push must not interrupt the action that caused it
     Rails.logger.error("Push to user #{user_id} failed: #{e.message}")

@@ -8,7 +8,7 @@ describe 'A failed push notification', type: :request do
   before do
     make_mutual_allies(user, ally)
     sign_in user
-    allow(Pusher).to receive(:[])
+    allow(Pusher).to receive(:trigger)
       .and_raise(Pusher::Error, 'Payload Too Large > 10KB')
     stub_const('Sentry', spy('Sentry'))
   end

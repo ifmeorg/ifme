@@ -45,7 +45,7 @@ describe 'Notifications to accounts' do
 
   before do
     create(:meeting_member, meeting:, user: recipient)
-    allow(Pusher).to receive(:[]).and_return(double(trigger: true))
+    allow(Pusher).to receive(:trigger)
   end
 
   { 'banned' => { banned: true },
