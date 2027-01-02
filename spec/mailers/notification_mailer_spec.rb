@@ -286,7 +286,6 @@ describe 'NotificationMailer' do
       html.css('a[href^="https://evil.example"]').map { |a| a['href'].split('/').last }
     end
 
-    # Descriptions are formatted text, so their links stay
     {
       'accepted_ally_request' => [],
       'new_group' => %w[description],

@@ -34,7 +34,7 @@ module NotificationMailerHelper
   end
 
   def comment_text(data, key)
-    # Comments are rich text, so escaping them would show their tags
+    # Comments are rich text, so strip tags instead of escaping them
     comment = ActionController::Base.helpers.strip_tags(data['comment'].to_s)
     I18n.t(key, comment:)
   end

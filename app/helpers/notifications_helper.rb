@@ -91,7 +91,6 @@ module NotificationsHelper
     "<a id=\"#{uniqueid}\" href=\"#{link}\">#{notification}</a>"
   end
 
-  # Falls back to the email if the name is only unsafe markup
   def name_or_email(data)
     h(sanitize(data[:user]).present? ? data[:user] : data[:email])
   end
